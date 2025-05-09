@@ -1,87 +1,110 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/progress.png) ProgressBar
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/progress.png) ProgressBar
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**ProgressBar** - компонент, позволяющий отобразить значение некоторой javascript переменной, или свойства экранного объекта в виде шкалы или бегунка. В дополнение, для *ProgressBar* можно включить интерактивность, и тогда игрок сможет перетаскиванием или кликом по *ProgressBar* объекту управлять текущим значением привязанной к *ProgressBar* объекту переменной.
+**ProgressBar** - a component that allows displaying the value of a certain JavaScript variable or a property of a screen object as a scale or slider. Additionally, _ProgressBar_ can be made interactive, allowing the player to control the current value of the variable linked to the _ProgressBar_ object by dragging or clicking on the _ProgressBar_ object.
 
-При добавлении на сцену в редакторе, *ProgressBar* автоматически создает три дочерних объекта, c именами **bg**, **bar** и **cap** (фон, шкала, бегунок). Если требуется разработчик может изменить их тип на [Fill](components.Fill) или [NineSlicePlane](components.NineSlicePlane), или удалить.
-Однако, как минимум один из дочерних объектов **bar** или **cap** должен остаться, иначе *ProgressBar* не будет работать.
+When added to the scene in the editor, _ProgressBar_ automatically creates three child objects named **bg**, **bar**, and **cap** (background, scale, slider). If needed, the developer can change their type to [Fill](components.Fill) or [NineSlicePlane](components.NineSlicePlane), or delete them. However, at least one of the child objects **bar** or **cap** must remain, otherwise, _ProgressBar_ will not work.
 
-По умолчанию, *ProgressBar* имеет включенную интерактивность, и игрок сможет управлять положением бегунка или шкалы. Для отключения интерактивности нужно отключить свойство [interactive](components.Container#interactive) у *ProgressBar* объекта.
+By default, _ProgressBar_ has interactivity enabled, allowing the player to control the position of the slider or scale. To disable interactivity, you need to disable the [interactive](components.Container#interactive) property of the _ProgressBar_ object.
 
-*ProgressBar* не имеет настройки, отвечающей за его вертикальность или горизонтальность. Для получения горизонтального *ProgressBar*'а достаточно повернуть его не сцене на четверть оборота. 
+_ProgressBar_ does not have a setting for its vertical or horizontal orientation. To get a horizontal _ProgressBar_, simply rotate it a quarter turn on the scene.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### dataPath
-Тип: [data-path](Fields-Overview#data-path)
 
-Данное поле указывает путь к переменной javascript (либо путь к свойству объекта на экране), которая будет выступать в качестве текущего значения.
-Подробнее о путях к переменным: [Data-Path редактор](editor.Properties#data-path)
-Если интерактивность данного *ProgressBar* объекта включена, то игрок, перетаскиванием бегунка сможет изменять значение указанной переменной.
-_____________________________________________
+Type: [data-path](Fields-Overview#data-path)
+
+This field specifies the path to a JavaScript variable (or the path to an object property on the screen) that will serve as the current value. More about variable paths: [Data-Path Editor](editor.Properties#data-path) If the interactivity of this _ProgressBar_ object is enabled, the player can change the value of the specified variable by dragging the slider.
+
+---
+
 #### height
-Тип: [Number](Fields-Overview#Number)
 
-Высота *ProgressBar*'а в пикселях.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Height of the _ProgressBar_ in pixels.
+
+---
+
 #### capMargin
-Тип: [Number](Fields-Overview#Number)
 
-Отступ бегунка в пикселях от верхней и нижней границы *ProgressBar*'а.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Slider margin in pixels from the top and bottom edges of the _ProgressBar_.
+
+---
+
 #### refreshInterval
-Тип: [Number](Fields-Overview#Number)
 
-Интервал в кадрах (60 кадров равно 1 секунде), задающий периодичность проверки переменной, указанной в [dataPath](#dataPath). И обновления значения бегунка в случае ее изменения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Interval in frames (60 frames equals 1 second), setting the frequency of checking the variable specified in [dataPath](#dataPath). And updating the slider value if it changes.
+
+---
+
 #### onChanged
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать действие, которое будет вызываться при изменении значения переменной, указанной в [dataPath](#dataPath)
-_____________________________________________
+Type: [call](Fields-Overview#call)
+
+Field allowing you to bind an action that will be called when the value of the variable specified in [dataPath](#dataPath) changes.
+
+---
+
 #### afterSlide
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать действие, которое будет вызываться в конце изменения значения *ProgressBar*'а игроком. Подробнее см. [Callback редактор](editor.Properties#call)
-_____________________________________________
+Type: [call](Fields-Overview#call)
+
+Field allowing you to bind an action that will be called at the end of the _ProgressBar_ value change by the player. See more [Callback Editor](editor.Properties#call)
+
+---
+
 #### max
-Тип: [Number](Fields-Overview#Number)
 
-Максимальное значение.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Maximum value.
+
+---
+
 #### min
-Тип: [Number](Fields-Overview#Number)
 
-Минимальное значение.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Minimum value.
+
+---
+
 #### step
-Тип: [Number](Fields-Overview#Number)
 
-Шаг изменения значения.
+Type: [Number](Fields-Overview#Number)
 
-------------------------
+Value change step.
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 ##### refreshNow ()
 
-Обновляет значение счетчика из переменной указанной в [dataPath](#dataPath) игнорируя [refreshInterval](#refreshInterval).
-______________________________________________
+Updates the counter value from the variable specified in [dataPath](#dataPath) ignoring [refreshInterval](#refreshInterval).
 
+---
 
-[<- Предыдущая страница](components.NumberInput)
-[Следующая страница ->](components.Tilemap)
+[<- Previous page](components.NumberInput.md)
+[Next page ->](components.Tilemap.md)
 
-Связанные темы:
-----------------------------
-[Data-Path редактор](editor.Properties#data-path)
+## Related topics:
 
-[Свойства, унаследованные от Container](components.Container#name)
+[Data-Path Editor](editor.Properties#data-path)
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
 
-[Редактируемые поля](Fields-Overview)
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```

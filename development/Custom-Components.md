@@ -1,258 +1,256 @@
-Разработка Custom компонентов
+Developing Custom Components
 ==================
 
-Общие сведения
+General Information
 ----------------------------
 
-Thing-Editor позволяет разработчику добавлять в проект свои собственные "строительные блоки" - Custom компоненты, которые он может использовать для построения игровых сцен.
+Thing-Editor allows developers to add their own "building blocks" - Custom components, which can be used to build game scenes.
 
-**Custom компонент** - это *javascript* файл, расположенный в папке ['game-objects'](https://github.com/Megabyteceer/thing-project-example/tree/master/src/game-objects). Примеры простых компонентов можно найти в тестовом проекте [thing-project-example](https://github.com/Megabyteceer/thing-project-example), который устанавливается вместе с Thing-Editor в [инструкции по установке](/Megabyteceer/thing-editor#installation).
+**Custom component** - is a *javascript* file located in the ['game-objects'](https://github.com/Megabyteceer/thing-project-example/tree/master/src/game-objects) folder. Examples of simple components can be found in the test project [thing-project-example](https://github.com/Megabyteceer/thing-project-example), which is installed together with Thing-Editor in the [installation instructions](/Megabyteceer/thing-editor#installation).
 
-Thing-Editor загружает все *Custom компоненты* из папки *game-objects* при открытии проекта, и делает их доступными для добавления на сцену через окно [Classes](editor.Classes).
+Thing-Editor loads all *Custom components* from the *game-objects* folder when opening a project and makes them available for adding to the scene through the [Classes](editor.Classes) window.
 
-После редактирования исходного кода *Custom компонента*, необходимо нажать кнопку редактора [Reload Custom Components](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/recompile.png), для того, чтобы изменения вступили в силу.
+After editing the source code of a *Custom component*, you need to press the [Reload Custom Components](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/recompile.png) button in the editor for the changes to take effect.
 
-Thing-Editor имеет интеграцию с [VSCode](https://code.visualstudio.com). Использование этого редактора является рекомендуемым для Thing-Editor, и наиболее удобным. Подробнее: [Настройка VSCode для работы с Thing-Editor](VSCode.settings).
+Thing-Editor has integration with [VSCode](https://code.visualstudio.com). Using this editor is recommended for Thing-Editor and is the most convenient. More details: [Setting up VSCode to work with Thing-Editor](VSCode.settings).
 
-Исходный код каждого компонента Thing-Editor состоит из двух блоков:
- * *javascript класс*, унаследованный от одного из встроенных компонентов Thing-Editor, с описанием методов (функций класса), определяющий поведение компонента в игре.
- * *Блок описания редактируемых свойств* - определяющий какие свойства компонента и в каком виде будут доступны для редактирования в [редакторе свойств](editor.Properties).
+The source code of each Thing-Editor component consists of two blocks:
+ * *javascript class*, inherited from one of the built-in Thing-Editor components, with a description of methods (class functions), defining the component's behavior in the game.
+ * *Block of editable properties* - defining which component properties and in what form will be available for editing in the [properties editor](editor.Properties).
 
- В данном разделе будет рассмотрен только первый блок, относящийся к программированию компонентов, тогда как второй блок подробно описан в разделе [Редактируемые свойства компонентов](Fields-Overview).
+ This section will only cover the first block related to component programming, while the second block is detailed in the section [Editable Component Properties](Fields-Overview).
 
-Предполагается что читатель данного раздела знаком с базовыми понятиями *javascript* разработки, в частности c [Классами javascript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes), [Методами классов](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes#prototype_methods).
+It is assumed that the reader of this section is familiar with the basic concepts of *javascript* development, particularly with [JavaScript Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes), [Class Methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes#prototype_methods).
 
 <a id="tags" class="anchor" href="#tags" aria-hidden="true"></a>
-Теги условной компиляции
+Conditional Compilation Tags
 ----------------------------
-Для того, чтобы обеспечить интеграцию компонентов с игровым редактором, компонентам необходимы специальные свойства, и методы обеспечивающие такую интеграцию. Однако, такие методы и свойства будут бесполезны в финальном билде игры, и могут замедлять игру, поэтому, в Thing-Editor используется условная компиляция кода, позволяющая автоматически "вырезать" части *javascript* кода, при сборке билда игры.
-Условная компиляция реализуется путем добавления в код специальных однострочных комментариев, начинающихся с тройного знака '/', которые никак не влияют на работоспособность не скомпилированного *javascript* кода, и являются маркерами областей кода, подлежащих удалению из релизного и отладочного билда игры. Такой подход позволяет не только выкинуть из билда часть кода метода, как по условию if c константным выражением *false*, но и выкинуть само объявление метода или отдельные параметры метода, используемые только в редакторе. Также, теги условной компиляции позволяют выбрасывать из билда код импорта внешних классов относящихся только к игровому редактору. Данный подход широко применяется в языке C++.
+To ensure integration of components with the game editor, components require special properties and methods to provide such integration. However, these methods and properties will be useless in the final game build and may slow down the game, so Thing-Editor uses conditional code compilation, allowing automatic "cutting out" of parts of the *javascript* code during the game build process.
+Conditional compilation is implemented by adding special single-line comments in the code, starting with a triple slash '///', which do not affect the functionality of the uncompiled *javascript* code and serve as markers for code areas to be removed from the release and debug game builds. This approach allows not only to discard part of the method code, as with an if statement with a constant *false* expression, but also to discard the method declaration itself or individual method parameters used only in the editor. Additionally, conditional compilation tags allow discarding import code for external classes related only to the game editor. This approach is widely used in the C++ language.
 
-#### Удаление кода, отвечающего за интеграцию с игровым редактором: 
-**/// #if EDITOR** - тег, открывающий область подлежащую удалению вне редактора.
-**/// #endif** - тег, закрывающий область подлежащую удалению вне редактора.
+#### Removing code responsible for integration with the game editor: 
+**/// #if EDITOR** - tag opening the area to be removed outside the editor.
+**/// #endif** - tag closing the area to be removed outside the editor.
 
-*Строки кода, заключенные между двумя этими тегами будут удаляться как при отладочном так и при релизном билде игры, которые запускаются вне игрового редактора.*
+*Lines of code enclosed between these two tags will be removed both in the debug and release game builds, which are launched outside the game editor.*
 
-#### Удаление кода, отвечающего за отладку игры: 
-**/// #if DEBUG** - тег, открывающий область подлежащую удалению в релизном билде.
-**/// #endif** - тег, закрывающий область подлежащую удалению в релизном билде (закрывающий тег не отличается от закрывающего тега предыдущей пары тегов, описанной выше).
+#### Removing code responsible for game debugging: 
+**/// #if DEBUG** - tag opening the area to be removed in the release build.
+**/// #endif** - tag closing the area to be removed in the release build (the closing tag does not differ from the closing tag of the previous pair of tags described above).
 
-*Строки кода, заключенные между двумя этими тегами будут удаляться из релизного билда игры, но будут сохранены в отладочном билде. Данный тег полезен для оборачивания кода отладочных проверок, тестов, читов, которые работоспособны вне редактора, но необходимости в которых в релизном билде нет.*
+*Lines of code enclosed between these two tags will be removed from the release game build but will be retained in the debug build. This tag is useful for wrapping debug checks, tests, cheats, which are functional outside the editor but are not needed in the release build.*
 
-Обработка тегов условной компиляции при сборке игры, осуществляется [webpack](https://webpack.js.org/) плагином [ifdef-loader](https://github.com/nippur72/ifdef-loader).
+Processing of conditional compilation tags during the game build is carried out by the [webpack](https://webpack.js.org/) plugin [ifdef-loader](https://github.com/nippur72/ifdef-loader).
 
 <a id="wizard" class="anchor" href="#wizard" aria-hidden="true"></a>
-Создание Custom компонента
+Creating a Custom Component
 ----------------------------
 
-В Thing-Editor существует специальный инструмент (визард), для быстрого создания новых компонентов по шаблону. В конце работы визарда мы получим *javascript* файл, сохраненный в папку 'js/games-objects', и содержащий реализацию компонента с набором пустых методов. Данный файл сразу же откроется для редактирования в вашем текстовом редакторе по умолчанию, а созданный компонент будет доступен для добавления на сцену в [Окне списка классов](editor.Classes), либо при [создании новой сцены](editor.Scenes#new), если вы создали компонент, унаследованный от [Scene](components.Scene).
+Thing-Editor has a special tool (wizard) for quickly creating new components based on a template. At the end of the wizard's work, we will get a *javascript* file saved in the 'js/games-objects' folder, containing the implementation of the component with a set of empty methods. This file will immediately open for editing in your default text editor, and the created component will be available for adding to the scene in the [Class List Window](editor.Classes), or when [creating a new scene](editor.Scenes#new) if you created a component inherited from [Scene](components.Scene).
 
-Для запуска визарда нужно нажать кнопку [New](editor.Classes#new) в [Окне списка классов](editor.Classes).
+To launch the wizard, you need to press the [New](editor.Classes#new) button in the [Class List Window](editor.Classes).
 
-### Выбор шаблона для Custom компонента
+### Choosing a Template for a Custom Component
 
-Первым делом, необходимо решить, какой именно шаблон выбрать для создания нового компонента. Для выбора доступны следующие шаблоны:
+First, you need to decide which template to choose for creating a new component. The following templates are available for selection:
 
-* **Basic Game Object** - простой игровой объект, содержащий три базовых метода [init](#init), [update](#update), [onRemove](#onremove), востребованных для большинства игровых объектов. В большинстве случаев вы будете использовать именно его.
+* **Basic Game Object** - a simple game object containing three basic methods [init](#init), [update](#update), [onRemove](#onremove), required for most game objects. In most cases, you will use this one.
 
-* **Basic Scene** - простая сцена, имеющая методы [onShow](Custom-Components#onshow), [onHide](Custom-Components#onhide), и другие методы, востребованные в большинстве игровых сцен. Рекомендуется для создания любой игровой сцены.
+* **Basic Scene** - a simple scene with methods [onShow](Custom-Components#onshow), [onHide](Custom-Components#onhide), and other methods required for most game scenes. Recommended for creating any game scene.
 
-* **Full Game Object** - игровой объект, отличающийся от **Basic Game Object** тем, что содержит все возможные методы, отвечающие за игровое поведение, и поведение во время редактирования сцены. Данный шаблон, обычно, представляет лишь учебный интерес, так как большинство методов, в нем перечисленные, редко находят применение, используются только во [встроенных компонентах](Components-Overview#components-list), и подлежат удалению при разработке обычного игрового объекта.
+* **Full Game Object** - a game object differing from **Basic Game Object** in that it contains all possible methods responsible for game behavior and behavior during scene editing. This template is usually of educational interest only, as most of the methods listed in it are rarely used, are used only in [built-in components](Components-Overview#components-list), and are subject to removal when developing a regular game object.
 
-* **Full Scene** - сцена, отличающийся от **Basic Scene** тем, что содержит все возможные методы, отвечающие за игровое поведение, и поведение во время редактирования сцены. Данный шаблон так же введен в образовательных целях, чтобы дать разработчику ознакомиться со всеми методами игровых сцен.
+* **Full Scene** - a scene differing from **Basic Scene** in that it contains all possible methods responsible for game behavior and behavior during scene editing. This template is also introduced for educational purposes to familiarize the developer with all the methods of game scenes.
 
-### Название Custom компонента
+### Naming the Custom Component
 
-Второй шаг визарда - ввод имени для нового компонента. Имя может содержать название подпапки, отделенное символом '/', в которую исходный *javascript* файл будет помещен. Конечное имя Компонента должно быть уникальным.
+The second step of the wizard is entering a name for the new component. The name can contain the name of a subfolder, separated by the '/' symbol, into which the source *javascript* file will be placed. The final name of the Component must be unique.
 
-### Выбор базового класса для Custom компонента
+### Choosing a Base Class for the Custom Component
 
-Любой Custom Компонент, создаваемый разработчиком, должен наследовать свойства и поведение существующего компонента. Либо встроенного, либо созданного разработчиком.
-Третий (заключительный) шаг визарда отвечает за выбор такого базового компонента, от которого свойства будут унаследованы. Обычно, игровые объекты удобно наследовать от [DSprite](components.DSprite), или [MovieClip](components.MovieClip), но все зависит от функций, которые будет выполнять объект.
-Позднее, базовый объект можно будет изменить, путем редактирования его *javascript* кода.
+Any Custom Component created by the developer must inherit the properties and behavior of an existing component, either built-in or created by the developer.
+The third (final) step of the wizard is responsible for choosing such a base component, from which properties will be inherited. Usually, game objects are conveniently inherited from [DSprite](components.DSprite) or [MovieClip](components.MovieClip), but it all depends on the functions the object will perform.
+Later, the base object can be changed by editing its *javascript* code.
 
-### Что дальше
-Когда все три шага визарда выполнены, исходный файл вашего компонента будет создан, и открыт для редактирования, как и было обещано выше. Теперь вы можете добавить первый экземпляр своего игрового объекта на игровой экран (Подробнее: [Добавление новых объектов на сцену](editor.Classes#adding)).
+### What's Next
+When all three steps of the wizard are completed, the source file of your component will be created and opened for editing, as promised above. Now you can add the first instance of your game object to the game screen (More details: [Adding new objects to the scene](editor.Classes#adding)).
 
-Далее, вся работа заключается в написании игровой логики, отвечающей за поведение игрового объекта, взаимодействие с другими объектами и реакцию на действия игрока. Наполнении методов игрового объекта *javascript* кодом.
+Further work involves writing game logic responsible for the behavior of the game object, interaction with other objects, and reaction to player actions. Filling the game object's methods with *javascript* code.
 
-После того, как вы изменили исходный код компонента, необходимо перезагрузить его нажатием кнопки [Reload Custom Components](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/recompile.png) (Перезагрузка страницы редактора не требуется). В случае, если в исходном коде компонента обнаружится ошибка, будет отображено окно ошибки загрузки, с информацией о том в каком файле и на какой строке ошибка находится. Дальнейшая работа редактора будет заблокирована до исправления ошибки в коде, так как рабочий компонент необходим, для отображения игровой сцены.
-В некоторых случаях, исходный файл компонента может содержать ошибки, который не определяются загрузчиком Thing-Editor, и загрузка "зависает". В такой ситуации ошибка будет отображена в консоли браузера [DeveloperTools](https://developer.chrome.com/docs/devtools/open/).
+After you have changed the component's source code, you need to reload it by pressing the [Reload Custom Components](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/recompile.png) button (Reloading the editor page is not required). If an error is found in the component's source code, an error loading window will be displayed, with information about which file and line the error is located. Further work of the editor will be blocked until the error in the code is corrected, as a working component is necessary for displaying the game scene.
+In some cases, the component's source file may contain errors that are not detected by the Thing-Editor loader, and the loading "hangs". In such a situation, the error will be displayed in the browser's [DeveloperTools](https://developer.chrome.com/docs/devtools/open/) console.
 
 _____________________________________________
 
-В следующих разделах будут описаны методы, исполняемые в течении жизненного цикла игровых объектов. Вызов этих методов разработчиком, не имеет необходимости, так как они являются обработчиками событий, возникающих в Thing-Engine во время работы игры, либо при редактировании сцены во время разработки.
-Объявляя данные методы в исходном коде своего компонента, разработчик переопределяет соответствующий метод базового компонента, изменяя его поведение. Данный механизм является частью Объектно-Ориентированного Программирования javascript, подробнее о котором можно узнать в [справочнике по javascript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
+The following sections will describe methods executed during the lifecycle of game objects. Calling these methods by the developer is not necessary, as they are event handlers occurring in the Thing-Engine during the game or when editing the scene during development.
+By declaring these methods in the component's source code, the developer overrides the corresponding method of the base component, changing its behavior. This mechanism is part of JavaScript's Object-Oriented Programming, more about which can be found in the [JavaScript guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
 
-В качестве примера, реализации логики Custom компонентов, лучше всего ознакомиться с исходным кодом [встроенных компонентов](https://github.com/Megabyteceer/thing-editor/tree/master/js/engine/components), либо исходным кодом Custom компонентов существующих [демонстрационных проектов](https://github.com/Megabyteceer/thing-project-example/tree/master/src/game-objects).
+As an example of implementing Custom component logic, it is best to familiarize yourself with the source code of [built-in components](https://github.com/Megabyteceer/thing-editor/tree/master/js/engine/components) or the source code of Custom components in existing [demonstration projects](https://github.com/Megabyteceer/thing-project-example/tree/master/src/game-objects).
 
 <a id="custom-component-methods" class="anchor" href="#custom-component-methods" aria-hidden="true"></a>
-Игровые методы Custom компонента
+Game Methods of a Custom Component
 ----------------------------
-Описанные в данном разделе методы относятся к игровой логике, и работают как в игровом редакторе, при запуске сцены на выполнение, так и в финальном билде игры. Описание данных методов не включено в справочный раздел по методам компонентов, так как вызов этих методов непосредственно разработчиком не имеет смысла, и как уже говорилось выше, данные методы являются переопределяемыми обработчиками событий.
+The methods described in this section relate to game logic and work both in the game editor when launching the scene for execution and in the final game build. The description of these methods is not included in the reference section on component methods, as calling these methods directly by the developer is meaningless, and as mentioned above, these methods are overridable event handlers.
 
 #### init()
 
-Данный метод вызывается при создании объекта. В нем нужно разместить код, отвечающий за подготовку объекта к работе.
+This method is called when the object is created. It should contain code responsible for preparing the object for work.
 
-*init* метод базового класса, должен быть обязательно вызван.
+*init* method of the base class must be called.
 ```javascript
 init() {
-  super.init() // вызов 'init' метода базового класса
+  super.init() // call 'init' method of the base class
 }
 ```
-Thing-Editor осуществляет автоматическую проверку на вызов базового *init* метода, для раннего выявления ошибок разработки.
+Thing-Editor performs an automatic check for the call of the base *init* method to detect development errors early.
 
-> В классах *javascript* есть понятие метода [конструктора](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes#constructor), используемого для инициализации объекта. Однако, необходимость методе *init* обусловлена тем, что в Thing-Engine используется [Пулинг](Custom-Components#pool) (многократное переиспользование одного и того же объекта при его создании/удалении) для всех экранных объектов. В то время как *javascript* конструктор будет вызван только однажды, при самом первом создании объекта, *init* вызывается каждый раз, когда объект возвращается из пула к повторному использованию.
+> In *javascript* classes, there is a concept of a [constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes#constructor) method used for object initialization. However, the need for the *init* method is due to the fact that Thing-Engine uses [Pooling](Custom-Components#pool) (repeated reuse of the same object during its creation/deletion) for all screen objects. While the *javascript* constructor will be called only once, during the very first creation of the object, *init* is called every time the object is returned from the pool for reuse.
 _____________________________________________
 
 #### update()
-Метод, отвечающий за поведение/движение игрового объекта. Обновление игровой логики. Данный метод вызывается с частотой 60 раз в секунду, для объектов, находящихся на игровом экране в [активном контейнере](Game#currentcontainer--displayobject).
+Method responsible for the behavior/movement of the game object. Updating game logic. This method is called 60 times per second for objects located on the game screen in an [active container](Game#currentcontainer--displayobject).
 ```javascript
 update() {
-  super.update() // вызов 'update' метода базового класса
+  super.update() // call 'update' method of the base class
 }
 ``` 
-Вызов *update* метода базового класса, не обязателен, однако, отсутствие данного вызова 'отключит' базовое поведение компонента, и 'заморозит' все дочерние объекты, так как 'update' для дочерних объектов вызывается в 'update' методе базового для всех компонента [Container](components.Container). Такая особенность позволяет отключать обновление игровой логики для частей сцены, что используется, например, в компоненте [Trigger](components.Trigger) для остановки дочерних объектов в неактивном, невидимом триггере, и для остановки всей сцены, при появлении [модального объекта](Development-Basics#modals).
+Calling the *update* method of the base class is not mandatory, however, the absence of this call will "disable" the base behavior of the component and "freeze" all child objects, as 'update' for child objects is called in the 'update' method of the base for all components [Container](components.Container). This feature allows disabling the update of game logic for parts of the scene, which is used, for example, in the [Trigger](components.Trigger) component to stop child objects in an inactive, invisible trigger, and to stop the entire scene when a [modal object](Development-Basics#modals) appears.
 _____________________________________________
 
 #### onRemove()
-Данный метод срабатывает при уничтожении объекта, через вызов метода [remove](components.Container#remove). После чего объект удаляется из дерева сцены и отправляется в [пул объектов](Custom-Components#pool).
-*onRemove* метод базового класса, должен быть обязательно вызван.
+This method is triggered when the object is destroyed through the [remove](components.Container#remove) method. After that, the object is removed from the scene tree and sent to the [object pool](Custom-Components#pool).
+*onRemove* method of the base class must be called.
 ```javascript
 onRemove() {
-  super.onRemove() // вызов 'onRemove' метода базового класса
+  super.onRemove() // call 'onRemove' method of the base class
 }
 ```
-Thing-Editor осуществляет автоматическую проверку на вызов базового *onRemove* метода, для раннего выявления ошибок разработки.
+Thing-Editor performs an automatic check for the call of the base *onRemove* method to detect development errors early.
 
-Так как в Thing-Engine используется [Пулинг](Custom-Components#pool) для всех экранных объектов, при разработке компонентов необходимо следить за тем, чтобы в  методе *onRemove* были очищены поля и ссылки на данные, которые могут повлиять на логику и поведение объекта в его "следующей жизни". Сохранение ссылок на экранные объекты - особо опасно, и может вызвать сложно отлавливаемые ошибки, поэтому, в Thing-Editor добавлена специальная валидация ссылок на экранные объекты, оставшихся в полях объекта после его удаления. При попытке обращения к такой ссылке в "следующей жизни", будет выброшено [сообщение об ошибке обращения к устаревшей ссылке](Error-Messages#10041), которое помогает отследить неудаленные ссылки и добавить их очистку в метод *onRemove*.
+Since Thing-Engine uses [Pooling](Custom-Components#pool) for all screen objects, when developing components, it is necessary to ensure that in the *onRemove* method, fields and data references that may affect the logic and behavior of the object in its "next life" are cleared. Keeping references to screen objects is especially dangerous and can cause difficult-to-catch errors, so Thing-Editor has added special validation of references to screen objects left in the object's fields after its removal. When attempting to access such a reference in the "next life", an [error message about accessing an outdated reference](Error-Messages#10041) will be thrown, which helps track uncleared references and add their clearing to the *onRemove* method.
 _____________________________________________
 
 #### _onRenderResize()
-Данный метод срабатывает, при изменении размеров или ориентации игрового экрана. Добавление данного метода игровому объекту, имеет смысл только в проектах с динамическим размером экрана (См. настройку проекта [dynamicStageSize](#dynamicStageSize)) или проектах с автоматической ориентацией экрана (См. настройку проекта [screenOrientation](ProjectSettings#screenorientation--string)). При вызове этого метода, глобальные значения ширины и высоты игрового экрана ([game.W](Game#w--number), [game.H](Game#h--number)), будут содержать новые размеры экрана, и глобальное свойство [game.isPortrait](Game#isportrait--boolean) будет содержать информацию о новой ориентации экрана.
+This method is triggered when the size or orientation of the game screen changes. Adding this method to a game object makes sense only in projects with a dynamic screen size (See project setting [dynamicStageSize](#dynamicStageSize)) or projects with automatic screen orientation (See project setting [screenOrientation](ProjectSettings#screenorientation--string)). When this method is called, the global values of the game screen width and height ([game.W](Game#w--number), [game.H](Game#h--number)) will contain the new screen sizes, and the global property [game.isPortrait](Game#isportrait--boolean) will contain information about the new screen orientation.
 _____________________________________________
 
 #### onLanguageChanged()
-Данный метод срабатывает при изменении текущего языка игры через вызов глобального метода [L.setCurrentLanguage()](utils.L#lsetcurrentlanguagelanguageid--string). Метод *onLanguageChanged* необходим объектам, которые создают динамические текстовые сообщения из текстовых ресурсов, получаемых по ключу из метода [L](utils.L). Например, встроенный компонент [Text](components.Text), имеет данный метод и обновляет текст заданный через свойство [translatableText](#translatableText).
+This method is triggered when the current game language is changed by calling the global method [L.setCurrentLanguage()](utils.L#lsetcurrentlanguagelanguageid--string). The *onLanguageChanged* method is necessary for objects that create dynamic text messages from text resources obtained by key from the [L](utils.L) method. For example, the built-in component [Text](components.Text) has this method and updates the text set through the [translatableText](#translatableText) property.
 _____________________________________________
 
 #### _onDisableByTrigger()
-Данный метод срабатывает в момент, когда родительский компонент [Trigger](components.Trigger), если таковой имеется в цепочке родителей объекта, переходит в неактивное состояние. Может быть полезен при разработке интерактивных (кликабельных) объектов.
+This method is triggered when the parent component [Trigger](components.Trigger), if any, in the object's parent chain, transitions to an inactive state. It may be useful when developing interactive (clickable) objects.
 
-Методы времени редактирования сцены
+Scene Editing Time Methods
 ----------------------------
 
-Методы, описанные в данном разделе, отвечают только за поведение объекта во время редактирования сцены в игровом редакторе. Объявления данных методов следует заключать в [теги условной компиляции](Custom-Components#tags), так как в релизном или отладочном билде игры (вне игрового редактора) они не используются.
-
-
+The methods described in this section are responsible only for the behavior of the object during scene editing in the game editor. The declarations of these methods should be enclosed in [conditional compilation tags](Custom-Components#tags), as they are not used in the release or debug game build (outside the game editor).
 
 #### __EDITOR_onCreate()
-Данный метод вызывается после того, как новый экземпляр данного компонента добавлен на сцену через окно [Classes](editor.Classes). Он не вызывается при добавлении на сцену префаба, или вставке объекта из буфера обмена.
+This method is called after a new instance of this component is added to the scene through the [Classes](editor.Classes) window. It is not called when adding a prefab to the scene or pasting an object from the clipboard.
 _____________________________________________
 #### __beforeDestroy()
-Данный метод вызывается во время удаления объекта со сцены, как во время редактирования сцены, так и в то время, когда сцена запущена на выполнение. Метод [onRemove](Custom-Components#onremove) же, является методом игровой логики, и вызывается только при удалении объекта, когда сцена запущена.
+This method is called when the object is removed from the scene, both during scene editing and when the scene is running. The [onRemove](Custom-Components#onremove) method, on the other hand, is a game logic method and is called only when the object is removed while the scene is running.
 _____________________________________________
 #### __onSelect()
-Срабатывает при выделении объекта в дереве сцены.
+Triggered when the object is selected in the scene tree.
 _____________________________________________
 #### __onUnselect()
-Срабатывает при снятии выделения с объекта.
+Triggered when the object is deselected.
 _____________________________________________
 #### __onChildSelected()
-Срабатывает при выделении любого дочернего объекта.
+Triggered when any child object is selected.
 _____________________________________________
 #### __beforeSerialization()
-Вызывается перед сохранением сцены в файл (перед сериализацией сцены). Позволяет очистить данные, или дочернюю иерархию, которые не должны сохраняться в файл.
+Called before saving the scene to a file (before scene serialization). Allows clearing data or child hierarchy that should not be saved to the file.
 
-> Сериализация - процесс преобразования сцены в набор данных, пригодных для хранения в файле, с возможностью последующего восстановления состояния сцены из этих данных. Так как механизм отмены действий [undo/redo](editor.MainMenu#undo-redo), использует сериализацию, то методы связанные с сериализацией вызываются после любого редактирования сцены, а методы связанный с десериализацией вызываются при любой отмене или повторе действия клавишами *Ctrl + Z*, *Ctrl + Y*.
+> Serialization is the process of converting a scene into a set of data suitable for storage in a file, with the ability to subsequently restore the scene's state from this data. Since the undo/redo mechanism [undo/redo](editor.MainMenu#undo-redo) uses serialization, methods related to serialization are called after any scene editing, and methods related to deserialization are called when any action is undone or redone with the *Ctrl + Z*, *Ctrl + Y* keys.
 _____________________________________________
 #### __afterSerialization()
-Вызывается после сохранения сцены в файл (после сериализации сцены).
+Called after saving the scene to a file (after scene serialization).
 _____________________________________________
 #### __beforeDeserialization()
-Вызывается перед загрузкой сцены из файла (перед десериализацией сцены).
+Called before loading the scene from a file (before scene deserialization).
 _____________________________________________
 #### __afterDeserialization()
-Вызывается после загрузки сцены из файла (после десериализации сцены).
+Called after loading the scene from a file (after scene deserialization).
 _____________________________________________
 #### __goToPreviewMode()
-Вызывается при нажатии в редакторе свойств кнопки "Предпросмотр", дескриптор которой генерируется методом [makePreviewModeButton](Fields-Overview#makepreviewmodebutton--title--string-helpurl--string).
+Called when the "Preview" button is pressed in the properties editor, the descriptor of which is generated by the [makePreviewModeButton](Fields-Overview#makepreviewmodebutton--title--string-helpurl--string) method.
 _____________________________________________
 #### __exitPreviewMode()
-Вызывается при выходе из режима предпросмотра. Подробнее о кнопке перехода в режим предпросмотра: [makePreviewModeButton](Fields-Overview#makepreviewmodebutton--title--string-helpurl--string).
+Called when exiting preview mode. More about the preview mode button: [makePreviewModeButton](Fields-Overview#makepreviewmodebutton--title--string-helpurl--string).
 
 > <a id="custom-scenes-methods" class="anchor" href="#custom-scenes-methods" aria-hidden="true"></a>
-Игровые методы Custom сцены
+Game Methods of a Custom Scene
 ----------------------------
-Сцена, в дополнение к методам, описанный выше, имеет несколько методов, присущих только для сцен. Эти методы управляют временем жизни сцены, и взаимодействием с игроком. Да
+In addition to the methods described above, the scene has several methods specific only to scenes. These methods manage the scene's lifecycle and interaction with the player.
 
 #### onShow()
-Метод срабатывает при появлении сцены на экране.
-> Если в проекте используются [звуки с отложенной загрузкой](editor.Sounds#loading), то для таких звуков, если планируется их использование в данной сцене, следует вызвать предзагрузку (метод [Lib.preloadSound](Lib#libpreloadsoundsoundid--string)).
+The method is triggered when the scene appears on the screen.
+> If the project uses [sounds with delayed loading](editor.Sounds#loading), then for such sounds, if they are planned to be used in this scene, preloading should be called (method [Lib.preloadSound](Lib#libpreloadsoundsoundid--string)).
 
-Сцена может появиться на экране как впервые, так и повторно, при ее возврате из [стека сцен](Development-Basics#scenes-stack).
-Между вызовом метода *onShow*, и первым вызовом метода *update* сцены, может пройти неопределенное время, в случае, если на сцене имеются объекты, требующие подгрузки ресурсов, либо текущий фейдер [game.currentFader](Game#currentfader--displayobject) имеет присоединенные к нему [SceneLinkedPromise](components.SceneLinkedPromise) объекты.
+The scene can appear on the screen both for the first time and again when it returns from the [scenes stack](Development-Basics#scenes-stack).
+An indefinite time may pass between the *onShow* method call and the first call of the scene's *update* method if there are objects on the scene requiring resource loading, or the current fader [game.currentFader](Game#currentfader--displayobject) has [SceneLinkedPromise](components.SceneLinkedPromise) objects attached to it.
 _____________________________________________
 #### onHide()
-Метод срабатывает при скрытии сцены с экрана. Сцена может скрываться как при ее закрытии (уничтожении), так и при уходе в стек сцен, когда другая сцена открывается поверх текущей.
+The method is triggered when the scene is hidden from the screen. The scene can be hidden both when it is closed (destroyed) and when it goes into the scenes stack when another scene opens on top of the current one.
 _____________________________________________
 #### onMouseDown(gameMouse, pixiEvent)
-Метод срабатывает при нажатии игроком кнопки мыши или сенсорного экрана.
-**gameMouse** - ссылка на объект [game.mouse](Game#mouse), содержащий упрощенную информацию о текущем состоянии игрового курсора на сцене.
-**pixiEvent** - исходное PIXI событие [PIXI.interaction.InteractionEvent](http://pixijs.download/fix/color-utils-docs/docs/PIXI.interaction.InteractionEvent.html).
+The method is triggered when the player presses the mouse button or touch screen.
+**gameMouse** - a reference to the [game.mouse](Game#mouse) object containing simplified information about the current state of the game cursor on the scene.
+**pixiEvent** - the original PIXI event [PIXI.interaction.InteractionEvent](http://pixijs.download/fix/color-utils-docs/docs/PIXI.interaction.InteractionEvent.html).
 _____________________________________________
 #### onMouseMove(gameMouse, pixiEvent)
-Метод срабатывает при движении игрового курсора по сцене. Аргументы, передаваемые в данный метод, совпадают с аргументами метода [onMouseDown](Custom-Components#onmousedowngamemouse-pixievent).
+The method is triggered when the game cursor moves across the scene. The arguments passed to this method match the arguments of the [onMouseDown](Custom-Components#onmousedowngamemouse-pixievent) method.
 _____________________________________________
 #### onMouseUp(gameMouse, pixiEvent)
-Метод срабатывает при отпускании игроком кнопки мыши или сенсорного экрана. Аргументы, передаваемые в данный метод, совпадают с аргументами метода [onMouseDown](Custom-Components#onmousedowngamemouse-pixievent).
+The method is triggered when the player releases the mouse button or touch screen. The arguments passed to this method match the arguments of the [onMouseDown](Custom-Components#onmousedowngamemouse-pixievent) method.
 
 <a id="pool" class="anchor" href="#pool" aria-hidden="true"></a>
-Пулинг экранных объектов
+Pooling Screen Objects
 ----------------------------
 
-В целях оптимизации расхода памяти, в Thing-Engine используется Пулинг (повторное использование) для всех экранных объектов. При удалении объекта с экрана, он складывается в специальное хранилище - *Пул*. В следующий раз, когда в игре необходимо создать новый объект определенного типа, первым делом проверяется, нет ли в пуле готового объекта такого типа, и если такой объект имеется, то именно он используется как вновь созданный. Все редактируемые свойства такого объекта будут приведены к тем значениям, которые ему были заданы в редакторе свойств, либо к значениям по умолчанию.
-Однако, по мимо редактируемых полей, разработчик может создавать объекту произвольные свойства из *javascript*. За очисткой таких свойств необходимо следить разработчику самостоятельно, инициализируя их в методе [init](#init), либо очищая в методе [onRemove](Custom-Components#onremove).
-> Для отслеживания ошибок, связанных с неочищенными данными, в Thing-Editor существует механизм защиты доступа к устаревшим ссылкам. При создании объекта, проверяются все его свойства на наличие ссылок на экранные объекты, оставшиеся неочищенными при его прошлом использовании. Такие ссылки подменяются на специальный объект, выкидывающий [ошибку](Error-Messages#10041) при попытке обращения к любому из его свойств.
+For memory optimization purposes, Thing-Engine uses Pooling (reuse) for all screen objects. When an object is removed from the screen, it is placed in a special storage - *Pool*. The next time a new object of a certain type needs to be created in the game, it first checks if there is a ready object of that type in the pool, and if such an object exists, it is used as newly created. All editable properties of such an object will be reset to the values set in the properties editor or to default values.
+However, in addition to editable fields, the developer can create arbitrary properties for the object from *javascript*. The developer must independently monitor the clearing of such properties by initializing them in the [init](#init) method or clearing them in the [onRemove](Custom-Components#onremove) method.
+> To track errors related to uncleared data, Thing-Editor has a mechanism to protect access to outdated references. When an object is created, all its properties are checked for references to screen objects left uncleared during its previous use. Such references are replaced with a special object that throws an [error](Error-Messages#10041) when attempting to access any of its properties.
 
-Расширенные данные объекта
+Extended Object Data
 ----------------------------
-В игровом редакторе, каждый объект сцены требует хранения дополнительной информации об объекте, необходимой при редактировании сцены. Данная информация вынесена за пределы объекта, чтобы не пересекаться с игровыми свойствами объекта. Для получения этих данных используется глобальный метод:
+In the game editor, each scene object requires storing additional information about the object necessary for scene editing. This information is taken outside the object to avoid overlapping with the object's game properties. To obtain this data, a global method is used:
 ### __getNodeExtendData ( displayObject ) : Object
-Данный метод возвращает объект, в котором хранятся поля расширенных данных. Это объект имеет следующие зарезервированные Thing-Editor свойства:
+This method returns an object containing fields of extended data. This object has the following reserved Thing-Editor properties:
 
 #### childsExpanded : Boolean
-Имеет значение *true*, если в [дереве сцены](editor.SceneTree) его дочерние объекты развернуты в данный момент. Свойство доступно как для чтения так и для записи.
+Has a value of *true* if its child objects are currently expanded in the [scene tree](editor.SceneTree). The property is available for both reading and writing.
 _____________________________________________
 #### isSelected : Boolean
-Имеет значение *true*, если объект выделен. Это свойство доступно только для чтения.
+Has a value of *true* if the object is selected. This property is read-only.
 _____________________________________________
 #### hidePropsEditor : Boolean
-Установка этому полю значения *true*, скрывает редактор свойств для данного объекта, однако объект может быть передвинут или повернут через контрольные элементы [окна Viewport](editor.Viewport). Данное поле используется, например, для скрытия свойств вершин при редактировании многоугольника в компоненте [Shape](#shape).
+Setting this field to *true* hides the properties editor for this object, but the object can be moved or rotated through the control elements of the [Viewport window](editor.Viewport). This field is used, for example, to hide vertex properties when editing a polygon in the [Shape](#shape) component.
 _____________________________________________
 #### rotatorLocked : Boolean
-Установка этому полю значения *true*, скрывает контрольный элемент вращения в [окне Viewport](editor.Viewport) для данного объекта.
+Setting this field to *true* hides the rotation control element in the [Viewport window](editor.Viewport) for this object.
 _____________________________________________
 #### hidden : Boolean
-Установка этому полю значения *true*, делает объект невидимым в дереве сцены. Используется для скрытия служебных объектов, генерируемых компонентами как объекты предпросмотра.
+Setting this field to *true* makes the object invisible in the scene tree. It is used to hide service objects generated by components as preview objects.
 _____________________________________________
 #### noSerialize : Boolean
-Установка этому полю значения *true*, отключает сохранение объекта в файл при сериализации. Используется для предотвращения сохранения в файл служебных объектов, генерируемых компонентами как объекты предпросмотра. Устанавливать данный флаг не требуется если флаг [hidden](#hidden) уже установлен.
+Setting this field to *true* disables saving the object to a file during serialization. It is used to prevent saving service objects generated by components as preview objects to a file. Setting this flag is not required if the [hidden](#hidden) flag is already set.
 _____________________________________________
 #### isPreviewObject : Boolean
-Имеет значение *true*, если данный объект является [префабом](Development-Basics#prefab), открытым в данный момент для редактирования. Подробнее: [Редактирование префабов](Development-Basics#prefab).
+Has a value of *true* if this object is a [prefab](Development-Basics#prefab) currently open for editing. More details: [Editing Prefabs](Development-Basics#prefab).
 _____________________________________________
 
-[<- Предыдущая страница](Development-Basics)
-[Следующая страница ->](Fields-Overview)
+[<- Previous Page](Development-Basics)
+[Next Page ->](Fields-Overview)
 
-Связанные темы:
+Related Topics:
 ----------------------------
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
 
-[Редактируемые поля](Fields-Overview)
+[Editable Fields](Fields-Overview)
 
 [PIXI.js](https://www.pixijs.com/)
 

@@ -1,90 +1,120 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/tileGrid.png) Tilemap
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/tileGrid.png) Tilemap
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**Tilemap** - компонент для редактирования и эффективной отрисовки тайловых карт.
+**Tilemap** - a component for editing and efficiently rendering tile maps.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### image
-Тип: [String](Fields-Overview#String)
 
-Название изображения, которое будет использоваться в качестве текстуры тайловой карты. В редакторе свойств это поле выглядит в виде [выпадающего списка](editor.Properties#select), в котором находятся все изображения из папки `img`. В коде это свойство принимает строковое значение, которое является путем к файлу изображения, начиная от папки '/img/' проекта.
+Type: [String](Fields-Overview#String)
 
-Заданная текстура будет поделена на тайлы, начиная с левого верхнего угла, горизонтальными рядами. Ширина каждого тайла определяется суммой полей [tileW](#tileW) + [wField](#wField). Высота - суммой [tileH](#tileH) + [hField](#hField). Каждому тайлу присваивается код изображения, начиная с нуля.
-_____________________________________________
+The name of the image to be used as the texture for the tile map. In the properties editor, this field appears as a [dropdown list](editor.Properties#select) containing all images from the `img` folder. In code, this property takes a string value, which is the path to the image file starting from the project's '/img/' folder.
+
+The specified texture will be divided into tiles, starting from the top-left corner, in horizontal rows. The width of each tile is determined by the sum of the fields [tileW](#tileW) + [wField](#wField). The height is the sum of [tileH](#tileH) + [hField](#hField). Each tile is assigned an image code, starting from zero.
+
+---
+
 #### tilemap
 
-Это поле хранит данные об изображении каждого тайла. В javascript обращение к этому полю не имеет смысла, так как информация о тайлах запрашивается и задается через соответствующие методы, описанные ниже. В редакторе свойств поле представляет из себя кнопку, открывающую [Редактор тайловой карты](editor.TileEditor) с горячей клавишей (Ctrl + L).
-_____________________________________________
+This field stores data about each tile's image. In JavaScript, accessing this field is meaningless, as information about tiles is requested and set through the corresponding methods described below. In the properties editor, the field is a button that opens the [Tile Map Editor](editor.TileEditor) with a hotkey (Ctrl + L).
+
+---
+
 #### rows
-Тип: [Number](Fields-Overview#Number)
 
-Высота карты в тайлах.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The height of the map in tiles.
+
+---
+
 #### columns
-Тип: [Number](Fields-Overview#Number)
 
-Ширина карты в тайлах.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The width of the map in tiles.
+
+---
+
 #### tileW
-Тип: [Number](Fields-Overview#Number)
 
-Ширина тайла в пикселях.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The width of a tile in pixels.
+
+---
+
 #### tileH
-Тип: [Number](Fields-Overview#Number)
 
-Высота тайла в пикселях.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The height of a tile in pixels.
+
+---
+
 #### wField
-Тип: [Number](Fields-Overview#Number)
 
-Ширина поля перекрытия тайла в пикселях по оси *x*.
+Type: [Number](Fields-Overview#Number)
 
-Для избежания эффекта "сетки", вызванного фильтрацией текстур, в *Tilemap* предусмотрено наложение одного тайла на другой. Увеличение значения данного поля увеличит ширину наложения. При этом увеличится область каждого тайла на исходной текстуре (будут добавлены поля слева и справа). Наложение позволяет использовать тайлы с неровными краями, что может быть использовано для эффекта перехода между разными тайлами.
-_____________________________________________
+The width of the tile overlap field in pixels along the _x_ axis.
+
+To avoid the "grid" effect caused by texture filtering, _Tilemap_ provides for one tile to overlap another. Increasing the value of this field will increase the width of the overlap. At the same time, the area of each tile on the original texture will increase (fields will be added to the left and right). Overlapping allows the use of tiles with uneven edges, which can be used for the effect of transitioning between different tiles.
+
+---
+
 #### hField
-Тип: [Number](Fields-Overview#Number)
 
-Высота поля перекрытия тайла в пикселях по оси *y*.
+Type: [Number](Fields-Overview#Number)
 
-Для избежания эффекта "сетки", вызванного фильтрацией текстур, в *Tilemap* предусмотрено наложение одного тайла на другой. Увеличение значения данного поля увеличит высоту наложения. При этом увеличится область каждого тайла на исходной текстуре (будет добавлены поля сверху и снизу). Наложение позволяет использовать тайлы с неровными краями, что может быть использовано для эффекта перехода между разными тайлами.
+The height of the tile overlap field in pixels along the _y_ axis.
 
-------------------------
+To avoid the "grid" effect caused by texture filtering, _Tilemap_ provides for one tile to overlap another. Increasing the value of this field will increase the height of the overlap. At the same time, the area of each tile on the original texture will increase (fields will be added to the top and bottom). Overlapping allows the use of tiles with uneven edges, which can be used for the effect of transitioning between different tiles.
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 ##### getTile (x : Number, y : Number)
-**Возвращаемый тип:** Number
 
-Возвращает код изображения тайла по указанным координатам. -1 означает пустой тайл.
-______________________________________________
+**Return type:** Number
+
+Returns the image code of the tile at the specified coordinates. -1 means an empty tile.
+
+---
+
 ##### setTile (x : Number, y : Number, tileImageId : Number)
 
-Устанавливает код изображения для тайла по указанным координатам. -1 очистит заданный тайл.
-______________________________________________
+Sets the image code for the tile at the specified coordinates. -1 will clear the specified tile.
+
+---
+
 ##### clear ()
 
-Очищает все тайлы карты. Каждому тайлу будет присвоен код изображения -1;
-______________________________________________
+Clears all tiles on the map. Each tile will be assigned an image code of -1;
+
+---
+
 #### createTypedMap()
-**Возвращаемый тип:** Array\<Number\>
 
-Возвращает массив, содержащий информацию о типе каждого тайла. Тип тайла получается на основе кода изображения. Формула преобразования кода изображения в тип тайла задается разработчиком через определение глобального объекта [Tilemap.tileMapProcessor](tileMapProcessor).
+**Return type:** Array\<Number\>
 
-[<- Предыдущая страница](components.ProgressBar)
-[Следующая страница ->](components.FlyText)
+Returns an array containing information about the type of each tile. The tile type is derived from the image code. The formula for converting the image code to the tile type is set by the developer through the definition of the global object [Tilemap.tileMapProcessor](tileMapProcessor).
 
-Связанные темы:
-----------------------------
-[редактор тайловых карт](editor.TileEditor)
+[<- Previous page](components.ProgressBar.md)
+[Next page ->](components.FlyText.md)
+
+## Related topics:
+
+[tile map editor](editor.TileEditor)
 
 [Tilemap.tileMapProcessor](tileMapProcessor)
 
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
 
-[Редактируемые поля](Fields-Overview)
+[Editable fields](Fields-Overview)
+
+```
+
+```

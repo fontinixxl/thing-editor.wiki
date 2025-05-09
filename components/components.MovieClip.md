@@ -1,112 +1,137 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/movie.png) MovieClip
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/movie.png) MovieClip
 
-Наследуется от [DSprite](components.DSprite), и включает в себя все его свойства.
+Inherits from [DSprite](components.DSprite), and includes all its properties.
 
-**MovieClip** - самый главный и мощный компонент Thing-Editor, который позволяет визуально задать анимацию для всех его свойств. Сложные анимации создаются путем вложения множества *MovieClip* компонентов друг в друга. *MovieClip* имеет на таймлайне "метки перехода", позволяющие программно переключать анимацию в любой момент. Переключение анимации происходит бесшовно, из любого состояния. Ключевые кадры поддерживают вызовы методов (callback) которые можно использовать для запуска других анимаций, воспроизведения звуков, передачи событий в javascript код. [подробнее про редактор анимаций (Timeline)](editor.Timeline)
+**MovieClip** is the main and most powerful component of Thing-Editor, which allows you to visually set animation for all its properties. Complex animations are created by nesting multiple _MovieClip_ components into each other. _MovieClip_ has "transition labels" on the timeline, allowing you to programmatically switch animations at any moment. Animation switching occurs seamlessly, from any state. Keyframes support method calls (callbacks) that can be used to trigger other animations, play sounds, or send events to JavaScript code. [more about the animation editor (Timeline)](editor.Timeline)
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### isPlaying
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Свойство, определяющее воспроизводится ли анимация в данный момент.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+A property that determines whether the animation is currently playing.
+
+---
+
 #### delay
-Тип: [Number](Fields-Overview#Number)
 
-Это поле позволяет приостановить воспроизведение анимации, на заданное количество кадров. До тех пор пока значение этого поля больше нуля, оно уменьшается на единицу каждый кадр, при этом, анимация стоит на месте. В том случае, когда поле [isPlaying](#isPlaying) находится в состоянии выключено (false), *delay* свойство не уменьшается.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+This field allows you to pause the animation playback for a specified number of frames. As long as the value of this field is greater than zero, it decreases by one each frame, while the animation remains stationary. When the [isPlaying](#isPlaying) field is turned off (false), the _delay_ property does not decrease.
+
+---
+
 #### timeline
 
-Это поле хранит данные об анимации. В javascript обращение к этому полю не имеет смысла.  В редакторе свойств оно представляет из себя кнопку, открывающую [Редактор анимаций](editor.Timeline) с горячей клавишей (Ctrl + L). Все подробности о работе с анимацией вы найдете в описании [Редактора анимаций](editor.Timeline)
-_____________________________________________
-#### __logLevel
+This field stores animation data. In JavaScript, accessing this field is meaningless. In the properties editor, it is represented as a button that opens the [Animation Editor](editor.Timeline) with the hotkey (Ctrl + L). You will find all the details about working with animation in the description of the [Animation Editor](editor.Timeline).
 
-Это поле включает логирование событий происходящих в данном экземпляре *MovieClip* во время выполнения игры. Поддерживается три уровня логирования: *level 1* - отображает информацию о переходах на метки анимации, *level 2* - отображает информацию о вызовах callback из ключевых кадров анимации, *break on callbacks* - вызывает остановку выполнения *javascript* перед вызовом каждого callback из ключевых кадров анимации, что позволяет пошагово отладить вызов.
-_____________________________________________
-#### __previewFrame
+---
 
-Данное поле определяет кадр [таймлайна](editor.Timeline), который будет взят в качестве состояния по умолчанию для данного *MovieClip* объекта. Например, если анимация некоторого объекта начинается с полной прозрачности (alpha = 0), то в режиме редактирования сцены, такой объект будет полностью прозрачным и невидимым, пока его не выделить в дереве сцены. Если необходимо, чтобы такой объект был постоянно видим в окне сцены - нужно установить его *__previewFrame* на кадр, в котором его *alpha* больше нуля. Быстро задать *__previewFrame* можно кликом по шкале времени [таймлайна](editor.Timeline) с зажатой клавишей Ctrl.
+#### \_\_logLevel
 
-Поле *__previewFrame* не включается в релизный билд игры, так как его название начинается с двойного знака подчеркивания. [Подробнее о именовании редактируемых полей](Fields-Overview#fields-naming)
+This field enables logging of events occurring in this instance of _MovieClip_ during game execution. Three logging levels are supported: _level 1_ - displays information about transitions to animation labels, _level 2_ - displays information about callback calls from animation keyframes, _break on callbacks_ - stops JavaScript execution before each callback call from animation keyframes, allowing for step-by-step debugging of the call.
 
-------------------------
+---
 
-Методы:
-------------------------
+#### \_\_previewFrame
 
-#### gotoLabel (*labelName* : [String](Fields-Overview#String))
+This field determines the frame of the [timeline](editor.Timeline) that will be taken as the default state for this _MovieClip_ object. For example, if an object's animation starts with full transparency (alpha = 0), then in scene editing mode, such an object will be completely transparent and invisible until it is selected in the scene tree. If you need such an object to be constantly visible in the scene window, you should set its _\_\_previewFrame_ to a frame where its _alpha_ is greater than zero. You can quickly set _\_\_previewFrame_ by clicking on the timeline scale [timeline](editor.Timeline) while holding the Ctrl key.
 
-Метод, позволяющий сделать переход MovieClip`а к определенной точке на временной шкале, заданной в [редакторе анимаций (Timeline)](editor.Timeline).
-______________________________________________
-#### gotoRandomLabel(*labelName1* : String, *labelName2* : String, ...)
+The _\_\_previewFrame_ field is not included in the game's release build because its name starts with a double underscore. [More about naming editable fields](Fields-Overview#fields-naming)
 
-Метод, позволяющий сделать переход MovieClip`а к случайной метке. Каждая метка передается в виде отдельного параметра. Данный метод позволяет делать случайные переходы по анимации, без написания дополнительного кода, через назначения данного метода ключевому кадру в качестве значения для [action](editor.Timeline#Action) свойства.
-Указание одного и того-же имени метки более одного раза, увеличивает шанс перехода на данную метку. Если одна или несколько меток указаны пустыми, то выпадение такой пустой метки для перехода будет проигнорировано, что позволяет с некоторой вероятностью продолжить анимацию без перехода куда либо.
-______________________________________________
-#### gotoLabelIf(*labelName* : String, *variablePath* : String, invert: Boolean)
+---
 
-Переход MovieClip'а на указанную метку, в случае если значение переменной, указанной по пути **variablePath**, является истинным. Формат указания пути к переменной совпадает с форматом [Data-Path редактора](editor.Properties#data-path). Параметр **invert** позволяет инвертировать условие перехода. Данный метод введен для возможности условных переходов в [редакторе анимаций (Timeline)](editor.Timeline), без написания дополнительного кода. см. [Пример](editor.Timeline#gotolabelif-example)
-______________________________________________
-#### gotoLabelRecursive (*labelName* : [String](Fields-Overview#String))
+## Methods:
 
-Метод вызывает переход *MovieClip*'а и всех вложенных в него *MovieClip*'ов к метке на временной шкале. Если какой-либо из *MovieClip*'ов не имеет метки с заданным именем, действие метода для него игнорируется.
+#### gotoLabel (_labelName_ : [String](Fields-Overview#String))
 
-> Важно заметить, что не смотря на то, что описание метода *gotoLabelRecursive()* находится в данном разделе, физически это метод находится в компоненте [Container](components.Container#) от которого наследуются все остальные компоненты, по этому, данный метод может быть вызван для любого компонента Thing-Editor.
+A method that allows transitioning the MovieClip to a specific point on the timeline, set in the [animation editor (Timeline)](editor.Timeline).
 
-Благодаря своему рекурсивному действию, метод gotoLabelRecursive может использоваться для гибкого управления происходящими на игровом экране событиями. Например если в игре имеется некоторое событие *game-over*, то в javascript при наступлении окончания игры, можно добавить строку *game.currentScene.gotoLabelRecursive('game-over');*, которая заденет все до единого MovieClip'ы, присутствующие на сцене. Теперь, к примеру, чтобы некоторый игровой персонаж, начинал злостно смеяться в тот момент, когда игрок проиграл, достаточно добавить на timeline такого персонажа метку с именем *game-over* которая будет указывать на анимацию смеха.
+---
 
-При этом game-over метку может содержать только голова персонажа, а остальные MovieClip'ы из которых он состоит - нет. В этом случае персонаж может начать смеяться, продолжив свое предыдущее действие остальными частями тела.
+#### gotoRandomLabel(_labelName1_ : String, _labelName2_ : String, ...)
 
-В дальнейшем вам может прийти идея другого персонажа, который может начать плакать при наступлении события 'game-over', для того чтобы эта новая идея заработал вам достаточно создать этому персонажу метку game-over и соответствующую анимацию на таймлайне.
+A method that allows transitioning the MovieClip to a random label. Each label is passed as a separate parameter. This method allows for random animation transitions without writing additional code, by assigning this method to a keyframe as a value for the [action](editor.Timeline#Action) property.
+Specifying the same label name more than once increases the chance of transitioning to that label. If one or more labels are specified as empty, the occurrence of such an empty label for transition will be ignored, allowing the animation to continue without transitioning anywhere.
 
-Такой подход дает большую гибкость, и избавляет от необходимости синхронизировать javascript код с добавляемыми/удаляемыми *MovieClip*'ами, оставляя javascript код очень компактным, даже для персонажей/объектов с очень сложной иерархией.
+---
 
-[Подробнее об анимации в Thing-Editor](editor.Timeline)
+#### gotoLabelIf(_labelName_ : String, _variablePath_ : String, invert: Boolean)
 
-______________________________________________
-#### hasLabel (*labelName* : [String](Fields-Overview#String))
-Возвращаемое значение: [String](Fields-Overview#Boolean)
+Transitions the MovieClip to the specified label if the value of the variable specified by **variablePath** is true. The format for specifying the variable path matches the format of the [Data-Path editor](editor.Properties#data-path). The **invert** parameter allows inverting the transition condition. This method is introduced for conditional transitions in the [animation editor (Timeline)](editor.Timeline) without writing additional code. See [Example](editor.Timeline#gotolabelif-example)
 
-Метод, проверяющий имеется ли у *MovieClip* метка с заданным именем.
+---
 
-______________________________________________
+#### gotoLabelRecursive (_labelName_ : [String](Fields-Overview#String))
+
+This method triggers the transition of the _MovieClip_ and all nested *MovieClip*s to a label on the timeline. If any of the *MovieClip*s do not have a label with the specified name, the method's action is ignored for them.
+
+> It is important to note that although the description of the _gotoLabelRecursive()_ method is in this section, physically this method is located in the [Container](components.Container#) component from which all other components inherit, so this method can be called for any Thing-Editor component.
+
+Thanks to its recursive action, the gotoLabelRecursive method can be used for flexible control of events occurring on the game screen. For example, if there is a certain _game-over_ event in the game, you can add the line _game.currentScene.gotoLabelRecursive('game-over');_ in JavaScript when the game ends, which will affect every single MovieClip present on the scene. Now, for example, to make a game character start laughing maliciously when the player loses, it is enough to add a label named _game-over_ on the character's timeline that points to the laughter animation.
+
+At the same time, the game-over label may only be contained in the character's head, while the other MovieClips it consists of do not. In this case, the character can start laughing while continuing its previous action with the rest of its body parts.
+
+In the future, you might come up with the idea of another character who can start crying when the 'game-over' event occurs. To make this new idea work, you just need to create a game-over label for this character and the corresponding animation on the timeline.
+
+This approach provides great flexibility and eliminates the need to synchronize JavaScript code with added/removed *MovieClip*s, keeping the JavaScript code very compact, even for characters/objects with very complex hierarchies.
+
+[More about animation in Thing-Editor](editor.Timeline)
+
+---
+
+#### hasLabel (_labelName_ : [String](Fields-Overview#String))
+
+Return value: [String](Fields-Overview#Boolean)
+
+A method that checks if a _MovieClip_ has a label with the specified name.
+
+---
+
 #### play ()
 
-Метод, запускающий анимацию. Действие этого метода равносильно присвоению *isPlaying = true*. Данный метод добавлен для возможности управление анимацией в [callbacks редакторе](editor.Properties#call)
+A method that starts the animation. The action of this method is equivalent to setting _isPlaying = true_. This method is added for animation control in the [callbacks editor](editor.Properties#call)
 
-______________________________________________
+---
+
 #### stop ()
 
-Метод, останавливающий анимацию. Действие этого метода равносильно присвоению *isPlaying = false*. Данный метод добавлен для возможности управление анимацией в [callbacks редакторе](editor.Properties#call)
+A method that stops the animation. The action of this method is equivalent to setting _isPlaying = false_. This method is added for animation control in the [callbacks editor](editor.Properties#call)
 
-______________________________________________
+---
+
 #### playRecursive ()
 
-Этот метод устанавливает *this.isPlaying = true* как для самого *MovieClip*, так и для всех вложенных в него *MovieClip*'ов.
+This method sets _this.isPlaying = true_ for both the _MovieClip_ itself and all nested *MovieClip*s.
 
-______________________________________________
+---
+
 #### stopRecursive ()
 
-Этот метод устанавливает *this.isPlaying = false* как для самого *MovieClip*, так и для всех вложенных в него *MovieClip*'ов.
-______________________________________________
-#### __EDITOR_getKeyframeIcon (action)
+This method sets _this.isPlaying = false_ for both the _MovieClip_ itself and all nested *MovieClip*s.
 
-Данный метод позволяет добавить собственные иконки для ключевых кадров, компонентам, унаследованным от *MovieClip*. Объявление данного метода должно быть обернуто в [теги условной компиляции /// #if EDITOR, /// #endif](Custom-Components#tags)
+---
 
-[<- Предыдущая страница](components.DSprite)
-[Следующая страница ->](components.Text)
+#### \_\_EDITOR_getKeyframeIcon (action)
 
-Связанные темы:
-----------------------------
-[Редактор анимаций (Timeline)](editor.Timeline)
+This method allows adding custom icons for keyframes to components inherited from _MovieClip_. The declaration of this method should be wrapped in [conditional compilation tags /// #if EDITOR, /// #endif](Custom-Components#tags)
 
-[Свойства, унаследованные от DSprite](components.DSprite#xSpeed)
+[<- Previous page](components.DSprite.md)
+[Next page ->](components.Text.md)
 
-[Компоненты](Components-Overview)
+## Related topics:
 
-[Callback редактор](editor.Properties#call)
+[Animation Editor (Timeline)](editor.Timeline)
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from DSprite](components.DSprite#xSpeed)
+
+[Components](Components-Overview)
+
+[Callback Editor](editor.Properties#call)
+
+[Editable Fields](Fields-Overview)
+
+```
+
+```

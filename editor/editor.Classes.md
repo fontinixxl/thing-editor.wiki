@@ -1,48 +1,60 @@
-Окно Компонентов (Classes)
-======================
+# Component Window (Classes)
 
-По умолчанию, *Окно Компонентов* расположено в левом нижнем углу окна редактора, и имеет вид, представленный на Рис. 1.
+By default, the _Component Window_ is located in the lower-left corner of the editor window and appears as shown in Figure 1.
 
-![Окно Компонентов](img/classes.jpg)
+![Component Window](img/classes.jpg)
 
-Рис. 1
+Figure 1
 
-Окно компонентов содержит список игровых объектов (строительных блоков), доступных для добавления на сцену.
-Компоненты объединены в группы. При клике по заголовку группы, группа сворачивается, либо раскрывается.
-В начале списка Компонентов расположены встроенные компоненты Thing-Editor, подробное описание которых приведено в разделе [Компоненты](Components-Overview). В конце списка расположена группа "Custom", в которой отображаются Custom компоненты, добавленные в игру разработчиком. (Подробнее [Разработка Custom компонентов.](Custom-Components)).
+The component window contains a list of game objects (building blocks) available for adding to the scene. Components are grouped. Clicking on a group header collapses or expands the group. At the beginning of the Component list are the built-in Thing-Editor components, detailed descriptions of which are provided in the section [Components](Components-Overview). At the end of the list is the "Custom" group, which displays Custom components added to the game by the developer. (More details in [Developing Custom Components.](Custom-Components)).
 
 <a id="search" class="anchor" href="#search" aria-hidden="true"></a>
-Каждый компонент в списке, имеет две кнопки поиска по типу: **<**, **>** при клике одной из этих кнопок на сцене производится поиска объекта, имеющего данный тип, и в случае обнаружения такого объекта, объект выделяется в дереве сцены. Данный поиск находит как объекты имеющие данный тип непосредственно, так и объекты имеющие тип, унаследованный от данного. При клике по кнопке поиска по типу с зажатой клавишей *Ctrl*, на сцене выделяются все объекты данного типа.
+Each component in the list has two type search buttons: **<**, **>**. Clicking one of these buttons searches for an object of that type on the scene, and if such an object is found, it is highlighted in the scene tree. This search finds both objects that have the given type directly and objects that have a type inherited from the given one. Clicking the type search button while holding the _Ctrl_ key highlights all objects of that type on the scene.
 
-Двойной клик по компоненту в списке, открывает для редактирования *javascript* код, в котором данный компонент реализован. *javascript* файл открывается в текстовом редакторе, привязанном в вашей системе по умолчанию для *.js* файлов.
+Double-clicking a component in the list opens the _javascript_ code in which the component is implemented for editing. The _javascript_ file opens in the text editor associated by default in your system for _.js_ files.
 
-
-> На данный момент в Thing-Editor не реализовано добавление новых объектов на сцену, их перетаскиванием из окна компонентов на сцену или в дерево сцены. Добавление новых объектов осуществляется через кнопки добавления, описанные ниже.
+> Currently, Thing-Editor does not support adding new objects to the scene by dragging them from the component window to the scene or the scene tree. New objects are added through the add buttons described below.
 
 <a id="adding" class="anchor" href="#adding" aria-hidden="true"></a>
-Элементы управления Окна Компонентов
-----------------------------------------
-В верхней части окна Компонентов расположены кнопки добавления объектов на сцену, и создания новых типов Custom компонентов:
+Component Window Controls
 
-Перед добавлением нового объекта на сцену, нужно выбрать его тип, кликом компонента из списка.
+---
+
+At the top of the Component window are buttons for adding objects to the scene and creating new types of Custom components:
+
+Before adding a new object to the scene, you need to select its type by clicking a component from the list.
 
 #### Add
-Добавляет новый объект, в корень текущей сцены. Тип добавляемого объекта определяется активным компонентов в списке Компонентов. Эта же операция выполняется при клике по компоненту в списке Компонентов с зажатыми клавишами Alt + Ctrl.
-_____________________________________________
+
+Adds a new object to the root of the current scene. The type of the added object is determined by the active component in the Component list. This operation is also performed by clicking a component in the Component list while holding the Alt + Ctrl keys.
+
+---
+
 #### Child
-Добавляет новый объект, в текущий выделенный в дереве сцены контейнер. Эта же операция выполняется при клике по компоненту в списке  Компонентов с зажатой клавишей Alt.
-_____________________________________________
+
+Adds a new object to the currently selected container in the scene tree. This operation is also performed by clicking a component in the Component list while holding the Alt key.
+
+---
+
 #### Wrap
-Оборачивает текущий выделенный на сцене объект, в новый контейнер. Тип контейнера определяется активным компонентов в списке Компонентов. Эта же операция выполняется при клике по компоненту в списке с зажатой клавишей Ctrl.
-_____________________________________________
+
+Wraps the currently selected object on the scene in a new container. The container type is determined by the active component in the Component list. This operation is also performed by clicking a component in the list while holding the Ctrl key.
+
+---
+
 #### New
-Запускает [визард нового Custom компонента]( Custom-Components#wizard).
 
-_____________________________________________
+Launches the [new Custom component wizard](Custom-Components#wizard).
 
-[<- Предыдущая страница](editor.Properties)
-[Следующая страница ->](editor.Prefabs)
+---
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+[<- Previous page](editor.Properties.md)
+[Next page ->](editor.Prefabs.md)
+
+## Related topics:
+
+[Game Editor Interface](editor.Overview)
+
+```
+
+```

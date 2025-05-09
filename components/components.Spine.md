@@ -1,128 +1,171 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/spine.png) Spine
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/spine.png) Spine
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**Spine** - компонент, позволяющий разместить на сцене анимацию созданную в [Spine](https://esotericsoftware.com)
+**Spine** - a component that allows you to place an animation created in [Spine](https://esotericsoftware.com) on the scene.
 
-Для добавления Spine анимаций в проект, необходимо скопировать .json файл и его ресурсы в подпапку папки **/img/** проекта.
+To add Spine animations to the project, you need to copy the .json file and its resources into a subfolder of the project's **/img/** folder.
 
-Пример использования Spine анимации можно найти в тестовом проекте [thing-project-example](https://github.com/Megabyteceer/thing-project-example), который устанавливается вместе с Thing-Editor в [инструкции по установке](/Megabyteceer/thing-editor#installation).
+An example of using Spine animation can be found in the test project [thing-project-example](https://github.com/Megabyteceer/thing-project-example), which is installed together with Thing-Editor in the [installation instructions](/Megabyteceer/thing-editor#installation).
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### spineData
-Тип: [String](Fields-Overview#String)
 
-В редакторе свойств, данное поле представляет из себя выпадающий список, с перечислением всех доступных в проекте Spine ресурсов. В javascript значению этого поля представляет из себя строку, в том виде как она выглядит в выпадающем списке (путь .json файлу Spine ресурса).
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+In the property editor, this field is a dropdown list enumerating all available Spine resources in the project. In JavaScript, the value of this field is a string as it appears in the dropdown list (path to the .json file of the Spine resource).
+
+---
+
 #### currentAnimation
-Тип: [String](Fields-Overview#String)
 
-Каждый Spine ресурс может содержать в себе несколько анимаций. В редакторе свойств, данное поле представляет из себя выпадающий список, с перечислением всех доступных анимаций в Spine ресурсе заданном в поле [spineData](#spineData). В javascript значению этого поля представляет из себя строку с именем анимации.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Each Spine resource can contain several animations. In the property editor, this field is a dropdown list enumerating all available animations in the Spine resource specified in the [spineData](#spineData) field. In JavaScript, the value of this field is a string with the name of the animation.
+
+---
+
 #### isPlaying
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Запускает/останавливает воспроизведение Spine анимации.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Starts/stops the playback of the Spine animation.
+
+---
+
 #### loop
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включает/выключает зацикленность Spine анимации.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enables/disables looping of the Spine animation.
+
+---
+
 #### speed
-Тип: [Number](Fields-Overview#Number)
 
-Скорость воспроизведения Spine анимации.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Playback speed of the Spine animation.
+
+---
+
 #### mixDuration
-Тип: [Number](Fields-Overview#Number)
 
-Время плавного перехода между анимациями.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Time for smooth transition between animations.
+
+---
 
 #### tint
-Тип: [Number](Fields-Overview#Number)
 
-Свойство, отвечающее за цветокоррекцию *Spine* объекта.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Property responsible for color correction of the _Spine_ object.
+
+---
 
 #### tintR
-Тип: [Number](Fields-Overview#Number)
 
-Свойство, добавленное в Thing-Editor для управления частью **tint** отвечающей за красный (Red) цвет.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Property added in Thing-Editor to control the **tint** part responsible for the red (Red) color.
+
+---
 
 #### tintG
-Тип: [Number](Fields-Overview#Number)
 
-Свойство, добавленное в Thing-Editor для управления частью **tint** отвечающей за зеленый (Green) цвет.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Property added in Thing-Editor to control the **tint** part responsible for the green (Green) color.
+
+---
 
 #### tintB
-Тип: [Number](Fields-Overview#Number)
 
-Свойство, добавленное в Thing-Editor для управления частью **tint** отвечающей за синий (Blue) цвет.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Property added in Thing-Editor to control the **tint** part responsible for the blue (Blue) color.
+
+---
 
 #### useParentTint
-Тип: [Boolean](Fields-Overview#Boolean)
 
-При включении этой опции, *Spine* объект непрерывно присваивает своему [tint](#tint) значение *tint* родителя. Это позволяет анимировать цветностью *Spine* объекта через анимацию родительского [MovieClip](components.MovieClip).
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+When this option is enabled, the _Spine_ object continuously assigns its [tint](#tint) value to the parent's _tint_. This allows animating the color of the _Spine_ object through the animation of the parent [MovieClip](components.MovieClip).
+
+---
+
 #### spinesPooling
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включает пулинг спайн контента. При удалении спайн объект будет сохранен в пул, и повторно использован при необходимости.
+Type: [Boolean](Fields-Overview#Boolean)
 
-------------------------
+Enables pooling of spine content. When a spine object is removed, it will be saved in the pool and reused if necessary.
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 ##### setCurrentAnimation (animationName : String)
 
-Устанавливает значение для [currentAnimation](#currentAnimation) поля.
-______________________________________________
+Sets the value for the [currentAnimation](#currentAnimation) field.
+
+---
+
 ##### play ()
 
-Запускает воспроизведение анимации.
-______________________________________________
+Starts the playback of the animation.
+
+---
+
 ##### playIfDifferent ()
 
-Запускает воспроизведение анимации если она не играет сейчас.
-______________________________________________
+Starts the playback of the animation if it is not currently playing.
+
+---
+
 ##### stop ()
 
-Останавливает воспроизведение анимации.
-______________________________________________
+Stops the playback of the animation.
+
+---
+
 ##### hackTextureBySlotName (slotName: String, texture: PIXI.Texture | string)
 
-Заменяет текстуру слота с именем **slotName** на текстуру **texture**, если **texture** - строка, считает что это путь к текстуре и использует [getValueByPath](utils#getvaluebypathpath--string-_this--object).
-______________________________________________
+Replaces the texture of the slot named **slotName** with the texture **texture**. If **texture** is a string, it assumes it is a path to the texture and uses [getValueByPath](utils#getvaluebypathpath--string-_this--object).
+
+---
+
 ##### Spine.allocatePool (spineDataName : String, count : Number)
-Статический метод.
-Создает в пуле несколько экземпляров Spine. **spineDataName** - текстовое имя ресурса. Значение **spineDataName** совпадает со значением поля [spineData](#spineData). **count** - задает количество объектов, которые будeт созданы.
-______________________________________________
+
+Static method.
+Creates several instances of Spine in the pool. **spineDataName** is the text name of the resource. The value of **spineDataName** matches the value of the [spineData](#spineData) field. **count** specifies the number of objects to be created.
+
+---
+
 ##### Spine.clearPool (spineDataName : String)
 
-Очищает пул спайн ресурсов. Если **spineDataName** задано, то очищаются ресурсы только для данного spine ресурса. Значение **spineDataName** совпадает со значением поля [spineData](#spineData).
-> При очиске пула могут сохраниться Spine объекты, присутствующие в данный момент на сцене.
-______________________________________________
+Clears the pool of spine resources. If **spineDataName** is specified, only resources for that spine resource are cleared. The value of **spineDataName** matches the value of the [spineData](#spineData) field.
 
+> When clearing the pool, Spine objects currently present on the scene may be retained.
 
-[<- Предыдущая страница](components.HTMLOverlay)
-[Следующая страница ->](components.SceneLinkedRequest)
+---
 
-Связанные темы:
-----------------------------
+[<- Previous page](components.HTMLOverlay.md)
+[Next page ->](components.SceneLinkedRequest.md)
 
-[Свойства, унаследованные от Container](components.Container#name)
+## Related topics:
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
 
-[Редактируемые поля](Fields-Overview)
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
 
 [Spine animation](https://esotericsoftware.com)
+
+```
+
+```

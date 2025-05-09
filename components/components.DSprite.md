@@ -1,47 +1,54 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/dsprite.png) DSprite
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/dsprite.png) DSprite
 
-Наследуется от [Sprite](components.Sprite), и включает в себя все его свойства.
+Inherits from [Sprite](components.Sprite), and includes all its properties.
 
-**DSprite** - динамический спрайт. В добавок к свойствам обычного спрайта, DSprite имеет свойства скорости [xSpeed](#xSpeed), [ySpeed](#ySpeed), [rSpeed](#rSpeed), которые часто бывают полезны при разработке игр. Эти свойства отвечают за линейное перемещение спрайта по экрану, и его непрерывное вращение. По большому счету, разработка игры сводится к управлению положением (x, y) спрайтов на экране по особому алгоритму, а управление скоростью (xSpeed, ySpeed), открывает больше возможностей. Имея информацию о текущей скорости объекта, вы можете влиять на его положение, сохраняя текущую инерцию, что очень важно для красивой анимации.
+**DSprite** - dynamic sprite. In addition to the properties of a regular sprite, DSprite has speed properties [xSpeed](#xSpeed), [ySpeed](#ySpeed), [rSpeed](#rSpeed), which are often useful in game development. These properties are responsible for the linear movement of the sprite on the screen and its continuous rotation. Essentially, game development comes down to managing the position (x, y) of sprites on the screen according to a specific algorithm, and managing speed (xSpeed, ySpeed) opens up more possibilities. Having information about the current speed of an object allows you to influence its position while maintaining current inertia, which is very important for smooth animation.
 
-Дополнительное отличие *DSprite* от [Sprite](components.Sprite) - это положение его опорной точки. У *DSprite* она расположена по центру, в то время как у *Sprite* - в левом верхнем углу.
+An additional difference of _DSprite_ from [Sprite](components.Sprite) is the position of its pivot point. In _DSprite_ it is located in the center, while in _Sprite_ it is in the top left corner.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### xSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Значение этого свойства прибавляется к [x](components.Container#x) свойству спрайта каждый кадр. Таким образом, если установить значение *xSpeed* = 1, и запустить игру, то спрайт будет двигаться вправо со скоростью 1 пиксель в кадр (60 пикселей в секунду). Меняя значение *xSpeed* мы управляем скоростью и направлением его движения. 0 - остановит спрайт.
+Type: [Number](Fields-Overview#Number)
 
-_____________________________________________
+The value of this property is added to the [x](components.Container#x) property of the sprite every frame. Thus, if you set the value _xSpeed_ = 1 and start the game, the sprite will move to the right at a speed of 1 pixel per frame (60 pixels per second). By changing the value of _xSpeed_ we control the speed and direction of its movement. 0 will stop the sprite.
+
+---
+
 #### ySpeed
-Тип: [Number](Fields-Overview#Number)
 
-Значение этого свойства прибавляется к [y](components.Container#y) свойству спрайта каждый кадр. Таким образом, если установить значение *ySpeed* = 1, и запустить игру, то спрайт будет двигаться вверх со скоростью 1 пиксель в кадр (60 пикселей в секунду). Меняя значение *ySpeed* мы управляем скоростью и направлением его движения. 0 - остановит спрайт.
+Type: [Number](Fields-Overview#Number)
 
-Очень часто *ySpeed* используется для эффекта гравитации. Если каждый кадр увеличивать ySpeed на единицу (ySpeed += 1), то спрайт начнет двигаться вниз с ускорением. Пример такого эффекта можно посмотреть в компоненте ['Bunny'](https://github.com/Megabyteceer/thing-project-example/blob/master/src/game-objects/bunny.js), который наследуется от DSprite, и расширяет его метод [update](Custom-Components#update). Строка javascript
+The value of this property is added to the [y](components.Container#y) property of the sprite every frame. Thus, if you set the value _ySpeed_ = 1 and start the game, the sprite will move upward at a speed of 1 pixel per frame (60 pixels per second). By changing the value of _ySpeed_ we control the speed and direction of its movement. 0 will stop the sprite.
+
+Very often _ySpeed_ is used for the gravity effect. If you increase ySpeed by one every frame (ySpeed += 1), the sprite will start moving downward with acceleration. An example of such an effect can be seen in the component ['Bunny'](https://github.com/Megabyteceer/thing-project-example/blob/master/src/game-objects/bunny.js), which inherits from DSprite and extends its [update](Custom-Components#update) method. The JavaScript line
 
 ```javascript
 this.ySpeed += this.gravity;
 ```
 
-отвечает за гравитацию. Редактируемое свойство *gravity*, имеющееся у *Bunny* позволяет задать ему силу тяжести, которая будет ускорять его вниз. Остальной код метода *update* отвечает за отскок от пола (скорость по оси y в момент отскока меняется на противоположную *ySpeed *= -1;*), потолка и движение влево/вправо.
+is responsible for gravity. The editable property _gravity_ available in _Bunny_ allows you to set the gravitational force that will accelerate it downward. The rest of the code in the _update_ method is responsible for bouncing off the floor (the speed on the y-axis at the moment of bounce changes to the opposite _ySpeed _= -1;\*), the ceiling, and moving left/right.
 
-_____________________________________________
+---
+
 #### rSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Значение этого свойства прибавляется к [rotation](components.Container#rotation) свойству спрайта каждый кадр. Таким образом, если установить значение *rSpeed* = 0.01, и запустить игру, то спрайт будет вращаться по часовой стрелке со скоростью 0.01 радиан за кадр (0.6 радиан в секунду). Меняя значение *rSpeed* мы управляем скоростью и направлением вращения спрайта. 0 - остановит вращение.
+Type: [Number](Fields-Overview#Number)
 
-[<- Предыдущая страница](components.Sprite)
-[Следующая страница ->](components.MovieClip)
+The value of this property is added to the [rotation](components.Container#rotation) property of the sprite every frame. Thus, if you set the value _rSpeed_ = 0.01 and start the game, the sprite will rotate clockwise at a speed of 0.01 radians per frame (0.6 radians per second). By changing the value of _rSpeed_ we control the speed and direction of the sprite's rotation. 0 will stop the rotation.
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Sprite](components.Sprite#image)
+[<- Previous page](components.Sprite.md)
+[Next page ->](components.MovieClip.md)
 
-[Компоненты](Components-Overview)
+## Related topics:
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from Sprite](components.Sprite#image)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```

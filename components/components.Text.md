@@ -1,154 +1,206 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/text.png) Text
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/text.png) Text
 
-Наследуется от [Sprite](components.Sprite), и включает в себя все его свойства, кроме *image*.
+Inherits from [Sprite](components.Sprite), and includes all its properties except _image_.
 
-**Text** - статический, видимый на игровом экране текст, использующий шрифт браузера. Text - это класс, напрямую взятый из [pixi.js](https://pixijs.download/dev/docs/PIXI.Text.html)
+**Text** - static text visible on the game screen, using the browser's font. Text is a class directly taken from [pixi.js](https://pixijs.download/dev/docs/PIXI.Text.html)
 
-*Text* поддерживает мультиязычность (локализацию). [Подробнее](editor.Text)
+_Text_ supports multilingualism (localization). [More details](editor.Text)
 
-Thing-Editor расширяет стандартный *pixi Text* несколькими свойствами, для его совместимости с редактором свойств. В дополнение, для текста с выравниванием по середине, Thing-Editor округляет pivot, с той целью, чтобы текстовые поля имеющие не четные размеры, не размывались из-за особенностей WebGL.
+Thing-Editor extends the standard _pixi Text_ with several properties for its compatibility with the property editor. Additionally, for center-aligned text, Thing-Editor rounds the pivot to ensure that text fields with odd sizes do not blur due to WebGL features.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### text
-Тип: [String](Fields-Overview#String)
 
-Строковое значение, отвечающее за то, какой именно текст будет отображаться на игровом экране. Поле напрямую унаследовано из [pixi](https://pixijs.download/dev/docs/PIXI.Text.html#text)
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+String value responsible for what text will be displayed on the game screen. The field is directly inherited from [pixi](https://pixijs.download/dev/docs/PIXI.Text.html#text)
+
+---
+
 #### translatableText
-Тип: [String](Fields-Overview#String)
 
-Thing-Editor поддерживает мультиязычные проекты [Подробнее](editor.Text). Данное поле отвечает за то, какая именно текстовая строка из текстовых ресурсов, будет отображаться на игровом экране. В редакторе свойств это поле имеет вид выпадающего списка со всеми имеющимися в проекте текстовыми ресурсами. Подробнее: [Редактор текстовых ресурсов](editor.Text)
+Type: [String](Fields-Overview#String)
 
-------------------------
+Thing-Editor supports multilingual projects [More details](editor.Text). This field determines which text string from the text resources will be displayed on the game screen. In the property editor, this field appears as a dropdown list with all the text resources available in the project. More details: [Text Resource Editor](editor.Text)
 
-Поля стиля:
-------------------------
+---
+
+## Style fields:
 
 #### style.fontSize
-Тип: [Number](Fields-Overview#Number)
 
-Размер шрифта. Поле является оберткой для [pixi TextStyle.fontSize](https://pixijs.download/dev/docs/PIXI.TextStyle.html)
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Font size. The field is a wrapper for [pixi TextStyle.fontSize](https://pixijs.download/dev/docs/PIXI.TextStyle.html)
+
+---
 
 #### style.align
-Тип: [String](Fields-Overview#String)
 
-Выравнивание текстового поля по ширине. В редакторе свойств это поле представляет из себя выпадающий список с доступными вариантами выравнивания. В добавок к тому, что является оберткой для [pixi TextStyle.align](https://pixijs.download/dev/docs/PIXI.TextStyle.html), в Thing-Editor это поле управляет опорной точкой текстового объекта, благодаря чему текст выравнивается относительно опорной точки.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Text field alignment by width. In the property editor, this field appears as a dropdown list with available alignment options. In addition to being a wrapper for [pixi TextStyle.align](https://pixijs.download/dev/docs/PIXI.TextStyle.html), in Thing-Editor this field controls the anchor point of the text object, allowing text to be aligned relative to the anchor point.
+
+---
 
 #### verticalAlign
-Тип: [String](Fields-Overview#String)
 
-Выравнивание текстового поля по высоте. В редакторе свойств это поле представляет из себя выпадающий список с доступными вариантами выравнивания.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Text field alignment by height. In the property editor, this field appears as a dropdown list with available alignment options.
+
+---
+
 #### style.fill
-Тип: [String](Fields-Overview#String)
 
-Цвет заливки текста. Поле является оберткой для [pixi TextStyle.fill](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Поддерживаются значения, корректные для CSS цвета. #FFFFFF, red, rgb(122,122,140). Для использования градиентной заливки, добавьте несколько цветовых значений через запятую.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Text fill color. The field is a wrapper for [pixi TextStyle.fill](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Values valid for CSS colors are supported. #FFFFFF, red, rgb(122,122,140). To use gradient fill, add several color values separated by commas.
+
+---
+
 #### style.fillGradientStops
-Тип: [String](Fields-Overview#String)
 
-Данное поле управляет градиентом заливки [style.fill](#style.fill) и активируется в том случае, если в заливке указано более одного цветового компонента через запятую. Подробнее и градиентах в *PIXI* [pixi gradients](https://pixijs.download/dev/docs/PIXI.TextStyle.html#fillGradientStops). Числовые значения в данном поле указываются через запятую.
+Type: [String](Fields-Overview#String)
 
-_____________________________________________
+This field controls the fill gradient [style.fill](#style.fill) and is activated if more than one color component is specified in the fill separated by commas. More about gradients in _PIXI_ [pixi gradients](https://pixijs.download/dev/docs/PIXI.TextStyle.html#fillGradientStops). Numeric values in this field are specified separated by commas.
+
+---
+
 #### style.strokeThickness
-Тип: [Number](Fields-Overview#Number)
 
-Толщина обводки текста. Поле является оберткой для [pixi TextStyle.strokeThickness](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Text stroke thickness. The field is a wrapper for [pixi TextStyle.strokeThickness](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
+
+---
+
 #### style.stroke
-Тип: [String](Fields-Overview#String)
 
-Цвет обводки. Поле является оберткой для [pixi TextStyle.stroke](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Поддерживаются значения, корректные для CSS цвета. #FFFFFF, red, rgb(122,122,140). Поле активно только в том случае, если значение поля [strokeThickness](#strokeThickness) больше нуля.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Stroke color. The field is a wrapper for [pixi TextStyle.stroke](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Values valid for CSS colors are supported. #FFFFFF, red, rgb(122,122,140). The field is active only if the value of the field [strokeThickness](#strokeThickness) is greater than zero.
+
+---
+
 #### style.fontFamily
-Тип: [String](Fields-Overview#String)
 
-Шрифт текстового поля. Поле является оберткой для [pixi TextStyle.fontFamily](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Поддерживаются значения, корректные для свойства [CSS font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family). Если это поле пустое, то будет использоваться [шрифт проекта по умолчанию](ProjectSettings#defaultfont--string).
+Type: [String](Fields-Overview#String)
 
-_____________________________________________
+Font of the text field. The field is a wrapper for [pixi TextStyle.fontFamily](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Values valid for the [CSS font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family) property are supported. If this field is empty, the [default project font](ProjectSettings#defaultfont--string) will be used.
+
+---
+
 #### style.fontWeight
-Тип: [String](Fields-Overview#String)
 
-Шрифт текстового поля. Поле является оберткой для [pixi TextStyle.fontWeight](https://pixijs.download/dev/docs/PIXI.TextStyle.html). В редакторе свойств это поле представляет из себя выпадающий список с доступными вариантами начертания шрифта. Шрифт, используемый для отрисовки поля должен поддерживать выбранное начертание, иначе изменение данного поля не будет иметь эффекта.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Font of the text field. The field is a wrapper for [pixi TextStyle.fontWeight](https://pixijs.download/dev/docs/PIXI.TextStyle.html). In the property editor, this field appears as a dropdown list with available font weight options. The font used to render the field must support the selected weight, otherwise changing this field will have no effect.
+
+---
+
 #### style.leading
-Тип: [Number](Fields-Overview#Number)
 
-Межстрочное расстояние. Поле является оберткой для [pixi TextStyle.leading](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Line spacing. The field is a wrapper for [pixi TextStyle.leading](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
+
+---
+
 #### style.padding
-Тип: [Number](Fields-Overview#Number)
 
-Обрезка текстуры текста. Поле является оберткой для [pixi TextStyle.padding](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Обычно, значение это поля должно оставаться равным нулю, однако часто, некоторые шрифты и текст могут вызывать эффект обрезки букв. Увеличение значения этого поля позволяет расширить текстуру отводимую под отрисовку текста, что избавляет от эффекта обрезки.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Text texture trimming. The field is a wrapper for [pixi TextStyle.padding](https://pixijs.download/dev/docs/PIXI.TextStyle.html). Usually, the value of this field should remain zero, but often, some fonts and text can cause a letter clipping effect. Increasing the value of this field allows expanding the texture allocated for text rendering, eliminating the clipping effect.
+
+---
+
 #### style.letterSpacing
-Тип: [Number](Fields-Overview#Number)
 
-Расстояние между символами. Поле является оберткой для [pixi TextStyle.letterSpacing](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Distance between characters. The field is a wrapper for [pixi TextStyle.letterSpacing](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
+
+---
+
 #### textTransform
-Тип: [Number](Fields-Overview#Number)
 
-Позволяет применить верхний или нижний регистр к тексту (uppercase, lowercase), либо сделать первые буквы всех слов заглавными (capitalize).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Allows applying uppercase or lowercase to the text, or capitalizing the first letters of all words.
+
+---
+
 #### style.lineHeight
-Тип: [Number](Fields-Overview#Number)
 
-Расстояние между строками. Поле является оберткой для [pixi TextStyle.lineHeight](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Distance between lines. The field is a wrapper for [pixi TextStyle.lineHeight](https://pixijs.download/dev/docs/PIXI.TextStyle.html).
+
+---
+
 #### maxWidth
-Тип: [Number](Fields-Overview#Number)
 
-Максимальная ширина текста в пикселях. При установке значения этого поля больше 0, для текстового объекта включается механизм ограничения ширины. Это имеет смысл для мультиязычных полей, когда ширина текста может меняться в зависимости от  активного языка, либо для текстовых полей с динамически генерируемым текстом, когда размер текста заранее не известен, а экранная область отводимая под текст ограничена.
- 
-Ширина текстового поля ограничивается путем установки его *scale.x* и *scale.y*, что делает невозможным ручное редактирование *scale.x* и *scale.y* текстового поля.
+Type: [Number](Fields-Overview#Number)
 
-> После установки *maxWidth* равным нулю, чтобы отключить ограничение ширины, *scale.x* и *scale.y* могут остаться не равными единице, в этом случае может понадобиться их ручная корректировка. 
-------------------------
+Maximum text width in pixels. When setting the value of this field greater than 0, a width limitation mechanism is enabled for the text object. This makes sense for multilingual fields when the text width can change depending on the active language, or for text fields with dynamically generated text when the text size is unknown in advance, and the screen area allocated for text is limited.
 
-Методы:
-------------------------
+The width of the text field is limited by setting its _scale.x_ and _scale.y_, making manual editing of _scale.x_ and _scale.y_ of the text field impossible.
 
-#### setAlign (*labelName* : [String](Fields-Overview#String))
-Данный метод позволяет установить способ выравнивания текстового поля. Данный метод введен для возможность управлять выравниванием поля в зависимости от ориентации игрового экрана, через [OrientationTrigger](components.OrientationTrigger) вызовом метода *setAlign* через поля [onPortrait](components.OrientationTrigger#onportrait), [onLandscape](components.OrientationTrigger#onlandscape).
-_____________________________________________
-#### setTextByPath (*path* : [String](Fields-Overview#String))
-Данный метод позволяет установить значение поля [text](#text), через [data-path](Fields-Overview#data-path) путь к переменной, значение которой будет взято в качестве целевого.
-_____________________________________________
+> After setting _maxWidth_ to zero to disable width limitation, _scale.x_ and _scale.y_ may remain not equal to one, in which case manual adjustment may be needed.
 
-------------------------
+---
 
-Служебные поля:
-------------------------
+## Methods:
+
+#### setAlign (_labelName_ : [String](Fields-Overview#String))
+
+This method allows setting the alignment method of the text field. This method is introduced to manage field alignment depending on the game screen orientation, through [OrientationTrigger](components.OrientationTrigger) by calling the _setAlign_ method through the fields [onPortrait](components.OrientationTrigger#onportrait), [onLandscape](components.OrientationTrigger#onlandscape).
+
+---
+
+#### setTextByPath (_path_ : [String](Fields-Overview#String))
+
+This method allows setting the value of the [text](#text) field through the [data-path](Fields-Overview#data-path) path to the variable whose value will be taken as the target.
+
+---
+
+---
+
+## Service fields:
 
 #### Edit Text
 
-В редакторе свойств - это поле представляет из себя кнопку, для быстрого перехода в [редактор тестовых ресурсов](editor.Text). При ее нажатии произойдет переход к редактированию текстового ресурса, привязанного к данному *Text* объекту (когда значение поля [translatableText](#translatableText) установлено), либо произойдет открытие диалога создания нового текстового ресурса, если значение поля [translatableText](#translatableText) не установлено. В javascript это поле не доступно.
-_____________________________________________
+In the property editor - this field appears as a button for quick access to the [text resource editor](editor.Text). When pressed, it will navigate to editing the text resource linked to this _Text_ object (when the value of the field [translatableText](#translatableText) is set), or it will open a dialog for creating a new text resource if the value of the field [translatableText](#translatableText) is not set. In javascript, this field is not available.
+
+---
+
 #### Copy style
+
 #### Paste style
-Кнопки, позволяющие скопировать стиль выделенного текстового объекта во внутренний буфер, и применить его к другому текстовому объекту.
-_____________________________________________
 
+Buttons that allow copying the style of the selected text object to an internal buffer and applying it to another text object.
 
-[<- Предыдущая страница](components.MovieClip)
-[Следующая страница ->](components.MultilineText)
+---
 
-Связанные темы:
-----------------------------
-[редактор тестовых ресурсов](editor.Text)
+[<- Previous page](components.MovieClip.md)
+[Next page ->](components.MultilineText.md)
 
-[функции локализации](utils.L)
+## Related topics:
 
-[Свойства, унаследованные от Sprite](components.Sprite#image)
+[text resource editor](editor.Text)
 
-[Компоненты](Components-Overview)
+[localization functions](utils.L)
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from Sprite](components.Sprite#image)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
 
 [PIXI.Text](https://pixijs.download/dev/docs/PIXI.Text.html)
+
+```
+
+```

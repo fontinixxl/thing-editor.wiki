@@ -1,68 +1,82 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/html.png) HTMLOverlay
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/html.png) HTMLOverlay
 
-Наследуется от [ScrollLayer](components.ScrollLayer), и включает в себя все его свойства.
+Inherits from [ScrollLayer](components.ScrollLayer) and includes all its properties.
 
-**HTMLOverlay** - компонент, позволяющий отобразить HTML содержимое на сцене.
+**HTMLOverlay** - a component that allows displaying HTML content on the scene.
 
-*HTMLOverlay* не встраивает HTML содержимое напрямую в сцену. А лишь размещает HTML поверх всей сцены. При этом размеры и положение HTML блока соответствуют размерам и положению *HTMLOverlay* объекта на игровом экране.
+_HTMLOverlay_ does not embed HTML content directly into the scene. It only places HTML over the entire scene. The size and position of the HTML block correspond to the size and position of the _HTMLOverlay_ object on the game screen.
 
-Наиболее подходящее применение для *HTMLOverlay* - отображение описания игры во всплывающем окне.
+The most suitable use for _HTMLOverlay_ is displaying game descriptions in a pop-up window.
 
-В режиме редактирования сцены, HTML содержимое не отображается на экране. HTML содержимое отображается только при запуске сцены на выполнение.
+In scene editing mode, HTML content is not displayed on the screen. HTML content is only displayed when the scene is executed.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 ##### innerHTML
-Тип: [String](Fields-Overview#String)
 
-HTML текст, который требуется отобразить на экране.
+Type: [String](Fields-Overview#String)
 
-Удобнее присваивать значение этому полю из javascript кода, так как редактор свойств не приспособлен для редактирования больших текстов.
+HTML text that needs to be displayed on the screen.
 
-Любые теги этого поля не экранируются, поэтому будьте осторожны при присвоении этому полю непроверенных данных. [Подробнее об уязвимости Cross Site Scripting](https://www.google.com/search?q=xss+attack)
-_____________________________________________
+It is more convenient to assign a value to this field from JavaScript code, as the property editor is not suited for editing large texts.
+
+Any tags in this field are not escaped, so be careful when assigning unverified data to this field. [More about Cross Site Scripting vulnerability](https://www.google.com/search?q=xss+attack)
+
+---
+
 ##### handleScroll
-Тип: [Boolean](Fields-Overview#Boolean)
 
-По умолчанию, *HTMLOverlay* берет на себя ответственность за прокрутку текста игроком, именно для этого *HTMLOverlay* наследует свойства [ScrollLayer](components.ScrollLayer).
+Type: [Boolean](Fields-Overview#Boolean)
 
-Если по каким-то причинам вам требуется отключить встроенную прокрутку *HTMLOverlay*, задайте полю *handleScroll* значение *false*.
-_____________________________________________
+By default, _HTMLOverlay_ takes responsibility for scrolling text by the player; this is why _HTMLOverlay_ inherits properties from [ScrollLayer](components.ScrollLayer).
+
+If for some reason you need to disable the built-in scrolling of _HTMLOverlay_, set the _handleScroll_ field to _false_.
+
+---
 
 ##### mouseHandler
-Тип: [data-path](Fields-Overview#data-path)
 
-Текстовый путь, указывающий на объект, который будет использоваться для захвата жестов скролла или колеса мыши. Подробнее о путях к переменным: [Data-Path редактор](editor.Properties#data-path). При этом свойство *interactive* указанного объекта должно быть установлено в *true*, иначе пользователь не сможет скроллить эту область прокрутки.
+Type: [data-path](Fields-Overview#data-path)
 
-Если поле *mouseHandler* оставить пустым, то прокрутка будет работать для жестов на всем игровом экране. Это полезно для областей прокрутки, занимающих весь экран.
-_____________________________________________
+Text path pointing to the object that will be used to capture scroll gestures or mouse wheel. More about variable paths: [Data-Path editor](editor.Properties#data-path). The _interactive_ property of the specified object must be set to _true_, otherwise the user will not be able to scroll this scroll area.
+
+If the _mouseHandler_ field is left empty, scrolling will work for gestures on the entire game screen. This is useful for scroll areas occupying the entire screen.
+
+---
 
 ##### zIndex
-Тип: [Number](Fields-Overview#Number)
 
-Задает CSS z-index, который будет присвоен отображаемому HTML блоку. При помощи этого свойства невозможно перемещать блок внутри игровой сцены. Поле добавлено для решения возможных конфликтов с другими HTML элементами, которые разработчик, возможно, добавляет на страницу сторонними способами.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the CSS z-index that will be assigned to the displayed HTML block. This property cannot be used to move the block within the game scene. The field is added to resolve possible conflicts with other HTML elements that the developer might add to the page by other means.
+
+---
 
 ##### className
-Тип: [String](Fields-Overview#String)
 
-Задает имя класса, которое будет присвоено отображаемому HTML блоку.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Sets the class name that will be assigned to the displayed HTML block.
+
+---
 
 ##### fadeSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Скорость появления/исчезновения HTML блока с экрана в секундах.
+Type: [Number](Fields-Overview#Number)
 
-[<- Предыдущая страница](components.MobileJoystick)
-[Следующая страница ->](components.Spine)
+The speed of appearance/disappearance of the HTML block from the screen in seconds.
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от ScrollLayer](components.ScrollLayer)
+[<- Previous page](components.MobileJoystick.md)
+[Next page ->](components.Spine.md)
 
-[Компоненты](Components-Overview)
+## Related topics:
 
-[настройки проекта](ProjectSettings)
+[Properties inherited from ScrollLayer](components.ScrollLayer)
+
+[Components](Components-Overview)
+
+[project settings](ProjectSettings)
+
+```
+
+```

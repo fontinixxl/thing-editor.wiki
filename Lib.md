@@ -1,89 +1,117 @@
-Библиотека ресурсов Lib
-======================
+# Resource Library Lib
 
-Перед использованием модуля **Lib** в коде *javascript* необходимо импортировать его следующим образом:
+Before using the **Lib** module in _javascript_ code, it must be imported as follows:
 
 ```javascript
 import Lib from "thing-editor/js/engine/lib.js";
 ```
 
-------------------------
+---
 
-Статические методы:
-------------------------
+## Static Methods:
 
 #### Lib.loadPrefab(prefabName : String)
-**Возвращаемый тип:** DisplayObject
 
-Возвращает новый экземпляр [префаба](Development-Basics#prefab) в том виде как он выглядит в библиотеке префабов. [Подробнее про работу с префабами](editor.Prefabs)
-_____________________________________________
+**Return Type:** DisplayObject
+
+Returns a new instance of the [prefab](Development-Basics#prefab) as it appears in the prefab library. [More about working with prefabs](editor.Prefabs)
+
+---
+
 #### Lib.hasPrefab(prefabName : String)
-**Возвращаемый тип:** Boolean
 
-Проверяет существование [префаба](Development-Basics#prefab), с заданным именем. [Подробнее про работу с префабами](editor.Prefabs)
-_____________________________________________
+**Return Type:** Boolean
+
+Checks for the existence of a [prefab](Development-Basics#prefab) with the specified name. [More about working with prefabs](editor.Prefabs)
+
+---
+
 #### Lib.loadScene(sceneName : String)
-**Возвращаемый тип:** [Scene](components.Scene)
 
-Возвращает новый экземпляр сцены, либо существующий экземпляр, для тех сцен, у которых свойство [isStatic](components.Scene#isstatic) установлено в *true*.
+**Return Type:** [Scene](components.Scene)
 
-В обычных случаях, обращение к этому методу не требуется. Переход между сценами осуществляется вызовом метода [game.showScene(sceneName)](Game#showscene-scenename-string-fadertype--string--faderdefault). [Подробнее про управление сценами](Development-Basics#scenes-stack)
-_____________________________________________
+Returns a new instance of a scene or an existing instance for those scenes where the [isStatic](components.Scene#isstatic) property is set to _true_.
+
+In usual cases, calling this method is not required. Transition between scenes is done by calling the [game.showScene(sceneName)](Game#showscene-scenename-string-fadertype--string--faderdefault) method. [More about scene management](Development-Basics#scenes-stack)
+
+---
+
 #### Lib.hasScene(sceneName : String)
-**Возвращаемый тип:** Boolean
 
-Проверяет существование сцены с заданным именем. [Подробнее про работу со сценами](editor.Scenes)
-_____________________________________________
+**Return Type:** Boolean
+
+Checks for the existence of a scene with the specified name. [More about working with scenes](editor.Scenes)
+
+---
+
 #### Lib.hasSound(soundId : String)
-**Возвращаемый тип:** Boolean
 
-Проверяет существование в проекте звука, с указанным идентификатором. Идентификатором звука является путь к звуковому файлу, без расширения, начиная от папки '/snd/' в директории проекта. [Подробнее про работу со звуком](editor.Sounds)
-_____________________________________________
+**Return Type:** Boolean
+
+Checks for the existence of a sound in the project with the specified identifier. The sound identifier is the path to the sound file, without extension, starting from the '/snd/' folder in the project directory. [More about working with sound](editor.Sounds)
+
+---
+
 #### Lib.preloadSound(soundId : String)
-**Возвращаемый тип:** Boolean
 
-Начинает загрузку звука с указанным идентификатором, в том случае, если звук не был загружен ранее. Возвращает *true* если загрузка звука стартовала.
+**Return Type:** Boolean
 
-В Thing-Editor для каждого звука в проекте может быть установлен режим его загрузки с сервера. Вызов метода *Lib.preloadSound* имеет смысл для звуков с отложенной загрузкой. Вызов следует делать в [onShow](Custom-Components#onshow) методе сцены, в которой планируется использовать данный звук. При этом [фейдер](Development-Basics#fader) сцены будет дожидаться окончания загрузки для всех загружаемых звуков.
-[Подробнее про работу со звуком](editor.Sounds)
-_____________________________________________
+Starts loading a sound with the specified identifier if the sound has not been loaded previously. Returns _true_ if the sound loading has started.
+
+In Thing-Editor, each sound in the project can be set to load from the server. Calling the _Lib.preloadSound_ method makes sense for sounds with delayed loading. The call should be made in the [onShow](Custom-Components#onshow) method of the scene where the sound is planned to be used. The scene's [fader](Development-Basics#fader) will wait for the loading to complete for all sounds being loaded.
+[More about working with sound](editor.Sounds)
+
+---
+
 #### Lib.hasTexture(imageId : String)
-**Возвращаемый тип:** Boolean
 
-Проверяет существование в проекте изображения, с указанным идентификатором. Идентификатором изображения является путь к файлу изображения начиная от '/img/' папки в директории проекта.
-_____________________________________________
+**Return Type:** Boolean
+
+Checks for the existence of an image in the project with the specified identifier. The image identifier is the path to the image file starting from the '/img/' folder in the project directory.
+
+---
+
 #### Lib.getTexture(imageId : String)
-**Возвращаемый тип:** [PIXI.Texture](https://pixijs.download/dev/docs/PIXI.Texture.html)
 
-Возвращает текстуру по её имени. Данный метод используется в Thing-Engine для получения текстуры для спрайта по значению поля [Sprite.image](components.Sprite#image).
+**Return Type:** [PIXI.Texture](https://pixijs.download/dev/docs/PIXI.Texture.html)
 
-Обычно, использование этого метода в коде игры не требуется. Получить текстуру, используемую в данный момент спрайтом, можно через свойство [texture](https://pixijs.download/dev/docs/PIXI.Sprite.html#texture), унаследованное *Thing-Engine* компонентами от классов PIXI, а присваивать текстуру спрайту лучше всего присвоив ее идентификатор свойству [image](components.Sprite#image)
-_____________________________________________
-#### Lib._loadClassInstanceById(className : String)
-**Возвращаемый тип:** DisplayObject
+Returns a texture by its name. This method is used in Thing-Engine to obtain a texture for a sprite based on the [Sprite.image](components.Sprite#image) field value.
 
-Возвращает экземпляр класса. Имя класса определяется параметром **className**. Класс должен являться либо одним из [встроенных компонентом Thing-Editor](Components-Overview#components-list), либо custom компонентом созданным разработчиком (Подробнее: [Создание Custom компонентов](Custom-Components).
+Usually, using this method in game code is not required. The texture currently used by a sprite can be obtained through the [texture](https://pixijs.download/dev/docs/PIXI.Sprite.html#texture) property, inherited by _Thing-Engine_ components from PIXI classes, and assigning a texture to a sprite is best done by assigning its identifier to the [image](components.Sprite#image) property.
 
-Отличие использования данного метода для получения экземпляра класса, от вызова конструктора через кочевое слово *new MyClass()* заключается в нескольких моментах:
- * при наличии существующего экземпляра данного класса в [пуле объектов](Custom-Components#pool), будет возвращен этот экземпляр. Новый экземпляр будет создан только если пул объектов данного класса пуст. (Подробнее о [пулинге объектов](Custom-Components#pool)).
- * редактируемым полям возвращаемого экземпляра будут присвоены значения по умолчанию.
- * у возвращаемого экземпляра будет вызван метод инициализации [init()](Custom-Components#init).
+---
 
-Создание экземпляров класса редко бывает необходимым в Thing-Engine. Предпочтительнее использовать [Lib.loadPrefab](Lib#libloadprefabprefabname--string), так как это позволяет заранее определять свойства и вложенную иерархию создаваемого объекта, в визуальном редакторе.
+#### Lib.\_loadClassInstanceById(className : String)
 
-[<- Предыдущая страница](Game)
-[Следующая страница ->](utils.L)
+**Return Type:** DisplayObject
 
-Связанные темы:
-----------------------------
-[Пулинг экранных объектов](Custom-Components#pool)
+Returns an instance of a class. The class name is determined by the **className** parameter. The class must be either one of the [built-in components of Thing-Editor](Components-Overview#components-list) or a custom component created by the developer (More: [Creating Custom Components](Custom-Components).
 
-[Работа с префабами](editor.Prefabs)
+The difference in using this method to obtain a class instance, compared to calling the constructor with the keyword _new MyClass()_, lies in several points:
 
-[Работа со звуковыми ресурсами](editor.Sounds)
+- if there is an existing instance of this class in the [object pool](Custom-Components#pool), this instance will be returned. A new instance will be created only if the object pool of this class is empty. (More about [object pooling](Custom-Components#pool)).
+- editable fields of the returned instance will be assigned default values.
+- the initialization method [init()](Custom-Components#init) will be called on the returned instance.
 
-[Работа с изображениями](editor.Textures)
+Creating class instances is rarely necessary in Thing-Engine. It is preferable to use [Lib.loadPrefab](Lib#libloadprefabprefabname--string), as this allows pre-defining the properties and nested hierarchy of the created object in the visual editor.
 
-[Работа со сценами](editor.Scenes)
+[<- Previous page](Game.md)
+[Next page ->](utils/utils.L.md)
 
-[Общая информация для Javascript разработчика](Development-Basics)
+## Related Topics:
+
+[Pooling of Screen Objects](Custom-Components#pool)
+
+[Working with Prefabs](editor.Prefabs)
+
+[Working with Sound Resources](editor.Sounds)
+
+[Working with Images](editor.Textures)
+
+[Working with Scenes](editor.Scenes)
+
+[General Information for Javascript Developer](Development-Basics)
+
+```
+
+```

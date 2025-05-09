@@ -1,33 +1,39 @@
-Настройка VSCode для работы с Thing-Editor
-----------------------------
-[VScode](https://code.visualstudio.com) - редактор кода от компании Microsoft, рекомендуемый при разработке игр в Thing-Editor. Thing-Editor имеет частичную интеграцию с данным редактором, делающую разработку комфортнее. Скачать и установить *VSCode* можно с [официального сайта VSCode](https://code.visualstudio.com/download).
+## Setting Up VSCode for Working with Thing-Editor
 
-Thing-Editor автоматически открывает исходные файлы Компонентов при двойном клике по компоненту, либо при обнаружении ошибок в его исходном коде. Рекомендуется настроить *VSCode* в качестве приложения по-умолчанию для '.js' файлов.
+[VScode](https://code.visualstudio.com) - a code editor from Microsoft, recommended for game development in Thing-Editor. Thing-Editor has partial integration with this editor, making development more comfortable. You can download and install _VSCode_ from the [official VSCode website](https://code.visualstudio.com/download).
 
-При установке игрового редактора *Thing-Editor* из репозитория (см. [инструкция по установке Thing-Editor](https://github.com/Megabyteceer/thing-editor#installation)), в корневой папке *game_editor_here* создаются стартовые файлы конфигурации *VSCode*. Эти файлы лишь рекомендуемая конфигурация, в дальнейшем вы можете менять их по своему усмотрению. В *VSCode* следует открыть папку *game_editor_here* (File -> Open Folder) как рабочий проект.
+Thing-Editor automatically opens the source files of Components when you double-click on a component or when errors are detected in its source code. It is recommended to set up _VSCode_ as the default application for '.js' files.
 
-Перед запуском игрового редактора необходимо выполнить команду
+When installing the game editor _Thing-Editor_ from the repository (see [Thing-Editor installation instructions](https://github.com/Megabyteceer/thing-editor#installation)), starter configuration files for _VSCode_ are created in the root folder _game_editor_here_. These files are just a recommended configuration; you can change them at your discretion later. In _VSCode_, you should open the folder _game_editor_here_ (File -> Open Folder) as a working project.
+
+Before launching the game editor, you need to execute the command
+
 ```
 node index.js n
 ```
-в папке *game_editor_here/thing-editor*, для запуска серверной части редактора.
 
-Для запуска игрового редактора, необходимо запустить отладочный профиль *Editor* доступный в *VSCode* в панели отладки.
+in the folder _game_editor_here/thing-editor_ to start the server part of the editor.
+
+To launch the game editor, you need to start the _Editor_ debug profile available in _VSCode_ in the debug panel.
 
 <a id="debugging-setup" class="anchor" href="#debugging-setup" aria-hidden="true"></a>
-Для отлова ошибок, необходимо включить галочку "BREAKPOINTS -> Uncaught Exceptions" на вкладке отладчика в боковой панели *VSCode*. Также, может потребоваться включение остановки при ошибках в настройках Dev-Tools браузера. При этом следует отключить остановку при "отловленных ошибках", чтобы избежать ложных срабатываний.
+To catch errors, you need to check "BREAKPOINTS -> Uncaught Exceptions" on the debugger tab in the _VSCode_ sidebar. Also, you may need to enable stopping on errors in the browser's Dev-Tools settings. At the same time, you should disable stopping on "caught exceptions" to avoid false triggers.
 
-Рассчитывается, что все игровые проекты находятся в подпапке *games*, в которую устанавливается тестовый проект *thing-project-example*. При открытии проекта в игровом редакторе, в файл конфигурации *VSCode* автоматически добавляются настройки, которые скрывают остальные проекты из дерева файловой системы, чтобы их код не мешал разработке.
+It is assumed that all game projects are located in the _games_ subfolder, where the test project _thing-project-example_ is installed. When opening a project in the game editor, settings are automatically added to the _VSCode_ configuration file, which hide the other projects from the file system tree so that their code does not interfere with development.
 
-Для подсветки [блоков условной компиляции](Custom-Components#tags) рекомендуется установить расширение [blocks-highlighter](https://marketplace.visualstudio.com/items?itemName=VasiliyKostin.blocks-highlighter), разработанное специально для работы с thing-editor.
+For highlighting [conditional compilation blocks](Custom-Components#tags), it is recommended to install the [blocks-highlighter](https://marketplace.visualstudio.com/items?itemName=VasiliyKostin.blocks-highlighter) extension, specially developed for working with thing-editor.
 
-[<- Предыдущая страница](Fields-Overview)
-[Следующая страница ->](tileMapProcessor)
+[<- Previous page](development/development/Fields-Overview.md)
+[Next page ->](development/development/tileMapProcessor.md)
 
-Связанные темы:
-----------------------------
-[Общая информация для Javascript разработчика](Development-Basics)
+## Related Topics:
 
-[Разработка Custom компонентов (игровых объектов)](Custom-Components)
+[General Information for Javascript Developer](Development-Basics)
+
+[Development of Custom Components (game objects)](Custom-Components)
 
 [VScode](https://code.visualstudio.com/download)
+
+```
+
+```

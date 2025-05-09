@@ -1,102 +1,127 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scroll.png) ScrollLayer
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scroll.png) ScrollLayer
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**ScrollLayer** - компонент, позволяющий добавить в игру область прокрутки. Текущее абсолютное положение области прокрутки определяется текущими координатами *x*, *y* *ScrollLayer* объекта, поэтому при редактировании сцены он может находиться только в 0, 0 координатах. Для перемещения *ScrollLayer* объекта по сцене, необходимо обернуть его в контейнер и перемещать этот контейнер вместо самого *ScrollLayer* объекта.
+**ScrollLayer** - a component that allows you to add a scroll area to the game. The current absolute position of the scroll area is determined by the current coordinates _x_, _y_ of the _ScrollLayer_ object, so when editing the scene it can only be at the 0, 0 coordinates. To move the _ScrollLayer_ object across the scene, you need to wrap it in a container and move this container instead of the _ScrollLayer_ object itself.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 ##### visibleArea
-Тип: [rect](Fields-Overview#rect)
 
-Прямоугольная область, определяющая размеры "видимой" части области прокрутки.
-*ScrollLayer* не обеспечивает реального обрезания видимой области, поэтому дополнительно может понадобиться оборачивание области прокрутки в [Scissors](components.Scissors) или [Mask](components.Mask) объект.
-_____________________________________________
+Type: [rect](Fields-Overview#rect)
+
+A rectangular area defining the size of the "visible" part of the scroll area.
+_ScrollLayer_ does not provide real clipping of the visible area, so additional wrapping of the scroll area in a [Scissors](components.Scissors) or [Mask](components.Mask) object may be needed.
+
+---
+
 ##### fullArea
-Тип: [rect](Fields-Overview#rect)
 
-Прямоугольная область, определяющая полные размеры области прокрутки.
-_____________________________________________
+Type: [rect](Fields-Overview#rect)
+
+A rectangular area defining the full size of the scroll area.
+
+---
 
 ##### mouseHandler
-Тип: [data-path](Fields-Overview#data-path)
 
-Текстовый путь, указывающий на объект, который будет использоваться для захвата жестов скролла или колеса мыши. Подробнее о путях к переменным: [Data-Path редактор](editor.Properties#data-path). При этом свойство *interactive* указанного объекта должно быть установлено в *true*, иначе пользователь не сможет скроллить эту область прокрутки.
+Type: [data-path](Fields-Overview#data-path)
 
-Если поле *mouseHandler* оставить пустым, то прокрутка будет работать для жестов на всем игровом экране. Это полезно для областей прокрутки, занимающих весь экран.
-_____________________________________________
+A text path pointing to the object that will be used to capture scroll gestures or mouse wheel. More about variable paths: [Data-Path editor](editor.Properties#data-path). The _interactive_ property of the specified object must be set to _true_, otherwise the user will not be able to scroll this area.
+
+If the _mouseHandler_ field is left empty, scrolling will work for gestures on the entire game screen. This is useful for scroll areas occupying the entire screen.
+
+---
 
 ##### desktopInertia
-Тип: [Number](Fields-Overview#Number)
 
-Позволяет настроить силу инерции для области прокрутки на Desktop платформе. Значение по умолчанию соответствует наиболее комфортному поведению.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Allows you to adjust the inertia strength for the scroll area on the Desktop platform. The default value corresponds to the most comfortable behavior.
+
+---
 
 ##### mobileInertia
-Тип: [Number](Fields-Overview#Number)
 
-Позволяет настроить силу инерции для области прокрутки на Мобильных платформах. Значение по умолчанию соответствует наиболее комфортному поведению.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Allows you to adjust the inertia strength for the scroll area on Mobile platforms. The default value corresponds to the most comfortable behavior.
+
+---
 
 ##### bouncingBounds
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включает либо отключает эффект "мягкого отскока" при достижении края области прокрутки.
+Type: [Boolean](Fields-Overview#Boolean)
 
+Enables or disables the "soft bounce" effect when reaching the edge of the scroll area.
 
-------------------------
+---
 
-Свойства доступные из Javascript:
-------------------------
+## Properties available from Javascript:
 
 ##### relativeScrollX
-Тип: [Number](Fields-Overview#Number)
 
-Текущее положение прокрутки по оси *x* относительно полной ширины области прокрутки.
-______________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The current scroll position along the _x_ axis relative to the full width of the scroll area.
+
+---
+
 ##### relativeScrollY
-Тип: [Number](Fields-Overview#Number)
 
-Текущее положение прокрутки по оси *y* относительно полной высоты области прокрутки.
-______________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The current scroll position along the _y_ axis relative to the full height of the scroll area.
+
+---
+
 ##### isXScrollAvailable
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Свойство доступное только для чтения.
+Type: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если полная ширина области прокрутки больше чем видимая ширина. Иначе, прокрутка по оси *x* невозможна.
-______________________________________________
+Read-only property.
+
+Returns _true_ if the full width of the scroll area is greater than the visible width. Otherwise, scrolling along the _x_ axis is not possible.
+
+---
+
 ##### isYScrollAvailable
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Свойство доступное только для чтения.
+Type: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если полная высота области прокрутки больше чем видимая высота. Иначе, прокрутка по оси *y* невозможна.
+Read-only property.
 
-------------------------
+Returns _true_ if the full height of the scroll area is greater than the visible height. Otherwise, scrolling along the _y_ axis is not possible.
 
-Методы:
-------------------------
-##### scrollRight (*pow* : [Number](Fields-Overview#Number) = 16)
+---
 
-Прокручивает область прокрутки вправо с заданной силой. Для прокрутки влево необходимо передать отрицательное значение параметру *pow*.
-______________________________________________
-##### scrollDown (*pow* : [Number](Fields-Overview#Number) = 16)
+## Methods:
 
-Прокручивает область прокрутки вниз с заданной силой. Для прокрутки вверх необходимо передать отрицательное значение параметру *pow*.
-______________________________________________
+##### scrollRight (_pow_ : [Number](Fields-Overview#Number) = 16)
+
+Scrolls the scroll area to the right with the specified strength. To scroll to the left, you need to pass a negative value to the _pow_ parameter.
+
+---
+
+##### scrollDown (_pow_ : [Number](Fields-Overview#Number) = 16)
+
+Scrolls the scroll area down with the specified strength. To scroll up, you need to pass a negative value to the _pow_ parameter.
+
+---
+
 ##### scrollTo (object : DisplayObject, callback : Function, instantly : Boolean)
 
-Прокручивает область прокрутки к указанному объекту **object**, который должен быть дочерним объектом области прокрутки. **callback** - функция, которая будет вызвана при завершении прокрутки. Параметр **instantly** - указывает должна ли прокрутка произойти моментально, без эффекта анимации.
+Scrolls the scroll area to the specified **object**, which must be a child object of the scroll area. **callback** - a function that will be called upon completion of the scrolling. The **instantly** parameter indicates whether the scrolling should occur instantly, without animation effect.
 
+[<- Previous page](components.SelectionHighlighter.md)
+[Next page ->](components.ClickOutsideTrigger.md)
 
-[<- Предыдущая страница](components.SelectionHighlighter)
-[Следующая страница ->](components.ClickOutsideTrigger)
+## Related topics:
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+[Properties inherited from Container](components.Container#name)
 
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
+
+```
+
+```

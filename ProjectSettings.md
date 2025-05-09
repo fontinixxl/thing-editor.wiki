@@ -1,191 +1,301 @@
-Настройки игрового проекта.
-======================
+# Game Project Settings
 
-Настройки игрового проекта Thing-Editor находятся в файле **thing-project.json** в папке проекта. Для быстрого открытия настроек, открытого в Thing-Editor проекта, можно нажать кнопку меню [Project Settings](editor.MainMenu#project-settings).
-Файл настроек откроется в текстовом редакторе, назначенном системе для редактирования файлов 'json' формата.
+The game project settings for Thing-Editor are located in the **thing-project.json** file in the project folder. To quickly open the settings of an open project in Thing-Editor, you can click the [Project Settings](editor.MainMenu#project-settings) menu button. The settings file will open in the text editor assigned by the system for editing 'json' format files.
 
-В *javascript* доступ к настройкам проекта осуществляется следующим образом:
+In _javascript_, access to the project settings is as follows:
+
 ```javascript
 import game from "thing-editor/js/engine/game.js";
 
 console.log(game.projectDesc.title);
 ```
 
-Ниже приведено описание всех настроек игрового проекта Thing-Editor:
+Below is a description of all the game project settings for Thing-Editor:
 
-------------------------
+---
 
-Общие настройки:
-------------------------
+## General Settings:
 
 #### title : String
-Название проекта, которое будет отображено в списке проектов при [открытии проекта](editor.MainMenu#open-project) в Thing-Editor.
-_____________________________________________
+
+The project name that will be displayed in the project list when [opening a project](editor.MainMenu#open-project) in Thing-Editor.
+
+---
+
 #### id : String
-Уникальный идентификатор игры, который используется как ключ для хранения данных и настроек игры в [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage). (Подробнее: [game.settings](Game#settings)). Может быть переопределен разработчиком игры в момент [инициализации игры](Game#init).
-_____________________________________________
+
+A unique game identifier used as a key for storing game data and settings in [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage). (More details: [game.settings](Game#settings)). It can be overridden by the game developer during [game initialization](Game#init).
+
+---
+
 #### icon : String
-Путь к иконке, которая будет отображено в списке проектов при [открытии проекта](editor.MainMenu#open-project) в Thing-Editor.
-К тому же, если путь указывает на иконку, расположенную в папке проекта */img/*, то эта иконка будет присваиваться новым спрайтам добавленным на сцену в редакторе сцен.
-_____________________________________________
-#### __group : String
-Поле служит для группировки проектов в списке проектов, отображаемом при [открытии проекта](editor.MainMenu#open-project). Поле должно содержать текстовое название группы, в которую проект будет помещен. Группы могут иметь подгруппы, для этого нужно отделить название подгруппы символом '/'.
 
+Path to the icon that will be displayed in the project list when [opening a project](editor.MainMenu#open-project) in Thing-Editor. Additionally, if the path points to an icon located in the project folder _/img/_, this icon will be assigned to new sprites added to the scene in the scene editor.
 
-------------------------
+---
+
+#### \_\_group : String
+
+This field is used for grouping projects in the project list displayed when [opening a project](editor.MainMenu#open-project). The field should contain the text name of the group in which the project will be placed. Groups can have subgroups, for this, the subgroup name should be separated by the '/' symbol.
+
+---
+
 <a id="screen-settings" class="anchor" href="#screen-settings" aria-hidden="true"></a>
-Настройки размеров и положения экрана:
-------------------------
+Screen Size and Position Settings:
+
+---
 
 #### screenOrientation : String
-Задает ориентацию экрана игры. Допустимые значения для данного параметра:
- * **'landscape'** - принудительная горизонтальная ориентация.
- На мобильных устройствах, в том случае, когда игрок держит экран вертикально, или ориентация экрана зафиксирована в вертикальном положении, корневой контейнер игры ([game.stage](Game#stage--container)) будет повернут на 90 градусов, чтобы максимально эффективно использовать экранное пространство.
- * **'portrait'** - принудительная вертикальная ориентация.
- На мобильных устройствах, в том случае, когда игрок держит экран горизонтально, или ориентация экрана зафиксирована в горизонтальном положении, корневой контейнер игры ([game.stage](Game#stage--container)) будет повернут на 90 градусов, чтобы максимально эффективно использовать экранное пространство.
- * **'auto'** - автоматическое определение ориентации, по размерам области, доступной для расположения игрового экрана. Если ширина доступной области больше высоты - будет включен горизонтальный режим, и наоборот.
- > Проверить реальную ориентацию экрана во время выполнения игры можно через переменную [game.isPortrait](Game#isportrait--boolean); 
 
- > Включение режима **auto** подразумевает, что все сцены, фейдеры, и модальные диалоги в игре поддерживают две ориентации, за счет использования компонентов [OrientationTrigger](components.OrientationTrigger) и [Resizer](components.Resizer), и игровая логика, написанная разработчиком в *javascript*, так же рассчитана на две ориентации. Поддержка данного режима значительно усложняет разработку игры, и может является нецелесообразной.
-_____________________________________________
+Sets the screen orientation of the game. Acceptable values for this parameter:
+
+- **'landscape'** - forced horizontal orientation.
+  On mobile devices, if the player holds the screen vertically, or the screen orientation is fixed in a vertical position, the root container of the game ([game.stage](Game#stage--container)) will be rotated 90 degrees to make the most efficient use of screen space.
+- **'portrait'** - forced vertical orientation.
+  On mobile devices, if the player holds the screen horizontally, or the screen orientation is fixed in a horizontal position, the root container of the game ([game.stage](Game#stage--container)) will be rotated 90 degrees to make the most efficient use of screen space.
+- **'auto'** - automatic determination of orientation based on the size of the area available for placing the game screen. If the width of the available area is greater than the height, the horizontal mode will be enabled, and vice versa.
+  > You can check the actual screen orientation during game execution through the variable [game.isPortrait](Game#isportrait--boolean);
+
+> Enabling the **auto** mode implies that all scenes, faders, and modal dialogs in the game support two orientations, using the components [OrientationTrigger](components.OrientationTrigger) and [Resizer](components.Resizer), and the game logic written by the developer in _javascript_ is also designed for two orientations. Supporting this mode significantly complicates game development and may be impractical.
+
+---
+
 #### width : Number
-Ширина игрового экрана в горизонтальном режиме, в пикселях.
-_____________________________________________
+
+The width of the game screen in horizontal mode, in pixels.
+
+---
+
 #### height : Number
-Высота игрового экрана в горизонтальном режиме, в пикселях.
-_____________________________________________
+
+The height of the game screen in horizontal mode, in pixels.
+
+---
+
 #### portraitWidth : Number
-Ширина игрового экрана в вертикальном режиме, в пикселях.
-_____________________________________________
+
+The width of the game screen in vertical mode, in pixels.
+
+---
+
 #### portraitHeight : Number
-Высота игрового экрана в вертикальном режиме, в пикселях.
-_____________________________________________
+
+The height of the game screen in vertical mode, in pixels.
+
+---
+
 #### dynamicStageSize : Boolean
-По умолчанию данная настройка имеет значение **false** - это делает размеры игрового экрана фиксированными. Ширина и высота экрана строго соответствуют размерам, указанным в [width](#width), [height](#height) или [portraitWidth](#portraitWidth), [portraitHeight](#portraitHeight), для горизонтального и вертикального режимов соответственно. Игровой экран вписывается в максимально доступную ему область, сохраняя пропорции.
 
-Установка настройки *dynamicStageSize* в значение **true**, включает динамический размер игрового экрана. Либо ширина, либо высота игрового экрана увеличивается до тех пор, пока экран не примет пропорции, необходимые для заполнения им всего доступного пространства. Точка с координатами 0,0 при этом остается в левом верхнем углу.
+By default, this setting is **false** - this makes the game screen size fixed. The width and height of the screen strictly correspond to the sizes specified in [width](#width), [height](#height) or [portraitWidth](#portraitWidth), [portraitHeight](#portraitHeight), for horizontal and vertical modes respectively. The game screen fits into the maximum available area, maintaining proportions.
 
->  Включение *dynamicStageSize* режима подразумевает, что все сцены, фейдеры, и модальные диалоги в игре поддерживают динамический размер экрана, за счет использования компонентов [Resizer](components.Resizer), который позиционирует элементы сцены в относительных единицах. Игровая логика, написанная разработчиком в *javascript*, так же должна быть рассчитана на динамический размер экрана. Поддержка данного режима значительно усложняет разработку игры, и может является нецелесообразной.
-_____________________________________________
+Setting the _dynamicStageSize_ to **true** enables the dynamic size of the game screen. Either the width or height of the game screen increases until the screen takes on the proportions necessary to fill the entire available space. The point with coordinates 0,0 remains in the upper left corner.
+
+> Enabling the _dynamicStageSize_ mode implies that all scenes, faders, and modal dialogs in the game support dynamic screen size, using the components [Resizer](components.Resizer), which positions scene elements in relative units. The game logic written by the developer in _javascript_ should also be designed for dynamic screen size. Supporting this mode significantly complicates game development and may be impractical.
+
+---
+
 #### preventUpscale : Boolean
-Включение данной настройки в значение *true*, ограничивает максимальный размер экрана таким образом, чтобы предотвратить растяжение текстур.
 
-Если данная опция включена одновременно с [dynamicStageSize](#dynamicStageSize), то в случае, если область, доступная для игрового экрана окажется больше, чем размеры указанные в [width](#width), [height](#height) или [portraitWidth](#portraitWidth), [portraitHeight](#portraitHeight), и высота и ширина игрового экрана будут увеличены до размеров, необходимых для заполнения им всей доступной области. Объекты сцены, при этом, будут иметь размер в пикселях, совпадающий с размерами реальных экранных пикселей, и растяжения текстур не произойдет.
-_____________________________________________
+Enabling this setting to _true_ limits the maximum screen size to prevent texture stretching.
+
+If this option is enabled simultaneously with [dynamicStageSize](#dynamicStageSize), then if the area available for the game screen is larger than the sizes specified in [width](#width), [height](#height) or [portraitWidth](#portraitWidth), [portraitHeight](#portraitHeight), both the height and width of the game screen will be increased to the sizes necessary to fill the entire available area. Scene objects will have a pixel size matching the sizes of real screen pixels, and texture stretching will not occur.
+
+---
+
 #### mipmap : Boolean
-Включает mipmap фильтрацию для всех текстур в игре. Эта опция позволяет исправить "зернистость" на мелких объектах в игре, которая возникает если объект имеет scale 0.5 или меньше. 
-_____________________________________________
+
+Enables mipmap filtering for all textures in the game. This option helps fix "graininess" on small objects in the game, which occurs if the object has a scale of 0.5 or less.
+
+---
+
 #### renderResolution : Number
-Коэффициент, повышающий разрешение рендера при запуске игры в desktop браузерах. Присвоения данной настройке значения 2 или более, повышает резкость шрифтов. Однако, это может привести к снижению производительности. Для мобильных устройств данный параметр задается  отдельно, параметром [renderResolutionMobile](#renderResolutionMobile).
-_____________________________________________
+
+A coefficient that increases the render resolution when launching the game in desktop browsers. Assigning this setting a value of 2 or more increases the sharpness of fonts. However, this may lead to reduced performance. For mobile devices, this parameter is set separately with the parameter [renderResolutionMobile](#renderResolutionMobile).
+
+---
+
 #### renderResolutionMobile : Number
-Коэффициент, повышающий разрешение рендера при запуске игры на мобильных устройствах. Присвоения данной настройке значения 2 или более, повышает резкость шрифтов. Однако, это может привести к снижению производительности.
-_____________________________________________
+
+A coefficient that increases the render resolution when launching the game on mobile devices. Assigning this setting a value of 2 or more increases the sharpness of fonts. However, this may lead to reduced performance.
+
+---
+
 #### framesSkipLimit : Number
-Ограничивает количество обновлений игровой логики на каждый отрисованный кадр.
 
-Игровая логика в Thing-Engine работает с фиксированной частотой - 60 кадров в секунду. На слабых устройствах, отрисовка сцены может занимать время, слишком долгое, чтобы успеть отрисовать сцену 60 раз за секунду. Для того, чтобы скорость игры не замедлялась на таких слабых устройствах, игровая логика обновляется более чем один раз на каждый отрисованный кадр. Параметр *framesSkipLimit* задает максимально допустимое количество обновлений игровой логики на один отрисованный кадр.
-_____________________________________________
+Limits the number of game logic updates per rendered frame.
+
+The game logic in Thing-Engine operates at a fixed rate of 60 frames per second. On weak devices, rendering the scene may take too long to render the scene 60 times per second. To prevent the game speed from slowing down on such weak devices, the game logic is updated more than once per rendered frame. The _framesSkipLimit_ parameter sets the maximum allowable number of game logic updates per rendered frame.
+
+---
+
 #### autoFullscreenDesktop : Boolean
-Включает автоматический переход в полноэкранный режим при клике игрового экрана в Desktop браузере.
-_____________________________________________
+
+Enables automatic transition to fullscreen mode when clicking the game screen in a desktop browser.
+
+---
+
 #### autoFullscreenMobile : Boolean
-Включает автоматический переход в полноэкранный режим при клике игрового экрана на мобильном устройстве.
-_____________________________________________
+
+Enables automatic transition to fullscreen mode when clicking the game screen on a mobile device.
+
+---
+
 #### loadOnDemandTextures : Object
-Данный объект хранит режим загрузки для каждой текстуры. Данный параметр имеет интерфейс пользователя в [окне просмотра текстур](editor.Textures) и как правило, не требует ручного редактирования. Подробнее: [Настройка загрузки текстур.](editor.Textures#load-mode)
-_____________________________________________
-#### __loadOnDemandTexturesFolders : Object
-Данный объект хранит режим загрузки, враппинга и mipmap фильтрации для подпапок с текстурами. Данный параметр имеет интерфейс пользователя в [окне просмотра текстур](editor.Textures) и как правило, не требует ручного редактирования. Подробнее: [Настройка загрузки текстур.](editor.Textures#load-mode)
-_____________________________________________
+
+This object stores the loading mode for each texture. This parameter has a user interface in the [texture viewer window](editor.Textures) and usually does not require manual editing. More details: [Texture loading setup.](editor.Textures#load-mode)
+
+---
+
+#### \_\_loadOnDemandTexturesFolders : Object
+
+This object stores the loading, wrapping, and mipmap filtering modes for subfolders with textures. This parameter has a user interface in the [texture viewer window](editor.Textures) and usually does not require manual editing. More details: [Texture loading setup.](editor.Textures#load-mode)
+
+---
+
 #### jpgQuality : Number
-Данная настройка отвечает за качество сжатия *jpg* текстур при [экспорте релизного билда игры](editor.MainMenu#build). Значение передается в [mozjpeg](https://github.com/mozilla/mozjpeg) плагин [webpack](https://webpack.js.org/), и может принимать любое допустимое для данного плагина значение.
-_____________________________________________
+
+This setting is responsible for the compression quality of _jpg_ textures when [exporting the release build of the game](editor.MainMenu#build). The value is passed to the [mozjpeg](https://github.com/mozilla/mozjpeg) plugin [webpack](https://webpack.js.org/), and can take any value acceptable for this plugin.
+
+---
+
 #### pngQuality : Array\<Number\>
-Данная настройка отвечает за качество сжатия *png* текстур при [экспорте релизного билда игры](editor.MainMenu#build). Значение передается в [pngquant](https://www.npmjs.com/package/pngquant) плагин [webpack](https://webpack.js.org/), и может принимать любое допустимое для данного плагина значение.
-_____________________________________________
-#### __proxyFetchesViaNodeServer : String
-Включает проксирование запросов, отправляемых через *javascript* метод *fetch*.
 
-При разработке игры, отправляющей запросы к игровому серверу, может возникнуть ситуация, когда запросы блокируются из-за крос-доменной политики. Включение данного параметра отправляет все запросы через *node.js* сервер Thing-Editor, крос-доменная политика при этом игнорируется. Данная настройка работает только в игровом редакторе, и не попадает в релизную сборку игры.
-_____________________________________________
-#### __lastSceneName : String
-Имя сцены, которая будет загружена при следующем запуске игрового редактора. Данная настройка необходима только в игровом редакторе, и не попадает в релизную сборку игры._____________________________________________
-#### __suspendWarnings : Array\<Number\>
-Список кодов предупреждений, отображение которых будет отключено.
+This setting is responsible for the compression quality of _png_ textures when [exporting the release build of the game](editor.MainMenu#build). The value is passed to the [pngquant](https://www.npmjs.com/package/pngquant) plugin [webpack](https://webpack.js.org/), and can take any value acceptable for this plugin.
 
-------------------------
+---
 
-Настройки шрифтов:
-------------------------
+#### \_\_proxyFetchesViaNodeServer : String
+
+Enables proxying of requests sent via the _javascript_ method _fetch_.
+
+When developing a game that sends requests to a game server, there may be a situation where requests are blocked due to cross-domain policy. Enabling this parameter sends all requests through the _node.js_ server of Thing-Editor, ignoring the cross-domain policy. This setting works only in the game editor and does not appear in the release build of the game.
+
+---
+
+#### \_\_lastSceneName : String
+
+The name of the scene that will be loaded the next time the game editor is launched. This setting is needed only in the game editor and does not appear in the release build of the game.
+
+---
+
+#### \_\_suspendWarnings : Array\<Number\>
+
+A list of warning codes whose display will be disabled.
+
+---
+
+## Font Settings:
+
 #### defaultFont : String
-Название шрифта, который будет использован текстовыми полями ([компонент Text](components.Text)), по умолчанию. Поддерживаются значения, корректные для свойства [CSS font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family).
-_____________________________________________
+
+The name of the font that will be used by text fields ([Text component](components.Text)) by default. Values supported are those valid for the [CSS font-family](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family) property.
+
+---
+
 #### webfontloader : WebFontLoaderOptions
-Данный блок опций передается в модуль [webfontloader](https://github.com/typekit/webfontloader), отвечающий за загрузку шрифтов. Подробно настройки данного модуля описаны [по ссылке](https://github.com/typekit/webfontloader#configuration).
-_____________________________________________
+
+This block of options is passed to the [webfontloader](https://github.com/typekit/webfontloader) module responsible for loading fonts. Detailed settings for this module are described [here](https://github.com/typekit/webfontloader#configuration).
+
+---
+
 #### fontHolderText : String
-Текстовый блок, который будет присоединен к телу страницы. Данный блок должен содержать как минимум один символ из каждого используемого в игре языка. Иначе, некоторые браузеры могу выгрузить шрифты в процессе работы игры, в целях оптимизации, и текст в игре будет отображаться с системным шрифтом.
 
-------------------------
+A text block that will be attached to the page body. This block should contain at least one character from each language used in the game. Otherwise, some browsers may unload fonts during the game for optimization purposes, and the text in the game will be displayed with the system font.
+
+---
+
 <a id="sound-settings" class="anchor" href="#sound-settings" aria-hidden="true"></a>
-Настройки звука:
-------------------------
+Sound Settings:
+
+---
+
 #### soundFormats : Array\<String\>
-Данная настройка содержит список звуковых форматов, которые будут генерироваться для каждого звука. Так как разные браузеры поддерживают ограниченный список звуковых форматов, релизный билд должен содержать звуки в нескольких форматах, для того, чтобы обеспечить работу звука на максимальном количестве платформ. Обычно, для данного поля достаточно форматов *ogg* и *aac*. Подробнее о [работе со звуками](editor.Sounds#add-sounds).
-_____________________________________________
+
+This setting contains a list of sound formats that will be generated for each sound. Since different browsers support a limited list of sound formats, the release build should contain sounds in multiple formats to ensure sound works on the maximum number of platforms. Usually, the formats _ogg_ and _aac_ are sufficient for this field. More about [working with sounds](editor.Sounds#add-sounds).
+
+---
+
 #### loadOnDemandSounds : Object
-Данный объект хранит режим загрузки для каждого звука. Данный параметр имеет интерфейс пользователя в [окне звуков](editor.Sounds) и как правило, не требует ручного редактирования. Подробнее: [Настройка загрузки звуков.](editor.Sounds#loading)
-_____________________________________________
+
+This object stores the loading mode for each sound. This parameter has a user interface in the [sounds window](editor.Sounds) and usually does not require manual editing. More details: [Sound loading setup.](editor.Sounds#loading)
+
+---
+
 #### muteOnFocusLost : Boolean
-Отвечает за отключение звука при сворачивании игры, или переходе на другую вкладку.
-_____________________________________________
+
+Responsible for muting sound when the game is minimized or when switching to another tab.
+
+---
+
 #### soundDefaultBitrate : Number
-Данный параметр устанавливает качество звуков (битрейт) по умолчанию, при конвертировании звуков в форматы, заданные в настройке [soundFormats](ProjectSettings#soundformats--arraystring). Значения, допустимые для данного поля, ограничены значениями битрейта, поддерживаемого кодеками библиотеки ffmpeg. Как правило это значения: 48, 64, 80, 96, 112, 128, 160. Но некоторые форматы поддерживают как меньший так и больший битрейт.
-_____________________________________________
+
+This parameter sets the default sound quality (bitrate) when converting sounds to the formats specified in the [soundFormats](ProjectSettings#soundformats--arraystring) setting. Values allowed for this field are limited to the bitrate values supported by the codecs of the ffmpeg library. Typically these values are: 48, 64, 80, 96, 112, 128, 160. But some formats support both lower and higher bitrates.
+
+---
+
 #### soundBitrates : Object
-Данный объект позволяет задать качество конвертации (битрейт) для каждого звука в отдельности. Данный параметр имеет интерфейс пользователя в [окне звуков](editor.Sounds) и как правило, не требует ручного редактирования. Подробнее: [Настройка качества звуков.](editor.Sounds#bitrate)
-_____________________________________________
+
+This object allows setting the conversion quality (bitrate) for each sound individually. This parameter has a user interface in the [sounds window](editor.Sounds) and usually does not require manual editing. More details: [Sound quality setup.](editor.Sounds#bitrate)
+
+---
+
 #### defaultSoundsVol : Number
-Задает уровень громкости звуков по умолчанию. Подробнее: [game.Sound.soundsVol](utils.Sound#soundsoundsvol--number)
-_____________________________________________
+
+Sets the default sound volume level. More details: [game.Sound.soundsVol](utils.Sound#soundsoundsvol--number)
+
+---
+
 #### defaultMusVol : Number
-Задает уровень громкости музыки по умолчанию. Подробнее: [game.Sound.musicVol](utils.Sound#soundmusicvol--number)
-_____________________________________________
+
+Sets the default music volume level. More details: [game.Sound.musicVol](utils.Sound#soundmusicvol--number)
+
+---
+
 #### keepSoundWhilePageUpdate : Boolean
-По умолчанию, при потере фокуса, звук на странице с игрой автоматически затихает, даже если станица с игрой при этом видима. Если данная опция имеет значение *true*, то звук на странице не пропадет до тех пор, пока страница с игрой остается на переднем плане.
 
+By default, when focus is lost, the sound on the game page automatically fades out, even if the game page is still visible. If this option is set to _true_, the sound on the page will not disappear as long as the game page remains in the foreground.
 
-------------------------
+---
 
-Настройки локализации:
-------------------------
+## Localization Settings:
+
 #### defaultLanguage : String
-Определяет язык, который будет включен в игре по умолчанию, в случае когда в игре отсутствует язык, установленный в браузере игрока как системный.
-_____________________________________________
+
+Determines the language that will be enabled in the game by default if the game lacks the language set in the player's browser as the system language.
+
+---
+
 #### embedLocales : Boolean
-Определяет, будут ли данные локализации в финальном билде храниться внутри файла assets.js, или грузиться отдельно из внешнего файла. Как правило, данная настройка не требует изменения и имеет значение *true*. Устанавливайте значение *false*, только в том случае, если этого требует ваша существующая инфраструктура локализации проектов.
-_____________________________________________
-#### __localesNewKeysPrefix : String
-Позволяет задать автоматически подставляемый префикс для вновь создаваемого ключа в [окне текстовых ресурсов](editor.Text). Данная настройка не попадает в финальный билд и используется только в игровом редакторе.
-_____________________________________________
-#### __externalLocalesSource : String
-Данная настройка позволяет задать путь к внешнему файлу с данными локализации. Текст, загруженный из данного файла, будет доступен для использования в текстовых полях сцены. Используйте данную настройку, если у вас имеется собственная инфраструктура локализации проектов.
 
-------------------------
+Determines whether localization data in the final build will be stored inside the assets.js file or loaded separately from an external file. Generally, this setting does not require changes and is set to _true_. Set it to _false_ only if required by your existing localization project infrastructure.
 
-Прочие настройки:
-------------------------
-#### __webpack : Object
-Задает пути к debug и production файлам конфигурации webpack, используемым для сборки проекта.
+---
 
-[<- Предыдущая страница](components.ParticleContainer)
-[Следующая страница ->](Development-Basics)
+#### \_\_localesNewKeysPrefix : String
 
-Связанные темы:
-----------------------------
-[Редактор текстовых ресурсов](editor.Text)
+Allows setting an automatically substituted prefix for newly created keys in the [text resources window](editor.Text). This setting does not appear in the final build and is used only in the game editor.
 
-[Текстовое поле Text](components.Text)
+---
 
-[Переключение текущего языка в окне сцены](editor.Viewport#language)
+#### \_\_externalLocalesSource : String
+
+This setting allows specifying the path to an external file with localization data. The text loaded from this file will be available for use in scene text fields. Use this setting if you have your own localization project infrastructure.
+
+---
+
+## Other Settings:
+
+#### \_\_webpack : Object
+
+Specifies paths to the debug and production webpack configuration files used for building the project.
+
+[<- Previous page](components/components.ParticleContainer.md)
+[Next page ->](development/Development-Basics.md)
+
+## Related Topics:
+
+[Text Resource Editor](editor.Text)
+
+[Text Field Text](components.Text)
+
+[Switching the current language in the scene window](editor.Viewport#language)

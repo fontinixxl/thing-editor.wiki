@@ -1,46 +1,56 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scroll.png) MobileJoystick
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scroll.png) MobileJoystick
 
-Наследуется от [DSprite](components.DSprite), и включает в себя все его свойства.
+Inherits from [DSprite](components.DSprite), and includes all its properties.
 
-**MobileJoystick** - компонент, для добавления игрового контроллера на сенсорный экран. Управление осуществляется сдвигом *MobileJoystick* объекта в нужном направлении.
+**MobileJoystick** - a component for adding a game controller to a touchscreen. Control is achieved by moving the _MobileJoystick_ object in the desired direction.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### isKeysController
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Если это свойство установлено в *true*, то данный *MobileJoystick* управляет глобальными переменными игрового ввода [game.keys.left, game.keys.right, game.keys.up, game.keys.down](Game#keys).
+Type: [Boolean](Fields-Overview#Boolean)
 
-------------------------
+If this property is set to _true_, then this _MobileJoystick_ controls the global game input variables [game.keys.left, game.keys.right, game.keys.up, game.keys.down](Game#keys).
 
-Свойства доступные из Javascript:
-------------------------
+---
+
+## Properties available from Javascript:
+
 #### isTouched
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true* если игрок удерживает данный *MobileJoystick* нажатым.
-______________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Returns _true_ if the player is holding this _MobileJoystick_ pressed.
+
+---
+
 #### isActivated
-Тип: [Boolean](Fields-Overview#Boolean)
-Возвращает *true* если игрок сдвинул *MobileJoystick* в каком-либо направлении.
-______________________________________________
+
+Type: [Boolean](Fields-Overview#Boolean)
+Returns _true_ if the player has moved the _MobileJoystick_ in any direction.
+
+---
+
 #### joystickAngle
-Тип: [Number](Fields-Overview#Number)
-Угол в радианах, в направлении которого игрок сдвинул данный *MobileJoystick* в данный момент.
-______________________________________________
 
-[<- Предыдущая страница](components.Scene)
-[Следующая страница ->](components.HTMLOverlay)
+Type: [Number](Fields-Overview#Number)
+The angle in radians in the direction the player has moved this _MobileJoystick_ at the moment.
 
-Связанные темы:
-----------------------------
-[Изменение формы кликабельной области при помощи компонента Shape](components.Shape#shape-as-hit-area)
+---
 
-[Callback редактор](editor.Properties#call)
+[<- Previous page](components.Scene.md)
+[Next page ->](components.HTMLOverlay.md)
 
-[Свойства, унаследованные от Container](components.Container#name)
+## Related topics:
 
-[Редактируемые поля](Fields-Overview)
+[Changing the shape of the clickable area using the Shape component](components.Shape#shape-as-hit-area)
 
+[Callback editor](editor.Properties#call)
+
+[Properties inherited from Container](components.Container#name)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```

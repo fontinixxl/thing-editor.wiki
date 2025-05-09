@@ -1,143 +1,196 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/number-input.png) NumberInput
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/number-input.png) NumberInput
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**NumberInput** - интерактивный компонент, обеспечивающий ввод игроком числа без использования клавиатуры. Ввод производится перетаскиванием счетчика вверх/вниз, прокруткой колесом мыши, или кнопками увеличения/уменьшения, привязанными к методам *increase*, *decrease* *NumberInput* объекта. *NumberInput* хранит текущее числовое значение в javascript переменной указанной разработчиком.
+**NumberInput** is an interactive component that allows the player to input a number without using the keyboard. Input is done by dragging the counter up/down, scrolling with the mouse wheel, or using the increase/decrease buttons tied to the _increase_, _decrease_ methods of the _NumberInput_ object. _NumberInput_ stores the current numerical value in a JavaScript variable specified by the developer.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### value
-Тип: [Number](Fields-Overview#Number)
 
-Текущее значение.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Current value.
+
+---
+
 #### max
-Тип: [Number](Fields-Overview#Number)
 
-Максимальное значение.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Maximum value.
+
+---
+
 #### min
-Тип: [Number](Fields-Overview#Number)
 
-Минимальное значение.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Minimum value.
+
+---
+
 #### step
-Тип: [Number](Fields-Overview#Number)
 
-Шаг изменения значения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Step value for changes.
+
+---
+
 #### decimalsCount
-Тип: [Number](Fields-Overview#Number)
 
-Количество отображаемых десятичных нулей.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Number of displayed decimal zeros.
+
+---
+
 #### textView
-Тип: [String](Fields-Overview#String)
 
-Имя [префаба](Development-Basics#prefab), который будет задавать внешний вид числового значения. Для создания эффекта прокрутки, *NumberInput* создает несколько [Text](components.Text) объектов, и использует их для отображения числового значения на экран. *textView* позволяет подменить обычный Text на префаб, имеющий заданное разработчиком оформление. При этом в префабе должен содержаться как минимум один *Text* объект, который будет использоваться для отображения числа.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Name of the [prefab](Development-Basics#prefab) that will define the appearance of the numerical value. To create a scrolling effect, _NumberInput_ creates several [Text](components.Text) objects and uses them to display the numerical value on the screen. _textView_ allows replacing the regular Text with a prefab that has a developer-defined design. The prefab must contain at least one _Text_ object, which will be used to display the number.
+
+---
+
 #### dataPath
-Тип: [data-path](Fields-Overview#data-path)
 
-Данное поле указывает путь к переменной javascript (либо путь к свойству объекта на экране), которая будет выступать в качестве значения, изменяемого пользователем.
-Подробнее о путях к переменным: [Data-Path редактор](editor.Properties#data-path)
-Поле *dataPath* может быть пустым, тогда текущее значение будет доступно только через свойство [value](#value)
-_____________________________________________
+Type: [data-path](Fields-Overview#data-path)
+
+This field specifies the path to the JavaScript variable (or the path to the object property on the screen) that will act as the value changed by the user. More about variable paths: [Data-Path Editor](editor.Properties#data-path) The _dataPath_ field can be empty, in which case the current value will only be accessible through the [value](#value) property.
+
+---
+
 #### refreshInterval
-Тип: [Number](Fields-Overview#Number)
 
-Интервал в кадрах (60 кадров равно 1 секунде), задающий периодичность проверки переменной, указанной в [dataPath](#dataPath). И обновления значения счетчика в случае ее изменения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Interval in frames (60 frames equals 1 second), setting the frequency of checking the variable specified in [dataPath](#dataPath). And updating the counter value if it changes.
+
+---
+
 #### onChanged
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать действие, которое будет вызываться при изменении значения *NumberInput*. Подробнее см. [Callback редактор](editor.Properties#call)
-_____________________________________________
+Type: [call](Fields-Overview#call)
+
+Field that allows binding an action that will be called when the _NumberInput_ value changes. See more in [Callback Editor](editor.Properties#call)
+
+---
+
 #### valuesList
-Тип: [String](Fields-Overview#String)
 
-Указанный через запятую, фиксированный набор числовых значений, доступных для ввода игроком.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+A fixed set of numerical values available for player input, specified by commas.
+
+---
+
 #### wrapValue
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включение этого свойства в *true*, зацикливает вводимое игроком число.
+Type: [Boolean](Fields-Overview#Boolean)
 
-------------------------
+Enabling this property to _true_ loops the number input by the player.
 
-Свойства доступные из Javascript:
-------------------------
+---
+
+## Properties available from JavaScript:
 
 #### canDecrease
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если увеличение значения счетчика возможно. Если включена зацикленность счетчика [wrapValue](#wrapValue), то *canDecrease* всегда возвращает true.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Returns _true_ if increasing the counter value is possible. If the counter looping [wrapValue](#wrapValue) is enabled, then _canDecrease_ always returns true.
+
+---
+
 #### canIncrease
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если уменьшение значения счетчика возможно. Если включена зацикленность счетчика [wrapValue](#wrapValue), то *canIncrease* всегда возвращает true.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Returns _true_ if decreasing the counter value is possible. If the counter looping [wrapValue](#wrapValue) is enabled, then _canIncrease_ always returns true.
+
+---
+
 #### canDecreaseVisual
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если увеличение значения счетчика возможно, при этом учитывается доступность самого *NumberInput* объекта для игрока ([isCanBePressed](components.Container#isCanBePressed)).
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Returns _true_ if increasing the counter value is possible, taking into account the availability of the _NumberInput_ object itself for the player ([isCanBePressed](components.Container#isCanBePressed)).
+
+---
+
 #### canIncreaseVisual
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если уменьшение значения счетчика возможно, при этом учитывается доступность самого *NumberInput* объекта для игрока ([isCanBePressed](components.Container#isCanBePressed)).
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
 
-------------------------
+Returns _true_ if decreasing the counter value is possible, taking into account the availability of the _NumberInput_ object itself for the player ([isCanBePressed](components.Container#isCanBePressed)).
 
-Методы:
-------------------------
+---
+
+---
+
+## Methods:
+
 ##### increase ()
 
-Увеличивает текущее значение.
-______________________________________________
+Increases the current value.
+
+---
+
 ##### decrease ()
 
-Уменьшает текущее значение.
-______________________________________________
+Decreases the current value.
+
+---
+
 ##### setValuesList (valuesArray : Array\<Number\>)
 
-Метод позволяет переопределить набор значений, доступных для ввода игроком.
-______________________________________________
+This method allows overriding the set of values available for player input.
+
+---
+
 ##### formatValue (val)
 
-возвращаемое значение: String
+return value: String
 
-Этот метод полезен при создании собственных компонентов, наследующихся от *NumberInput*. Переопределение этого метода позволяет добавить свою обработку для значения перед его выводом на кран. Например, выводить вместо числовых значений произвольный текст, или знак бесконечности вместо нуля.
-______________________________________________
+This method is useful when creating custom components inheriting from _NumberInput_. Overriding this method allows adding custom processing for the value before displaying it on the screen. For example, displaying arbitrary text instead of numerical values, or the infinity sign instead of zero.
+
+---
+
 ##### setValue (val : Number)
 
-Устанавливает текущее значение.
-______________________________________________
+Sets the current value.
+
+---
+
 ##### resetValue ()
 
-Сбрасывает текущее значение к значению по умолчанию.
-______________________________________________
+Resets the current value to the default value.
+
+---
+
 ##### refreshNow ()
 
-Обновляет значение счетчика из переменной указанной в [dataPath](#dataPath) игнорируя [refreshInterval](#refreshInterval).
-______________________________________________
+Updates the counter value from the variable specified in [dataPath](#dataPath) ignoring [refreshInterval](#refreshInterval).
 
+---
 
-[<- Предыдущая страница](components.Resizer)
-[Следующая страница ->](components.ProgressBar)
+[<- Previous page](components.Resizer.md)
+[Next page ->](components.ProgressBar.md)
 
-Связанные темы:
-----------------------------
-[Data-Path редактор](editor.Properties#data-path)
+## Related topics:
 
-[Библиотека префабов](editor.Prefabs)
+[Data-Path Editor](editor.Properties#data-path)
 
-[Свойства, унаследованные от Container](components.Container#name)
+[Prefab Library](editor.Prefabs)
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
 
-[Редактируемые поля](Fields-Overview)
+[Components](Components-Overview)
+
+[Editable Fields](Fields-Overview)
+
+```
+
+```

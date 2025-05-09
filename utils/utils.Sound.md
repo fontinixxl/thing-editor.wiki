@@ -1,91 +1,114 @@
-Функции для работы со Звуком
-======================
+# Functions for Working with Sound
 
-Перед использованием модуля **Sound** в коде *javascript* необходимо импортировать его следующим образом:
+Before using the **Sound** module in _javascript_ code, you need to import it as follows:
 
 ```javascript
 import Sound from "thing-editor/js/engine/utils/sound.js";
 ```
 
-В [редакторе колбеков](editor.Properties#call) данный модуль доступен по пути **'Sound'**
+In the [callback editor](editor.Properties#call), this module is available at the path **'Sound'**
 
-------------------------
+---
 
-Статические свойства:
-------------------------
+## Static Properties:
 
 #### Sound.soundsVol : Number
 
-Глобальный уровень громкости звуков, воспроизводимых через вызов метода [Sound.play](utils.Sound#sound-play). Допустимое значение от 0 до 1. Данное свойство используется в игровом меню для настройки громкости звуковых эффектов в игре. Значении по умолчанию для этого свойства задается в настройках проекта [defaultSoundsVol](ProjectSettings#defaultsoundsvol--number)
-_____________________________________________
+Global volume level for sounds played through the [Sound.play](utils.Sound#sound-play) method. Acceptable values range from 0 to 1. This property is used in the game menu to adjust the volume of sound effects in the game. The default value for this property is set in the project settings [defaultSoundsVol](ProjectSettings#defaultsoundsvol--number)
+
+---
+
 #### Sound.musicVol : Number
 
-Глобальный уровень громкости музыки, воспроизводимой через компонент [BGMusic](components.BGMusic). Допустимое значение от 0 до 1. Данное свойство используется в игровом меню для настройки громкости фоновой музыки в игре. Значении по умолчанию для этого свойства задается в настройках проекта [defaultMusVol](ProjectSettings#defaultmusvol--number)
-_____________________________________________
+Global volume level for music played through the [BGMusic](components.BGMusic) component. Acceptable values range from 0 to 1. This property is used in the game menu to adjust the volume of background music in the game. The default value for this property is set in the project settings [defaultMusVol](ProjectSettings#defaultmusvol--number)
+
+---
+
 #### Sound.fullVol : Number
 
-Глобальный уровень громкости музыки и звука. Допустимое значение от 0 до 1. Данное свойство может использоваться в игре, не имеющей отдельной настройки громкости музыки, использующей один регулятор громкости для всего звука сразу. Присвоение значения этому свойству устанавливает значение для [soundsVol](#soundsVol) и [musicVol](#musicVol) одновременно.
-_____________________________________________
+Global volume level for music and sound. Acceptable values range from 0 to 1. This property can be used in a game that does not have separate volume settings for music, using a single volume control for all sound at once. Assigning a value to this property sets the value for both [soundsVol](#soundsVol) and [musicVol](#musicVol) simultaneously.
+
+---
+
 #### Sound.musicEnabled : Boolean
 
-Включает/отключает музыку.
+Enables/disables music.
 
-При отключении музыки значение поля [musicVol](#musicVol) устанавливается равным 0, при этом старое значение сохраняется в [хранилище игровых настроек](Game#settings) под именем *musicVolEnabling*. При включении музыки сохраненное значение громкости восстанавливается.
-_____________________________________________
+When music is disabled, the [musicVol](#musicVol) field is set to 0, while the old value is saved in the [game settings storage](Game#settings) under the name _musicVolEnabling_. When music is enabled, the saved volume value is restored.
+
+---
+
 #### Sound.soundEnabled : Boolean
 
-Включает/отключает звуковые эффекты.
+Enables/disables sound effects.
 
-При отключении звуковых эффектов значение поля [soundsVol](#soundsVol) устанавливается равным 0, при этом старое значение сохраняется в [хранилище игровых настроек](Game#settings) под именем *soundsVolEnabling*. При включении звуковых эффектов сохраненное значение громкости восстанавливается.
-_____________________________________________
+When sound effects are disabled, the [soundsVol](#soundsVol) field is set to 0, while the old value is saved in the [game settings storage](Game#settings) under the name _soundsVolEnabling_. When sound effects are enabled, the saved volume value is restored.
+
+---
+
 #### Sound.isSoundsLockedByBrowser : Boolean
 
-При старте игры, с большей вероятностью воспроизведение звука будет заблокировано браузером, до первого клика игроком. Это связано с политикой, запрещающей нежелательные звуки на веб страницах. Если *Sound.isSoundsLockedByBrowser* имеет значение *true*, значит воспроизведение звука действительно недоступно. Все экземпляры [BGMusic](components.BGMusic) будут временно приостановлены, и автоматически запустятся при первом клике игрока. При этом *Sound.isSoundsLockedByBrowser* примет значение *false*. Однако в ряде обстоятельств воспроизведение звуков доступно изначально, в этом случае *Sound.isSoundsLockedByBrowser* никогда не будет иметь значения *true*.
+At the start of the game, it is more likely that sound playback will be blocked by the browser until the first click by the player. This is due to a policy prohibiting unwanted sounds on web pages. If _Sound.isSoundsLockedByBrowser_ is _true_, then sound playback is indeed unavailable. All instances of [BGMusic](components.BGMusic) will be temporarily paused and will automatically start on the player's first click. At this point, _Sound.isSoundsLockedByBrowser_ will become _false_. However, in some circumstances, sound playback is initially available, in which case _Sound.isSoundsLockedByBrowser_ will never be _true_.
 
-------------------------
+---
 
-Статические методы:
-------------------------
+## Static Methods:
+
 <a id="sound-play" class="anchor" href="#sound-play" aria-hidden="true"></a>
+
 #### Sound.play(soundId : String, volume = 1.0, rate = 1.0, seek = 0.0, multiInstanced = false)
 
-Воспроизводит звуковой эффект с именем **soundId**. Все доступные в проекте звуки можно посмотреть в окне игрового редактора [Список звуковых эффектов](editor.Sounds).
-При воспроизведении звука предыдущий звук с тем же *soundId* прерывается. Повторный вызов метода с одним и тем-же *soundId* за один игровой кадр будет проигнорирован.
+Plays a sound effect with the name **soundId**. All available sounds in the project can be viewed in the game editor window [List of sound effects](editor.Sounds).
+When playing a sound, the previous sound with the same _soundId_ is interrupted. A repeated call to the method with the same _soundId_ within one game frame will be ignored.
 
-**volume** - громкость с которой будет воспроизведен звуковой эффект. Допустимое значение от 0 до 1. Реальная громкость будет зависеть, дополнительно, от глобального уровня громкости звуковых эффектов [soundsVol](#soundsVol)
+**volume** - the volume at which the sound effect will be played. Acceptable values range from 0 to 1. The actual volume will also depend on the global volume level of sound effects [soundsVol](#soundsVol)
 
-**rate** - скорость с которой будет воспроизведен звуковой эффект. 1 - нормальная скорость воспроизведения.
+**rate** - the speed at which the sound effect will be played. 1 - normal playback speed.
 
-**seek** - Время в секундах, начиная с которого будет воспроизведен звуковой эффект. 0 - воспроизведет звук с самого начала.
+**seek** - Time in seconds from which the sound effect will be played. 0 - will play the sound from the very beginning.
 
-**multiInstanced** - *true* воспроизводит звук не прерывая предыдущий звук с тем же *soundId*.
-_____________________________________________
+**multiInstanced** - _true_ plays the sound without interrupting the previous sound with the same _soundId_.
+
+---
+
 #### Sound.setSoundsVol (vol : Number)
 
-Устанавливает значение для [soundsVol](#soundsVol). Метод добавлен для возможности установить значение громкости из [редактируемого колбека](editor.Properties#call)
-_____________________________________________
+Sets the value for [soundsVol](#soundsVol). The method is added to allow setting the volume value from an [editable callback](editor.Properties#call)
+
+---
+
 #### Sound.setMusicVol (vol : Number)
+
 musicEnabled
-Устанавливает значение для [musicVol](#musicVol). Метод добавлен для возможности установить значение громкости музыки из [редактируемого колбека](editor.Properties#call)
-_____________________________________________
+Sets the value for [musicVol](#musicVol). The method is added to allow setting the music volume value from an [editable callback](editor.Properties#call)
+
+---
+
 #### Sound.toggleMusic ()
 
-Инвертирует значение поля [musicEnabled](#musicEnabled).
-_____________________________________________
+Inverts the value of the [musicEnabled](#musicEnabled) field.
+
+---
+
 #### Sound.toggleSounds ()
 
-Инвертирует значение поля [soundEnabled](#soundEnabled).
-_____________________________________________
+Inverts the value of the [soundEnabled](#soundEnabled) field.
+
+---
+
 #### Sound.toggleFullSound ()
 
-Инвертирует значение полей [soundEnabled](#soundEnabled) и [musicEnabled](#musicEnabled) одновременно.
+Inverts the values of the [soundEnabled](#soundEnabled) and [musicEnabled](#musicEnabled) fields simultaneously.
 
+[<- Previous page](utils.L.md)
+[Next page ->](utils.md)
 
-[<- Предыдущая страница](utils.L)
-[Следующая страница ->](utils)
+## Related Topics:
 
-Связанные темы:
-----------------------------
-[Общая информация для Javascript разработчика](Development-Basics)
+[General Information for Javascript Developer](Development-Basics)
 
-[Библиотека звуков](Sounds)
+[Sound Library](Sounds)
+
+```
+
+```

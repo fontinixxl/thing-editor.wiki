@@ -1,82 +1,111 @@
-Окно игрового экрана (Viewport)
-======================
+# Game Screen Window (Viewport)
 
-По умолчанию, окно Окно игрового экрана расположено в правом верхнем углу окна редактора, и имеет вид, представленный на Рис. 1.
+By default, the Game Screen Window is located in the upper right corner of the editor window and appears as shown in Figure 1.
 
-![Окно игрового экрана](img/viewport.jpg)
+![Game Screen Window](img/viewport.jpg)
 
-Рис. 1
+Figure 1
 <a id="objects-manipulation" class="anchor" href="#objects-manipulation" aria-hidden="true"></a>
-Работа с объектами сцены
-----------------------------------------
-Основное пространство Окна игрового экрана занимает отображение сцены в том виде, как её видит игрок. При клике по сцене левой кнопкой, происходит выделение одного из экранных объектов, находящихся под курсором. Повторный клик выделяет следующий объект под курсором. Выделение при клике по сцене можно отключить для любого из объектов, включив ему свойство [__lockSelection](components.Container#__lockselection). Клик по объекту с удержанием клавиши *Ctrl* - добавляет кликнутый объект в группу выделенных объектов или снимает выделение если он уже выделен.
+Working with Scene Objects
+
+---
+
+The main space of the Game Screen Window is occupied by the scene display as seen by the player. Clicking on the scene with the left mouse button selects one of the screen objects under the cursor. A repeated click selects the next object under the cursor. Selection when clicking on the scene can be disabled for any of the objects by enabling the [\_\_lockSelection](components.Container#__lockselection) property. Clicking on an object while holding the _Ctrl_ key adds the clicked object to the group of selected objects or deselects it if it is already selected.
 <a id="transformation" class="anchor" href="#transformation" aria-hidden="true"></a>
-Выделенный объект имеет мерцающую желтую обводку, и два маркера трансформации:
- * **Pivot** (опорная точка)" ![Pivot](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/overlay/pivot.png). Данный маркер находится в 0,0, координатах выделенного объекта. Перетаскивание данного маркера мышью перемещает выделенный объект по сцене. Если при перетаскивании удерживать клавишу *Shift*, то перетаскивание будет ограничено горизонтальной, вертикальной или диагональной направляющей. Если перед началом перетаскивания зажать клавишу *Alt*, то выделенный объект будет склонирован.
- * **Rotator** (вращение)" ![Rotator](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/overlay/rotator.png). Данный маркер указывает направление поворота выделенного объекта. Нулевой поворот соответствует направлению вправо. Перетаскивание данного маркера мышью задает угол поворота ([rotation](components.Container#rotation)), выделенному объекту. Если при перетаскивании удерживать клавишу *Shift*, то поворот будет осуществляться с шагом в 25.5 градусов, что равняется 1/16 окружности. Если перед началом перетаскивания зажать клавишу *Alt*, то выделенный объект будет склонирован. Клик правой кнопкой мыши сбрасывает вращение объекта на 0.
+The selected object has a flickering yellow outline and two transformation markers:
 
-Клик и перетаскивание *правой кнопкой мыши* - перемещает выделенный объект в кликнутую точку сцены. Если при клике правой кнопкой удерживать клавишу *Shift*, то перемещение объекта произойдет по горизонтальной, вертикальной, или диагональной направляющей, относительно его исходного положения. Если при клике правой кнопкой удерживать клавишу *Alt*, то выделенный объект будет склонирован и помещен в кликнутую точку. <a id="move-without-children" class="anchor" href="#move-without-children" aria-hidden="true"></a>Перетаскивание объекта с зажатой клавишей *Ctrl* - перемещает контейнер, сохраняя при этом глобальный позиции всех его дочерних объектов.
+- **Pivot** (pivot point)" ![Pivot](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/overlay/pivot.png). This marker is located at the 0,0 coordinates of the selected object. Dragging this marker with the mouse moves the selected object across the scene. If you hold the _Shift_ key while dragging, the movement will be constrained to a horizontal, vertical, or diagonal guide. If you hold the _Alt_ key before starting to drag, the selected object will be cloned.
+- **Rotator** (rotation)" ![Rotator](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/overlay/rotator.png). This marker indicates the rotation direction of the selected object. Zero rotation corresponds to the right direction. Dragging this marker with the mouse sets the rotation angle ([rotation](components.Container#rotation)) for the selected object. If you hold the _Shift_ key while dragging, the rotation will be in steps of 25.5 degrees, which equals 1/16 of a circle. If you hold the _Alt_ key before starting to drag, the selected object will be cloned. Right-clicking resets the object's rotation to 0.
 
-Перетаскивание средней кнопкой (зажатым колесиком мыши), прокручивает игровую сцену по экрану. Вращение колесика мыши приближает, либо отдаляет сцену (изменяет масштаб просмотра сцены). При изменении масштаба просмотра или прокрутке сцены средней кнопкой, на сцене отображается белая, полупрозрачная рамка, обозначающая видимую игроку область сцены, а в области заголовка окна Игрового экрана появляется кнопка [Reset zoom](#reset-zoom), клик по которой возвращает сцену в положение, которое она будет иметь в игре.
+Clicking and dragging with the _right mouse button_ moves the selected object to the clicked point of the scene. If you hold the _Shift_ key while right-clicking, the object will move along a horizontal, vertical, or diagonal guide relative to its original position. If you hold the _Alt_ key while right-clicking, the selected object will be cloned and placed at the clicked point. <a id="move-without-children" class="anchor" href="#move-without-children" aria-hidden="true"></a>Dragging an object while holding the _Ctrl_ key moves the container while maintaining the global positions of all its child objects.
 
-В заголовке окна Игрового экрана отображается название текущей сцены, открытой для редактирования, координаты курсора относительно сцены, координаты курсора относительно выделенного в данный момент объекта, и текущий масштаб отображения сцены, если он не равен 1.
+Dragging with the middle button (pressed mouse wheel) scrolls the game scene across the screen. Scrolling the mouse wheel zooms in or out of the scene (changes the scene view scale). When changing the view scale or scrolling the scene with the middle button, a white, semi-transparent frame appears on the scene, indicating the area visible to the player, and a [Reset zoom](#reset-zoom) button appears in the Game Screen Window title area, clicking which returns the scene to the position it will have in the game.
 
-Элементы управления Окна Игрового экрана
-----------------------------------------
-Элементы управления, управляющие режимом отображения сцены, запуском и остановкой сцены, расположены в левой части Окна Игрового экрана, и будут описаны в порядке их расположения сверху вниз.
+The Game Screen Window title displays the name of the current scene open for editing, the cursor coordinates relative to the scene, the cursor coordinates relative to the currently selected object, and the current scene display scale if it is not equal to 1.
 
+## Game Screen Window Controls
+
+Controls that manage the scene display mode, scene start and stop, are located on the left side of the Game Screen Window and will be described in order from top to bottom.
 
 ##### reset zoom
-Данная кнопка появляется в заголовке окна, в виде крестика, в то время, когда текущая сцена сдвинута либо имеет масштаб отличный от единицы. Масштаб сцены сбрасывается к исходному состоянию при ее нажатии, либо при двойном клике по игровому экрану с зажатой клавишей **Ctrl**.
-_____________________________________________
+
+This button appears in the window title as a cross when the current scene is shifted or has a scale other than one. The scene scale resets to its original state when pressed or by double-clicking the game screen while holding the **Ctrl** key.
+
+---
+
 ##### Hide Helpers (Ctrl + H)
-Данный Checkbox скрывает маркеры трансформации выделенного объекта. Мерцающая обводка выделения при этом тоже скрывается, и появляется только на короткий промежуток времени в момент выделения.
-_____________________________________________
+
+This Checkbox hides the transformation markers of the selected object. The flickering selection outline is also hidden and only appears for a short period during selection.
+
+---
+
 <a id="language" class="anchor" href="#language" aria-hidden="true"></a>
-##### Переключение языка
+
+##### Language Switching
+
 ◀ en ▶
-Данное поле отображает текущий язык сцены, и позволяет переключаться между языками на лету, если более одного языка имеется в ресурсах локализации. См. [Окно редактирования текстовых ресурсов](editor.Text).
-_____________________________________________
+This field displays the current scene language and allows switching between languages on the fly if more than one language is available in the localization resources. See [Text Resource Editing Window](editor.Text).
+
+---
+
 ##### ![Play](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/play.png) ![Stop](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/stop.png) - Play/Stop (Ctrl + Space)
-Запускает текущую сцену на выполнение. Данная функция является одной из основных игрового редактора, и позволяет отлаживать игру на лету. Переходы между сценами и другое поведение, реализованное в игре, в точности воспроизводит поведение игры в финальном билде.
 
-При запуске игры на выполнение, происходит сохранение бекапа текущей сцены. Если во время работы сцены произойдет ошибка, или разработчик перезапустит редактор, то при следующем старте редактора, разработчику будет предложено восстановить сцену из бекапа, либо удалить бекап и открыть последнюю сохраненную версию.
+Starts the current scene execution. This function is one of the main features of the game editor and allows debugging the game on the fly. Transitions between scenes and other behavior implemented in the game accurately reproduce the game's behavior in the final build.
 
-Пока игра запущена, история изменений временно отключается. При остановке сцены, любые изменения сделанные на сцене во время работы сцены будут отменены.
-_____________________________________________
+When the game is started, a backup of the current scene is saved. If an error occurs during the scene's operation, or the developer restarts the editor, the developer will be prompted to restore the scene from the backup or delete the backup and open the last saved version upon the next editor start.
+
+While the game is running, the change history is temporarily disabled. When the scene is stopped, any changes made to the scene during its operation will be undone.
+
+---
+
 ##### ![Reload Custom components](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/recompile.png) - Reload Custom components
-Перезагружает исходный код Custom компонентов. Эту кнопку необходимо нажимать после того, как вы внесли изменения в *javascript* код ваших игровых объектов. Подробнее: [Разработка Custom компонентов](Custom-Components).
-_____________________________________________
+
+Reloads the source code of Custom components. This button should be pressed after making changes to the _javascript_ code of your game objects. More details: [Custom Components Development](Custom-Components).
+
+---
+
 ##### ![Reload Game Assets](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/reload-assets.png) - Reload Game Assets
-Перезагружает все текстуры и звуки в игре. При этом будут проверены изменения в Wav файлах звуков и сгенерированы WEB форматы звуковых файлов для изменившихся звуков. Подробнее [работа со звуками](editor.Sounds)
-Thing-Editor отслеживает изменения в текстурах и звуках на лету, и автоматически перезагружает их. Если автоматическое обновление текстур или звуков не работает, используйте эту кнопку для полной перезагрузки всех текстур.
-_____________________________________________
-##### ![Pause](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/pause.png) - Пауза (Ctrl + P)
-Данная копка доступна во время выполнения сцены. Нажатие на эту кнопку приостанавливает обновление логики в текущей сцене, а повторное нажатие возобновляет выполнение сцены. При этом в остановленной сцене все объекты доступны для выделения и просмотра их свойств.
 
-При остановке сцены на панели появляется кнопка **"One step" ( Ctrl + [ )**, нажатие которой выполняет один кадр обновления логики. Пошаговое выполнение удобно для детальной отладки анимаций, и игровой логики. 
-_____________________________________________
+Reloads all textures and sounds in the game. Changes in sound Wav files will be checked, and WEB formats of sound files will be generated for changed sounds. More details [working with sounds](editor.Sounds)
+Thing-Editor tracks changes in textures and sounds on the fly and automatically reloads them. If automatic texture or sound updates do not work, use this button for a full reload of all textures.
+
+---
+
+##### ![Pause](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/pause.png) - Pause (Ctrl + P)
+
+This button is available during scene execution. Pressing this button pauses the logic update in the current scene, and pressing it again resumes scene execution. While the scene is stopped, all objects are available for selection and viewing their properties.
+
+When the scene is paused, a **"One step" ( Ctrl + [ )** button appears on the panel, pressing which performs one frame of logic update. Step-by-step execution is convenient for detailed debugging of animations and game logic.
+
+---
+
 ##### ![Switch screen orientation](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/orientation-toggle.png) - Switch screen orientation (Ctrl + O)
-Переключает игровой экран в портретный режим и обратно. Данная кнопка доступна только в проектах, со включенной [автоматической ориентацией экрана](ProjectSettings#screenorientation--string), в [Настройках проекта](ProjectSettings).
 
-Данная кнопка позволяет адаптировать сцену сразу для двух режимов, задавая свойства [OrientationTrigger](components.OrientationTrigger) контейнеров в портретном и пейзажном режимах поочереди.
-_____________________________________________
+Switches the game screen to portrait mode and back. This button is available only in projects with [automatic screen orientation](ProjectSettings#screenorientation--string) enabled in [Project Settings](ProjectSettings).
+
+This button allows adapting the scene for both modes at once, setting the [OrientationTrigger](components.OrientationTrigger) properties of containers in portrait and landscape modes alternately.
+
+---
+
 ##### ⛶ Go fullscreen
-Переключает игровой экран в полноэкранный режим. Для выхода из полноэкранного режима нужно нажать клавишу *Esc*.
-_____________________________________________
 
+Switches the game screen to fullscreen mode. To exit fullscreen mode, press the _Esc_ key.
 
+---
 
-> При переходе в [режим редактирования префаба](editor.Prefabs#prefab-edit), кнопки на левой панели Окна Игрового экрана заменяются на панель редактирования префаба, кнопки который описаны в разделе [Окно библиотеки префабов](Development-Basics#prefab).
+> When switching to [prefab editing mode](editor.Prefabs#prefab-edit), the buttons on the left panel of the Game Screen Window are replaced with the prefab editing panel, the buttons of which are described in the section [Prefab Library Window](Development-Basics#prefab).
 
+[<- Previous page](editor.MainMenu.md)
+[Next page ->](editor.SceneTree.md)
 
-[<- Предыдущая страница](editor.MainMenu)
-[Следующая страница ->](editor.SceneTree)
+## Related topics:
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+[Game Editor Interface](editor.Overview)
 
-[Список сцен](editor.Scenes)
+[Scene List](editor.Scenes)
 
-[Экспорт готовой игры](editor.MainMenu#build)
+[Exporting the Finished Game](editor.MainMenu#build)
+
+```
+
+```

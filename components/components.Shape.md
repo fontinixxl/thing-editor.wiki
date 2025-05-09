@@ -1,83 +1,117 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/shape.png) Shape
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/shape.png) Shape
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**Shape** - компонент, наследующийся от [pixi.js Graphics](https://pixijs.download/dev/docs/PIXI.Graphics.html), позволяющий отображать на экране геометрические фигуры.
+**Shape** - a component inheriting from [pixi.js Graphics](https://pixijs.download/dev/docs/PIXI.Graphics.html), allowing the display of geometric shapes on the screen.
 
 <a id="shape-as-hit-area" class="anchor" href="#shape-as-hit-area" aria-hidden="true"></a>
-##### Изменение формы кликабельной области при помощи компонента Shape
-В играх часто возникает необходимость задать форму кликабельной области для некоторого объекта (чаще всего для кнопки). Для того чтобы сделать это в Thing-Editor, достаточно добавить на кнопку или другой объект дочерний объект Shape c включенным свойством [isItHitArea](#isItHitArea). При этом Shape будет видимым только в режиме редактирования, а при запуске игры, Shape станет невидимым, и установит [hitArea](https://pixijs.download/dev/docs/PIXI.Container.html#hitArea) родителя в соответствии со своей формой.
 
-Редактируемые свойства:
-------------------------
+##### Changing the Clickable Area Shape Using the Shape Component
+
+In games, there is often a need to set the shape of the clickable area for a certain object (most often for a button). To do this in Thing-Editor, simply add a child object Shape with the [isItHitArea](#isItHitArea) property enabled to the button or another object. In this case, the Shape will be visible only in edit mode, and when the game is launched, the Shape will become invisible and will set the parent's [hitArea](https://pixijs.download/dev/docs/PIXI.Container.html#hitArea) according to its shape.
+
+## Editable properties:
+
 #### shape
-Тип: [String](Fields-Overview#String)
 
-Свойство указывает какую именно форму будет иметь данный Shape объект. В редакторе свойств данное поле является выпадающим списком.
-Доступные значения:
-* 'Rect' - прямоугольник
-* 'Round Rect' - прямоугольник со скругленными углами
-* 'Circle' - круг
-* 'Ellipse' - овал
-* 'Polygon' - произвольный многоугольник.
+Type: [String](Fields-Overview#String)
 
-В режиме *polygon*, на *Shape* временно добавляются дочерние объекты - вершины. Перемещением, копированием и удалением этих вершин задается форма полигона. Манипуляции с вершинами проводятся так же точно как и с другими объектами сцены. [Подробнее о манипуляциях с объектами сцены](editor.Viewport#objects-manipulation).
-_____________________________________________
+This property specifies what shape the Shape object will have. In the property editor, this field is a dropdown list.
+Available values:
+
+- 'Rect' - rectangle
+- 'Round Rect' - rectangle with rounded corners
+- 'Circle' - circle
+- 'Ellipse' - oval
+- 'Polygon' - arbitrary polygon.
+
+In _polygon_ mode, child objects - vertices - are temporarily added to _Shape_. The shape of the polygon is set by moving, copying, and deleting these vertices. Manipulations with vertices are carried out exactly as with other scene objects. [More about manipulating scene objects](editor.Viewport#objects-manipulation).
+
+---
+
 #### width
-Тип: [Number](Fields-Overview#Number)
 
-Задает ширину фигуры. В зависимости от установленного в поле [shape](#shape) значения, данное поле может быть недоступным.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the width of the shape. Depending on the value set in the [shape](#shape) field, this field may be unavailable.
+
+---
+
 #### height
-Тип: [Number](Fields-Overview#Number)
 
-Задает высоту фигуры. В зависимости от установленного в поле [shape](#shape) значения, данное поле может быть недоступным.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the height of the shape. Depending on the value set in the [shape](#shape) field, this field may be unavailable.
+
+---
+
 #### shapeRadius
-Тип: [Number](Fields-Overview#Number)
 
-Радиус скругления углов, либо радиус круга. В зависимости от установленного в поле [shape](#shape) значения, данное поле может быть недоступным.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The radius of corner rounding or the radius of the circle. Depending on the value set in the [shape](#shape) field, this field may be unavailable.
+
+---
+
 #### shapeLineWidth
-Тип: [Number](Fields-Overview#Number)
 
-Толщина обводки.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Line thickness.
+
+---
+
 #### shapeLineColor
-Тип: [Number](Fields-Overview#Number)
 
-Цвет обводки. В редакторе свойств это значение отображается в шестнадцатеричном виде. Поле имеет Number тип, поэтому, добавлять знак # в начале этого поля не нужно.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Line color. In the property editor, this value is displayed in hexadecimal form. The field has a Number type, so there is no need to add a # sign at the beginning of this field.
+
+---
+
 #### shapeLineAlpha
-Тип: [Number](Fields-Overview#Number)
 
-Цвет обводки.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Line color.
+
+---
+
 #### shapeLineAlignment
-Тип: [Number](Fields-Overview#Number)
 
-Выравнивание обводки относительно заливки.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Line alignment relative to the fill.
+
+---
+
 #### shapeFillColor
-Тип: [Number](Fields-Overview#Number)
 
-Цвет заливки (fill color). В редакторе свойств это значение отображается в шестнадцатеричном виде. Поле имеет Number тип, поэтому, добавлять знак # в начале этого поля не нужно.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Fill color. In the property editor, this value is displayed in hexadecimal form. The field has a Number type, so there is no need to add a # sign at the beginning of this field.
+
+---
+
 #### isItHitArea
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Установка этого поля в *true* превращает Shape в hitArea для его родительского объекта. [Подробнее](components.Shape#shape-as-hit-area)
+Type: [Boolean](Fields-Overview#Boolean)
 
-[<- Предыдущая страница](components.Label)
-[Следующая страница ->](components.Fill)
+Setting this field to _true_ turns Shape into a hitArea for its parent object. [More](components.Shape#shape-as-hit-area)
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+[<- Previous page](components.Label.md)
+[Next page ->](components.Fill.md)
 
-[Компоненты](Components-Overview)
+## Related topics:
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from Container](components.Container#name)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
 
 [PIXI.Graphics](https://pixijs.download/dev/docs/PIXI.Graphics.html)
+
+```
+
+```

@@ -1,63 +1,63 @@
-Общие сведения о игровом редакторе
-======================
+# General Information about the Game Editor
 
-Введение
-----------------------------------------
+## Introduction
 
-Для запуска игрового редактора необходимо выполнить команду *npm start* в папке *Thing-editor*. Эта команда запускает серверную часть редактора и открывает окно редактора в браузере.
+To launch the game editor, you need to execute the command _npm start_ in the _Thing-editor_ folder. This command starts the server part of the editor and opens the editor window in the browser.
 
-Игровой редактор Thing-Engine запускается в виде страницы браузера, с адресом http://127.0.0.1:32023/thing-editor/. Данная страница указывает на локальный сервер Thing-Editor, который должен быть запущен для того чтобы страница редактора работала.
+The Thing-Engine game editor runs as a browser page at the address http://127.0.0.1:32023/thing-editor/. This page points to the local Thing-Editor server, which must be running for the editor page to work.
 
-Данная документация интегрирована в Thing-Editor, для получения справки по интересующему вас элементу интерфейса, кликните это элемент в игровом редакторе и нажмите клавишу F1. Соответствующий раздел документации откроется автоматически в новой вкладке.
+This documentation is integrated into Thing-Editor. To get help on the interface element you are interested in, click on that element in the game editor and press the F1 key. The corresponding section of the documentation will automatically open in a new tab.
 
-Если в окне игрового редактора присутствуют не закрытые уведомления, или сообщения об ошибках, то при нажатии клавиши F1 откроется раздел документации, содержащий описание такой ошибки и рекомендации по ее исправлению.
+If there are any unresolved notifications or error messages in the game editor window, pressing the F1 key will open the documentation section containing the description of such an error and recommendations for its resolution.
 
-Для удобства разработки и отладки рекомендуется использовать Thing-Editor совместно с редактором кода и отладчиком. Подробнее: [Настройка VSCode](VSCode.settings).
+For convenience in development and debugging, it is recommended to use Thing-Editor in conjunction with a code editor and debugger. More details: [Setting up VSCode](VSCode.settings).
 
-> При клике правой кнопкой по любой кнопке Thing-Engine, на экране отображается отладочное сообщение. Данное сообщение предназначено для удобства разработчиков самого Thing-Editor и не несет ценности для разработчика игры - пользователя Thing-Editor.
+> When you right-click on any Thing-Engine button, a debug message is displayed on the screen. This message is intended for the convenience of the developers of Thing-Editor itself and does not hold value for the game developer - the user of Thing-Editor.
 
-Интерфейс пользователя
-----------------------------------------
+## User Interface
 
-Thing-Editor состоит из нескольких окон, и главного меню (Рис. 1). Размер и положение каждого окна можно настроить на свое усмотрение перетаскиванием за края окна.
+Thing-Editor consists of several windows and a main menu (Fig. 1). The size and position of each window can be adjusted to your liking by dragging the edges of the window.
 
-![Общий вид игрового редактора](img/full-editor.jpg)
+![General view of the game editor](img/full-editor.jpg)
 
-Рис. 1
+Fig. 1
 
-#### Подробное описание окон и элементов интерфейса:
+#### Detailed description of windows and interface elements:
 
-[Главное Меню](editor.MainMenu)
+[Main Menu](editor.MainMenu)
 
-[Окно игрового экрана](editor.Viewport)
+[Game Screen Window](editor.Viewport)
 
-[Окно дерева сцены](editor.SceneTree)
+[Scene Tree Window](editor.SceneTree)
 
-[Редактор свойств](editor.Properties)
+[Properties Editor](editor.Properties)
 
-[Окно Компонентов](editor.Classes)
+[Components Window](editor.Classes)
 
-[Библиотека префабов](editor.Prefabs)
+[Prefabs Library](editor.Prefabs)
 
-[Окно Анимации](editor.Timeline)
+[Animation Window](editor.Timeline)
 
-[Список сцен](editor.Scenes)
+[Scenes List](editor.Scenes)
 
-[Библиотека звуков](editor.Sounds)
+[Sounds Library](editor.Sounds)
 
-[Окно Текстовых ресурсов](editor.Text)
+[Text Resources Window](editor.Text)
 
-[Окно текстур](editor.Textures)
+[Textures Window](editor.Textures)
 
-[Редактор тайловых карт](editor.TileEditor)
+[Tile Map Editor](editor.TileEditor)
 
-[Окно Уведомлений](editor.Notifications)
+[Notifications Window](editor.Notifications)
 
+[<- Previous page](../Home.md)
 
-[<- Предыдущая страница](Home)
+[Next page ->](editor.MainMenu.md)
 
-[Следующая страница ->](editor.MainMenu)
+## Related Topics:
 
-Связанные темы:
-----------------------------
 [Thing-Editor](editor.Overview)
+
+```
+
+```

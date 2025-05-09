@@ -1,39 +1,43 @@
-Автоматизация редактора тайловых карт
-===================================================================
+# Tile Map Editor Automation
 
-Редактирование тайловых карт может оказаться очень трудоемким процессом, требующим кропотливой подборки для каждого тайла изображения, сочетающегося с соседними тайлами.
-Автоматизировать этот процесс универсальным способом очень сложно, так как состав и количество тайлов может меняться от проекта к проекту.
+Editing tile maps can be a very labor-intensive process, requiring meticulous selection for each tile image to match with neighboring tiles. Automating this process in a universal way is very difficult, as the composition and number of tiles may vary from project to project.
 
-Для автоматизации редактирования тайловых карт в конкретном проекте, необходимо написать *javascript* модуль *tileMapProcessor*, и подключить его к редактору, путем его присвоения в глобальную переменную *Tilemap.tileMapProcessor*.
+To automate the editing of tile maps in a specific project, you need to write a _javascript_ module _tileMapProcessor_ and connect it to the editor by assigning it to the global variable _Tilemap.tileMapProcessor_.
 
 ```javascript
 Tilemap.tileMapProcessor = {
-	onTileEditCallback,
-	imageToType,
-	types,
-	getCellType
+  onTileEditCallback,
+  imageToType,
+  types,
+  getCellType,
 };
 ```
 
-Пример простого *tileMapProcessor* имеется в [тестовом проекте](https://github.com/Megabyteceer/thing-project-example/blob/master/src/utils/tilemap-processor.js). В данном примере, *tileMapProcessor* подбирает правильный тайл пола, с тенью, либо без тени, в зависимости от того, является ли тайл выше стеной, отбрасывающей тень.
+An example of a simple _tileMapProcessor_ is available in the [test project](https://github.com/Megabyteceer/thing-project-example/blob/master/src/utils/tilemap-processor.js). In this example, the _tileMapProcessor_ selects the correct floor tile, with or without a shadow, depending on whether the tile above is a wall casting a shadow.
 
-*tileMapProcessor* - это объект, который необходимо присвоить статической переменной *Tilemap.tileMapProcessor*. При этом данный объект должен содержать следующие свойства:
+_tileMapProcessor_ is an object that needs to be assigned to the static variable _Tilemap.tileMapProcessor_. This object must contain the following properties:
 
-**types** - массив, описывающий имеющиеся в проекте виды тайлов. Например стена, пол, вода, лес. Этот массив используется для выпадающего списка в [редакторе тайловых карт](editor.TileEditor).
-_____________________________________________
-**onTileEditCallback** - функция, обработчик тайловой карты. Эта функция вызывается, когда разработчик редактирует тайловую карту в [тайловом редакторе](editor.TileEditor). В функцию передается ссылка на тайловую карту, координаты тайла, по которому был произведен клик, и тип, который необходимо присвоить данному тайлу. Внутри этой функции необходимо установить ID изображения (вызовом метода [setTile](components.Tilemap#settile-x--number-y--number-tileimageid--number)), для кликнутого тайла тайловой карты, и всех смежных тайлов, на внешний вид которых изменение типа кликнутого тайла может повлиять.
-_____________________________________________
-**imageToType** - функция, преобразующая ID изображения в тип тайла. Данная функция используется как в [редакторе тайлов](editor.TileEditor), для определения типа тайла и проверки изменения типа тайла при клике, так и во время работы игры, в методе [createTypedMap](components.Tilemap#createtypedmap).
+**types** - an array describing the types of tiles available in the project. For example, wall, floor, water, forest. This array is used for the dropdown list in the [tile map editor](editor.TileEditor).
 
-> Объект [Tilemap](components.Tilemap) не хранит информацию о типе тайлов, тип тайла высчитывается по его ID изображения, поэтому, наличие метода *imageToType* необходимо в Thing-Editor проектах, использующих тайловые карты.
+---
 
+**onTileEditCallback** - a function, the tile map handler. This function is called when the developer edits the tile map in the [tile editor](editor.TileEditor). The function receives a reference to the tile map, the coordinates of the tile that was clicked, and the type that needs to be assigned to this tile. Inside this function, you need to set the image ID (by calling the method [setTile](components.Tilemap#settile-x--number-y--number-tileimageid--number)) for the clicked tile of the tile map and all adjacent tiles whose appearance may be affected by the change in type of the clicked tile.
 
-[<- Предыдущая страница](VSCode.settings)
-[Следующая страница ->](Game)
+---
 
+**imageToType** - a function that converts the image ID to a tile type. This function is used both in the [tile editor](editor.TileEditor) to determine the tile type and check the change in tile type when clicked, and during the game in the method [createTypedMap](components.Tilemap#createtypedmap).
 
-Связанные темы:
-----------------------------
-[редактор тайловых карт](editor.TileEditor)
+> The [Tilemap](components.Tilemap) object does not store information about the type of tiles; the tile type is calculated by its image ID, therefore, the presence of the _imageToType_ method is necessary in Thing-Editor projects using tile maps.
 
-[Tilemap компонент](components.Tilemap)
+[<- Previous page](development/development/VSCode.settings.md)
+[Next page ->](development/Game.md)
+
+## Related topics:
+
+[tile map editor](editor.TileEditor)
+
+[Tilemap component](components.Tilemap)
+
+```
+
+```

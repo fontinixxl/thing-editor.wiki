@@ -1,143 +1,202 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/fill.png) Fill
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/fill.png) Fill
 
-Наследуется от [Sprite](components.Sprite), и включает в себя все его свойства.
+Inherits from [Sprite](components.Sprite), and includes all its properties.
 
-**Fill** - компонент позволяющий отобразить изображение с циклически повторяющимся рисунком. В дополнение *Fill* имеет встроенную анимацию прокрутки и волны, включаемые и настраиваемые редактированием соответствующих свойств объекта.
+**Fill** is a component that allows you to display an image with a cyclically repeating pattern. In addition, _Fill_ has built-in scrolling and wave animations that can be enabled and configured by editing the corresponding object properties.
 
-> Важно! Для того чтобы циклическое повторение рисунка работало, необходимо, установить [режим враппинга](editor.Textures#wrapping) соответствующей текстуре, и чтобы размеры текстуры, используемого компонентом Fill были равны степени двойки.
+> Important! For the cyclic repetition of the pattern to work, you need to set the [wrapping mode](editor.Textures#wrapping) for the corresponding texture, and the texture sizes used by the Fill component must be a power of two.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### verticesX
-Тип: [Number](Fields-Overview#Number)
 
-Количество вершин по ширине. Увеличивать это значение имеет смысл только при включенном [эффекте волны](#xWaveAmp). Слишком большое значение этого свойства может привести с снижению производительности.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Number of vertices in width. Increasing this value makes sense only when the [wave effect](#xWaveAmp) is enabled. A too large value of this property may lead to a decrease in performance.
+
+---
+
 #### verticesY
-Тип: [Number](Fields-Overview#Number)
 
-Количество вершин по высоте. Увеличивать это значение имеет смысл только при включенном [эффекте волны](#yWaveAmp). Слишком большое значение этого свойства может привести с снижению производительности.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Number of vertices in height. Increasing this value makes sense only when the [wave effect](#yWaveAmp) is enabled. A too large value of this property may lead to a decrease in performance.
+
+---
+
 #### xRepeat
-Тип: [Number](Fields-Overview#Number)
 
-Количество повторений рисунка по ширине. Обычно, чтобы рисунок сохранял свои размеры относительно исходного изображения, нужно установить одинаковые значения для *xRepeat* и *scale.x*.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Number of pattern repetitions in width. Usually, to keep the pattern size relative to the original image, you need to set the same values for _xRepeat_ and _scale.x_.
+
+---
+
 #### yRepeat
-Тип: [Number](Fields-Overview#Number)
 
-Количество повторений рисунка по высоте. Обычно, чтобы рисунок сохранял свои размеры относительно исходного изображения, нужно установить одинаковые значения для *yRepeat* и *scale.y*.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Number of pattern repetitions in height. Usually, to keep the pattern size relative to the original image, you need to set the same values for _yRepeat_ and _scale.y_.
+
+---
+
 #### xShift
-Тип: [Number](Fields-Overview#Number)
 
-Сдвиг рисунка по оси *x*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Pattern shift along the _x_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### yShift
-Тип: [Number](Fields-Overview#Number)
 
-Сдвиг рисунка по оси *y*. Значение задается относительно высоты исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Pattern shift along the _y_ axis. The value is set relative to the height of the original image.
+
+---
+
 #### xShiftSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Скорость прокрутки рисунка по оси *x*.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Scrolling speed of the pattern along the _x_ axis.
+
+---
+
 #### yShiftSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Скорость прокрутки рисунка по оси *y*.
+Type: [Number](Fields-Overview#Number)
 
-------------------------
+Scrolling speed of the pattern along the _y_ axis.
 
-Поля управления эффектом волны:
-------------------------
-_____________________________________________
+---
+
+## Wave effect control fields:
+
+---
+
 #### xWaveAmp
-Тип: [Number](Fields-Overview#Number)
 
-Амплитуда волны по оси *x*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave amplitude along the _x_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### xWaveStep
-Тип: [Number](Fields-Overview#Number)
 
-Шаг волны по оси *x*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave step along the _x_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### xWavePhase
-Тип: [Number](Fields-Overview#Number)
 
-Фаза волны по оси *x*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave phase along the _x_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### xWaveSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Скорость волны по оси *x*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave speed along the _x_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### yWaveAmp
-Тип: [Number](Fields-Overview#Number)
 
-Амплитуда волны по оси *y*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave amplitude along the _y_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### yWaveStep
-Тип: [Number](Fields-Overview#Number)
 
-Шаг волны по оси *y*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave step along the _y_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### yWavePhase
-Тип: [Number](Fields-Overview#Number)
 
-Фаза волны по оси *y*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave phase along the _y_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### yWaveSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Скорость волны по оси *y*. Значение задается относительно ширины исходного изображения.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Wave speed along the _y_ axis. The value is set relative to the width of the original image.
+
+---
+
 #### transparentTop
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Присвоение данному свойству значения *true* включает режим прозрачности для верхнего горизонтального ряда полигонов. Верхняя кромка становится полностью прозрачной.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Assigning the value _true_ to this property enables transparency mode for the top horizontal row of polygons. The top edge becomes completely transparent.
+
+---
+
 #### transparentBottom
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Присвоение данному свойству значения *true* включает режим прозрачности для нижнего горизонтального ряда полигонов. Нижняя кромка становится полностью прозрачной.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Assigning the value _true_ to this property enables transparency mode for the bottom horizontal row of polygons. The bottom edge becomes completely transparent.
+
+---
+
 #### transparentLeft
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Присвоение данному свойству значения *true* включает режим прозрачности для левого вертикального ряда полигонов. Левая кромка становится полностью прозрачной.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Assigning the value _true_ to this property enables transparency mode for the left vertical row of polygons. The left edge becomes completely transparent.
+
+---
+
 #### transparentRight
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Присвоение данному свойству значения *true* включает режим прозрачности для правого вертикального ряда полигонов. Правая кромка становится полностью прозрачной.
+Type: [Boolean](Fields-Overview#Boolean)
 
+Assigning the value _true_ to this property enables transparency mode for the right vertical row of polygons. The right edge becomes completely transparent.
 
+---
 
-------------------------
-
-Методы:
-------------------------
+## Methods:
 
 #### cropLeftRight(leftSize : Number, rightSize : Number)
-Делает обрезку изображения слева и справа. Размеры обрезаемых полей задаются в пикселях.
-_____________________________________________
+
+Crops the image on the left and right. The sizes of the cropped fields are set in pixels.
+
+---
 
 #### cropTopBottom(topSize : Number, bottomSize : Number)
-Делает обрезку изображения сверху и снизу. Размеры обрезаемых полей задаются в пикселях.
-_____________________________________________
 
+Crops the image on the top and bottom. The sizes of the cropped fields are set in pixels.
 
-[<- Предыдущая страница](components.Shape)
-[Следующая страница ->](components.Spawner)
+---
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Sprite](components.Sprite#image)
+[<- Previous page](components.Shape.md)
+[Next page ->](components.Spawner.md)
 
-[Компоненты](Components-Overview)
+## Related topics:
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from Sprite](components.Sprite#image)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```

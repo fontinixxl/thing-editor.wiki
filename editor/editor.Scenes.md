@@ -1,45 +1,56 @@
-Список сцен (Scenes)
-======================
+# List of Scenes
 
-По умолчанию, окно *Список Сцен* расположено в правом нижнем углу окна редактора, и имеет вид, представленный на Рис. 1.
+By default, the _List of Scenes_ window is located in the bottom right corner of the editor window and appears as shown in Fig. 1.
 
-![Список сцен](img/scenes.jpg)
+![List of Scenes](img/scenes.jpg)
 
-Рис. 1
+Fig. 1
 
-В данном окне отображен список всех [сцен](Development-Basics#scene), имеющихся в проекте. Сцены в списке объединены в группы (подпапки).
+This window displays a list of all [scenes](Development-Basics#scene) available in the project. Scenes in the list are grouped into folders (subfolders).
 
-Двойной клик по сцене в списке, открывает данную сцену для редактирования, при этом если текущая сцена была изменена, будет задан запрос на сохранение или отмену изменений в текущей сцене.
+Double-clicking on a scene in the list opens that scene for editing. If the current scene has been modified, you will be prompted to save or discard changes to the current scene.
 
-Клик по имени сцены в списке с зажатой клавишей *Ctrl*, копирует имя сцены в буфер обмена.
+Clicking on the name of a scene in the list while holding the _Ctrl_ key copies the scene name to the clipboard.
 
-Каждая сцена в списке, имеет кнопку удаления **"×"**, при клике которой запрашивает подтверждение на удаление сцены.
+Each scene in the list has a delete button **"×"**, which, when clicked, asks for confirmation to delete the scene.
 
-> Удаление сцены является необратимой операцией.
+> Deleting a scene is an irreversible operation.
 
-Элементы управления Окна Списка сцен
-----------------------------------------
-В верхней части окна Сцен расположены кнопки сохранения сцены, и создания новой сцены:
+## Controls of the Scene List Window
+
+At the top of the Scenes window are buttons for saving a scene and creating a new scene:
 
 #### Save
-Сохраняет изменения в текущей сцене, если они есть.
-_____________________________________________
+
+Saves changes to the current scene, if any.
+
+---
+
 #### Save as...
-Сохраняет текущую сцену под новым именем.
-_____________________________________________
+
+Saves the current scene under a new name.
+
+---
+
 <a id="new" class="anchor" href="#new" aria-hidden="true"></a>
+
 #### +
-Создает новую сцену. При клике этой кнопки, запрашивается имя новой сцены, и её тип.
-_____________________________________________
 
+Creates a new scene. When this button is clicked, you are prompted for the name of the new scene and its type.
 
-[<- Предыдущая страница](editor.Timeline)
-[Следующая страница ->](editor.Sounds)
+---
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+[<- Previous page](editor.Timeline.md)
+[Next page ->](editor.Sounds.md)
 
-[метод showScene](Game#showscene-scenename-string-fadertype--string--faderdefault)
+## Related topics:
 
-[Вызов метода через onClick кнопки](components.Button#onclick)
+[Game Editor Interface](editor.Overview)
+
+[showScene method](Game#showscene-scenename-string-fadertype--string--faderdefault)
+
+[Calling a method via onClick button](components.Button#onclick)
+
+```
+
+```

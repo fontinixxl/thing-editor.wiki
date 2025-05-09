@@ -1,21 +1,24 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/mask.png) Mask
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/mask.png) Mask
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**Mask** - компонент, позволяющий обрезать видимую область контейнера по некоторой произвольной форме. Компонент *Mask* обрезает свои дочерние объекты.
+**Mask** - a component that allows you to clip the visible area of a container according to some arbitrary shape. The _Mask_ component clips its child objects.
 
-Форма маски задается дочерним объектом с именем **'mask'**, который делается невидимым при запуске игры. В роли объекта, задающего форму маски может выступать *Sprite*, или *Shape*. В тестовом проекте [thing-project-example](https://github.com/Megabyteceer/thing-project-example), который устанавливается вместе с Thing-Editor в [инструкции по установке](/Megabyteceer/thing-editor#installation), на главной сцене приведен пример использования маски для анимации полос-бликов на заголовке. Там в качестве объекта задающего форму маски выступает текстовое поле.
+The shape of the mask is set by a child object named **'mask'**, which becomes invisible when the game starts. The object defining the shape of the mask can be a _Sprite_ or a _Shape_. In the test project [thing-project-example](https://github.com/Megabyteceer/thing-project-example), which is installed along with Thing-Editor in the [installation instructions](/Megabyteceer/thing-editor#installation), there is an example on the main scene of using a mask for animating glare strips on the title. There, a text field acts as the object defining the shape of the mask.
 
->Маска является тяжелым для производительности компонентом. Рекомендуется избегать использование масок, особенно в объектах, которые появляются на сцене в больших количествах.
+> The mask is a performance-heavy component. It is recommended to avoid using masks, especially in objects that appear on the scene in large quantities.
 
-[<- Предыдущая страница](components.Scissors)
-[Следующая страница ->](components.TextInput)
+[<- Previous page](components.Scissors.md)
+[Next page ->](components.TextInput.md)
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+## Related topics:
+
+[Properties inherited from Container](components.Container#name)
 
 [Scissors](components.Scissors)
 
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
+
+```
+
+```

@@ -1,53 +1,53 @@
-Описание редактируемых свойств
-==================
+# Description of Editable Properties
 
-Каждый компонент в Thing-Editor имеет свой список редактируемых полей, отображаемых в окне [Properties](editor.Properties)
+Each component in Thing-Editor has its own list of editable fields displayed in the [Properties](editor.Properties) window.
 
-![Редактор свойств](img/properties.jpg)) 
+![Properties Editor](img/properties.jpg))
 
-Для того, чтобы свойство компонента стало видимым в [редакторе свойств](editor.Properties), необходимо добавить компоненту описание (мета-данные) этого свойства.
-Простейшее описание свойства можно найти в компоненте ['Bunny'](https://github.com/Megabyteceer/thing-project-example/blob/master/src/game-objects/bunny.js) в самом низу.
+To make a component's property visible in the [properties editor](editor.Properties), you need to add a description (metadata) of this property to the component. The simplest property description can be found in the ['Bunny'](https://github.com/Megabyteceer/thing-project-example/blob/master/src/game-objects/bunny.js) component at the very bottom.
 
 ```javascript
 /// #if EDITOR
-__EDITOR_editableProps(Bunny, [ //list of editable properties
-	{
-		name:'gravity',
-		type:Number,
-		default: 1,
-		step: 0.01
-	}
+__EDITOR_editableProps(Bunny, [
+  //list of editable properties
+  {
+    name: "gravity",
+    type: Number,
+    default: 1,
+    step: 0.01,
+  },
 ]);
 /// #endif
-
-
 ```
 
-Данный блок описывает одно единственное редактируемое свойство **gravity**, имеющее числовое значение (тип Number).
+This block describes a single editable property **gravity**, which has a numerical value (type Number).
 
-Так как необходимость в описании редактируемого поля есть только на этапе разработки игры в редакторе, и нет смысла хранить это описание в результирующей сборке игры, описание обернуто в [теги условной компиляции](Custom-Components#tags) **/// #if EDITOR**, **/// #endif**. *Javascript* код, заключенный в такие теги будет вырезан при сборке игры. Если забыть добавить эти теги, то игра не будет работать в финальном билде с ошибкой *Uncaught ReferenceError: __EDITOR_editableProps is not defined is undefined.*, так как функция *__EDITOR_editableProps* существует только в редакторе.
+Since the need for a description of an editable field exists only at the game development stage in the editor, and there is no point in storing this description in the resulting game build, the description is wrapped in [conditional compilation tags](Custom-Components#tags) **/// #if EDITOR**, **/// #endif**. _Javascript_ code enclosed in such tags will be cut out during the game build. If you forget to add these tags, the game will not work in the final build with the error _Uncaught ReferenceError: \_\_EDITOR_editableProps is not defined is undefined._, because the function _\_\_EDITOR_editableProps_ exists only in the editor.
 
+Depending on the type of editable field, the field description may have additional parameters described in the list of types. For example min, max, step,
 
-В зависимости от типа редактируемого поля, описание поля может иметь дополнительные параметры, описанные в списке типов. Например min, max, step, 
+The best example of describing editable fields is the source code of [built-in components of Thing-Editor](/Megabyteceer/thing-engine/tree/master/js/components). If you see an editable property in the editor whose behavior you want to replicate in your component, look at the description of this field in the source code.
 
-Наилучшим примером описания редактируемых полей является исходный код [встроенных компонентов Thing-Editor](/Megabyteceer/thing-engine/tree/master/js/components). Если вы видите в редакторе редактируемое свойство, поведение которого вы хотите повторить в своем компоненте, посмотрите описание этого поля в исходном коде.
-
-Описание редактируемых полей представляет собой массив объектов, каждый из которых описывает одно редактируемое поле, и может содержать следующие свойства (атрибуты):
+The description of editable fields is an array of objects, each of which describes one editable field and may contain the following properties (attributes):
 
 #### name : String
-*(Обязательный атрибут описания редактируемого поля.)*
-Имя, по которому значение редактируемого поля будет присваиваться и читаться из объекта сцены.
+
+_(Mandatory attribute of the editable field description.)_
+The name by which the value of the editable field will be assigned and read from the scene object.
 <a id="fields-naming" class="anchor" href="#fields-naming" aria-hidden="true"></a>
-Если имя поля начинается с двух знаков подчеркивания "__", то такое поле считается полем хелпером редактора. Значение данного поля сохраняется в файлах сцен на этапе разработки, но вырезается из финального билда игры. Примером такого поля является поле [__lockSelection](components.Container#__lockselection), компонента [Container](components.Container), отключающее возможность выделения объекта при клике по сцене. Так как выделение объектов это функция редактора, отсутствующая в финальной игре - данное поле вырезается из финального билда.
+If the field name starts with two underscores "**", such a field is considered an editor helper field. The value of this field is saved in scene files during development but is cut out of the final game build. An example of such a field is the [**lockSelection](components.Container#\_\_lockselection) field of the [Container](components.Container) component, which disables the ability to select an object by clicking on the scene. Since object selection is an editor function that is absent in the final game, this field is cut out of the final build.
 
-Если имя поля начинается с трех знаков подчеркивания "___" такое поле считается временным полем. Оно не сохраняется в файлах сцены и не попадает в финальный билд игры. Значение этого поля теряется при каждом запуске игры. Примером такого поля является поле [___id](components.Container#___id), компонента [Container](components.Container). Данное поле хранит временный уникальный идентификатор объекта сцены, отображаемый в дереве сцены. Идентификатор помогает разработчику сопоставлять объекты в дереве редактора с объектами, отображаемыми *javascript* отладчиком браузера. Другой способ отключить сохранение поя в файл - установить [notSerializable](#notserializable--boolean) в *true*.
+If the field name starts with three underscores "**_", such a field is considered a temporary field. It is not saved in scene files and does not appear in the final game build. The value of this field is lost each time the game is launched. An example of such a field is the [_**id](components.Container#\_\_\_id) field of the [Container](components.Container) component. This field stores a temporary unique identifier of the scene object displayed in the scene tree. The identifier helps the developer match objects in the editor tree with objects displayed by the browser's _javascript_ debugger. Another way to disable saving a field to a file is to set [notSerializable](#notserializable--boolean) to _true_.
 
-> <a id="planar-fields" class="anchor" href="#planar-fields" aria-hidden="true"></a>Редактор свойств не поддерживает вложенность полей при сохранении/загрузке сцен. Некоторые свойства PIXI.js объектов, как например [scale.x](components.Container#scalex) или [style.fontSize](components.Text#stylefontsize) являются полями, вложенными в промежуточный объект. Таким компонентам добавлены свойства-посредники - *'scale.x'* *'style.fontSize'*, геттером и сеттером которые пробрасывают значение по нужному пути. Эти свойства-посредники используется при сохранении/загрузке (сериализации/десериализации) сцен из файлов, и при редактировании поля в окне редактора свойств. В *javascript* коде, следует обращаться к таким полям как обычно, *container.scale.x*,  *text.style.fontSize* игнорируя псевдонимные геттер и сеттер *(~~container['scale.x'];~~*.
-_____________________________________________
+> <a id="planar-fields" class="anchor" href="#planar-fields" aria-hidden="true"></a>The properties editor does not support field nesting when saving/loading scenes. Some properties of PIXI.js objects, such as [scale.x](components.Container#scalex) or [style.fontSize](components.Text#stylefontsize), are fields nested in an intermediate object. Such components are given proxy properties - _'scale.x'_, _'style.fontSize'_, whose getter and setter pass the value along the required path. These proxy properties are used when saving/loading (serializing/deserializing) scenes from files and when editing the field in the properties editor window. In _javascript_ code, you should refer to such fields as usual, _container.scale.x_, _text.style.fontSize_, ignoring the alias getter and setter _(~~container['scale.x'];~~_.
+
+---
+
 #### type : String | TypeConstrictor
-*(Обязательный атрибут описания редактируемого поля.)*
-Тип редактируемого поля.
-Допустимые значения:
+
+_(Mandatory attribute of the editable field description.)_
+The type of the editable field.
+Allowed values:
 [Number](Fields-Overview#Number),
 [String](Fields-Overview#String),
 [Boolean](Fields-Overview#Boolean),
@@ -59,17 +59,24 @@ _____________________________________________
 ['call'](Fields-Overview#call),
 ['data-path'](Fields-Overview#data-path)
 
-Подробно эти типы описаны в разделе [Типы редактируемых полей](Fields-Overview#fields-types)
-Также, каждый из типов имеет свое описание пользовательского интерфейса в [Редакторе свойств](editor.Properties#fields-types)
-_____________________________________________
-#### default : any
-Значение поля по умолчанию. Это значение будет присвоено полям вновь добавленного на сцену объекта. Если значение поля, у объекта на сцене, равно значению по умолчанию, такое значение не сохраняется в файл при сохранении сцены, так как при загрузке сцены поля без значения заполняются значениями по умолчанию.
-_____________________________________________
-#### visible : Function\<DisplayObject\> : Boolean
-Скрывает редактируемое поле в редакторе свойств, по некоторому условию.
-Значением данного атрибута является функция, принимающая объект сцены как аргумент, а ее возвращаемое значение определяет, будет ли описываемое редактируемое поле скрыто или нет. Значение *true* делает поле видимым.
+These types are described in detail in the section [Types of Editable Fields](Fields-Overview#fields-types)
+Also, each of the types has its own user interface description in the [Properties Editor](editor.Properties#fields-types)
 
-Например, свойство [shapeLineColor](components.Shape#shapelinecolor) (цвет линии), компонента [Shape](#shape), скрыто, если толщина линии 'shapeLineWidth' равна нулю:
+---
+
+#### default : any
+
+The default value of the field. This value will be assigned to the fields of a newly added object on the scene. If the field value of an object on the scene equals the default value, such a value is not saved to the file when saving the scene, as fields without values are filled with default values when loading the scene.
+
+---
+
+#### visible : Function\<DisplayObject\> : Boolean
+
+Hides the editable field in the properties editor under certain conditions.
+The value of this attribute is a function that takes the scene object as an argument, and its return value determines whether the described editable field will be hidden or not. The value _true_ makes the field visible.
+
+For example, the property [shapeLineColor](components.Shape#shapelinecolor) (line color) of the [Shape](#shape) component is hidden if the line thickness 'shapeLineWidth' is zero:
+
 ```javascript
 {
 	name: 'shapeLineColor',
@@ -83,13 +90,18 @@ _____________________________________________
 	}
 },
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Shape](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/shape.js).
-_____________________________________________
-#### disabled : Function\<DisplayObject\> : Boolean
-Блокирует редактирование поля по некоторому условию.
-Значением данного атрибут является функция, принимающая объект сцены как аргумент, а ее возвращаемое значение определяет, будет ли описываемое редактируемое поле заблокировано для редактирования разработчиком игры или нет. Значение *true* блокирует редактирование.
 
-Например, свойство [name](components.Container#name), компонента [Container](components.Container), заблокировано для редактирования у корневых объектов сцены:
+_Javascript_ code above is taken from the [source code of the Shape component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/shape.js).
+
+---
+
+#### disabled : Function\<DisplayObject\> : Boolean
+
+Disables editing of the field under certain conditions.
+The value of this attribute is a function that takes the scene object as an argument, and its return value determines whether the described editable field will be blocked for editing by the game developer or not. The value _true_ blocks editing.
+
+For example, the property [name](components.Container#name) of the [Container](components.Container) component is blocked for editing for root scene objects:
+
 ```javascript
 {
 	name: 'name',
@@ -99,22 +111,36 @@ _____________________________________________
 	}
 }
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента DisplayObject](/Megabyteceer/thing-engine/blob/master/js/components/display-object.js).
-_____________________________________________
-#### notSerializable : Boolean
-Значение *true* - отключает сохранение значения описываемого поля в файл, при сохранении сцены.
-_____________________________________________
-#### notAnimate : Boolean
-Значение *true* - отключает создание анимации для данного поля при его редактировании у [MovieClip](components.MovieClip).
-_____________________________________________
-#### important : Boolean
-Подсветка важных полей в редакторе свойств, для удобства.
-_____________________________________________
-#### override : Boolean
-Флаг переопределения описания редактируемого поля родительского класса.
-Thing-Editor проверяет имена описываемых редактируемых полей на уникальность, для раннего выявления ошибок разработки. В случае, когда дочерний класс должен переопределить свойства уже описанного в базовом классе редактируемого поля, такое переопределение должно иметь данный флаг *override*, отключающий проверку уникальности имен для данного конкретного описания поля.
 
-Например, компонент [Text](components.Text) скрывает унаследованное поле **image**:
+_Javascript_ code above is taken from the [source code of the DisplayObject component](/Megabyteceer/thing-engine/blob/master/js/components/display-object.js).
+
+---
+
+#### notSerializable : Boolean
+
+The value _true_ disables saving the value of the described field to a file when saving the scene.
+
+---
+
+#### notAnimate : Boolean
+
+The value _true_ disables creating an animation for this field when editing it in [MovieClip](components.MovieClip).
+
+---
+
+#### important : Boolean
+
+Highlights important fields in the properties editor for convenience.
+
+---
+
+#### override : Boolean
+
+Flag for overriding the description of the editable field of the parent class.
+Thing-Editor checks the names of described editable fields for uniqueness to identify development errors early. In cases where a child class must override properties already described in the base class, such an override must have this _override_ flag, disabling the uniqueness check for this specific field description.
+
+For example, the [Text](components.Text) component hides the inherited **image** field:
+
 ```javascript
 {
 	name: 'image',
@@ -123,15 +149,23 @@ Thing-Editor проверяет имена описываемых редакти
 	visible:() => {}
 },
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Text](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/text.js).
-_____________________________________________
-#### validate : Function\<any\> : String | null
-Позволяет добавить проверку значения редактируемого поля и отобразить предупреждение, в случае, если значение не верное.
-_____________________________________________
-#### parser : Function\<any\> : any
-Позволяет модифицировать/исправлять вводимое в редакторе свойств данного поля значение.
 
-Например, свойство [name](components.Container#name), не должно содержать некоторые зарезервированные символы. **parser** функция заменяет такие символы на знаки подчеркивания при вводе их в редакторе свойств:
+_Javascript_ code above is taken from the [source code of the Text component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/text.js).
+
+---
+
+#### validate : Function\<any\> : String | null
+
+Allows adding a value check for the editable field and displaying a warning if the value is incorrect.
+
+---
+
+#### parser : Function\<any\> : any
+
+Allows modifying/correcting the value entered in the properties editor for this field.
+
+For example, the property [name](components.Container#name) should not contain certain reserved characters. The **parser** function replaces such characters with underscores when entering them in the properties editor:
+
 ```javascript
 {
 	name: 'name',
@@ -141,20 +175,26 @@ _____________________________________________
 	}...
 }
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента DisplayObject](/Megabyteceer/thing-engine/blob/master/js/components/display-object.js).
-_____________________________________________
+
+_Javascript_ code above is taken from the [source code of the DisplayObject component](/Megabyteceer/thing-engine/blob/master/js/components/display-object.js).
+
+---
+
 #### select : Array
-Добавление данного атрибута преобразует редактируемое поле в выпадающий список. Подробнее о [работе с выпадающими списками](editor.Properties#select).
-Значение атрибута должно представлять из себя массив *Array*, содержащий список объектов вида:
+
+Adding this attribute transforms the editable field into a dropdown list. More about [working with dropdown lists](editor.Properties#select).
+The attribute value should be an _Array_ containing a list of objects like:
+
 ```javascript
 {
- name: 'Читаемое имя, которое отобразится в списке',
- value: 1 //значение, которое будет присваиваться объекту при выборе данного элемента в списке.
-          //значение может иметь любой тип, допустимый для описываемого редактируемого поля.
+ name: 'Readable name to be displayed in the list',
+ value: 1 //value to be assigned to the object when this item is selected in the list.
+          //the value can be of any type allowed for the described editable field.
 }
 ```
 
-Простым примером использования выпадающего списка является поле [style.fontWeight](components.Text#stylefontweight), компонента [Text](components.Text)
+A simple example of using a dropdown list is the field [style.fontWeight](components.Text#stylefontweight) of the [Text](components.Text) component:
+
 ```javascript
 	{
 		name: 'style.fontWeight',
@@ -168,112 +208,181 @@ _____________________________________________
 		default: 'normal'
 	},
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Text](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/text.js).
-В данном примере отображаемые имена совпадают со значениями, которые присваивается полю при выборе.
 
-Список выбираемых значений может быть динамическим. Для этого аттрибут *select* должен являться функцией, возвращающей массив c элементами списка в том же формате что описан выше.
+_Javascript_ code above is taken from the [source code of the Text component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/text.js).
+In this example, the displayed names match the values assigned to the field when selected.
 
-В Thing-Editor существуют несколько функций-фабрик, генерирующих описания редактируемых полей с часто используемыми выпадающими списками, такими как список изображений, звуков и других ресурсов проекта. Данные функции описаны в списке [Функции-фабрики для выпадающих списков](#selection-fabrics).
-_____________________________________________
+The list of selectable values can be dynamic. For this, the _select_ attribute should be a function returning an array with list elements in the same format as described above.
+
+In Thing-Editor, there are several factory functions that generate descriptions of editable fields with frequently used dropdown lists, such as lists of images, sounds, and other project resources. These functions are described in the list [Factory Functions for Dropdown Lists](#selection-fabrics).
+
+---
+
 #### filterName : String
-Опциональное поле используемое совместно с атрибутом [select](#select--array).
-Выпадающий список имеет поле ввода для поиска/фильтрации значений. При каждом открытии списка, предыдущий введенный текст поиска сохраняется. Для того, чтобы разные поля могли сохранять общий текст поиска, описание поля может иметь атрибут **filterName**. Данное имя используется как ключ для сохранения текста поиска, и может пересекаться между разными полями.
-_____________________________________________
-#### tip : String
-Текстовый аттрибут, добавляющий подсказку для редактируемого поля, в виде кнопки со знаком вопроса. Может содержать форматирование HTML тегами.
-_____________________________________________
-#### beforeEdited : Function
-Функция, вызываемая перед каждым редактированием значения поля.
-Может быть использована для проведения проверок или манипуляций с выделенными в данный момент объектами, список которых доступен через глобальную переменную *editor.selection*.
-_____________________________________________
-#### afterEdited : Function
-Функция, вызываемая после каждого редактирования значения поля.
-Может быть использована для проведения проверок или манипуляций с выделенными в данный момент объектами, список которых доступен через глобальную переменную *editor.selection*.
 
-_____________________________________________
-Описание редактируемого поля может иметь дополнительные атрибуты, зависящие типа поля. Данный атрибуты описаны в описании типов полей ниже.
+An optional field used in conjunction with the [select](#select--array) attribute.
+The dropdown list has an input field for searching/filtering values. Each time the list is opened, the previously entered search text is saved. To allow different fields to save a common search text, the field description can have a **filterName** attribute. This name is used as a key for saving the search text and can overlap between different fields.
+
+---
+
+#### tip : String
+
+A textual attribute that adds a tooltip for the editable field in the form of a button with a question mark. It can contain formatting with HTML tags.
+
+---
+
+#### beforeEdited : Function
+
+A function called before each editing of the field value.
+It can be used for checks or manipulations with currently selected objects, the list of which is available through the global variable _editor.selection_.
+
+---
+
+#### afterEdited : Function
+
+A function called after each editing of the field value.
+It can be used for checks or manipulations with currently selected objects, the list of which is available through the global variable _editor.selection_.
+
+---
+
+The description of an editable field may have additional attributes depending on the field type. These attributes are described in the field type descriptions below.
 
 <a id="fields-types" class="anchor" href="#fields-types" aria-hidden="true"></a>
-Типы редактируемых полей
-------------------------
+Types of Editable Fields
+
+---
 
 ### Number
 
-Числовое свойство. Подробнее: [Числовое редактируемое свойство](editor.Properties#number)
-Дополнительные атрибуты:
+A numerical property. More: [Numerical Editable Property](editor.Properties#number)
+Additional attributes:
+
 ##### min : Number
-Минимальное значение редактируемого поля.
+
+The minimum value of the editable field.
+
 ##### max : Number
-Минимальное значение редактируемого поля.
+
+The maximum value of the editable field.
+
 ##### step : Number
-Шаг изменения значение редактируемого поля. По умолчанию имеет значение 1.
+
+The step of changing the value of the editable field. By default, it is 1.
+
 ##### basis : Number
-Определяет систему исчисления, в которой числовое значение поля будет отображаться в редакторе свойств. По умолчанию имеет значение 10.
+
+Determines the numeral system in which the numerical value of the field will be displayed in the properties editor. By default, it is 10.
+
 ##### noNullCheck : Boolean
-Отключает проверку на NaN для описываемого редактируемого свойства. Подробнее: [Автоматическая проверка на NaN](Error-Messages#nan-checking)
-_____________________________________________
+
+Disables NaN checking for the described editable property. More: [Automatic NaN Checking](Error-Messages#nan-checking)
+
+---
+
 ### String
 
-Текстовое свойство. Подробнее: [Строковое редактируемое свойство](editor.Properties#string)
-Не имеет дополнительных атрибутов.
-_____________________________________________
+A textual property. More: [String Editable Property](editor.Properties#string)
+Does not have additional attributes.
+
+---
+
 ### Boolean
 
-Булево свойство. Подробнее: [Булево редактируемое свойство](editor.Properties#boolean)
-Не имеет дополнительных атрибутов.
-_____________________________________________
+A boolean property. More: [Boolean Editable Property](editor.Properties#boolean)
+Does not have additional attributes.
+
+---
+
 ### 'rect'
-Свойство данного типа является простым объектом со свойствами {x, y, w, h}. Используется для определения прямоугольной области. Для удобства это свойство отображается в виде прямоугольника, в Viewport при выделении объекта, которому это свойство принадлежит.
-Дополнительные атрибуты:
+
+A property of this type is a simple object with properties {x, y, w, h}. It is used to define a rectangular area. For convenience, this property is displayed as a rectangle in the Viewport when selecting the object to which this property belongs.
+Additional attributes:
+
 ##### nullable : Boolean
-Включает возможность присвоения свойству пустого значения *null*.
+
+Enables the ability to assign a null value to the property.
+
 ##### minX, maxX, minY, maxY, minW, maxW, minH, maxH : Number
-Задают минимум и максимум для *x*, *y*, *w*, *h* параметров прямоугольной области.
+
+Set the minimum and maximum for _x_, _y_, _w_, _h_ parameters of the rectangular area.
 
 ##### rotable : Boolean
-Включает/отключает вращение прямоугольной области, отображаемой на экране при вращении самого объекта.
+
+Enables/disables rotation of the rectangular area displayed on the screen when the object itself is rotated.
+
 ##### notScalable : Boolean
-Включает/отключает масштабирование прямоугольной области, отображаемой на экране при масштабирование самого объекта.
-_____________________________________________
+
+Enables/disables scaling of the rectangular area displayed on the screen when the object itself is scaled.
+
+---
+
 ### 'color'
-Свойство данного типа имеет числовое значение, однако, в редакторе свойств оно отображается как элемент выбора цвета. Значение представляет собой число, с закодированной 3 байтовой RGB информацией цвета.
-_____________________________________________
+
+A property of this type has a numerical value, but in the properties editor, it is displayed as a color picker element. The value represents a number with encoded 3-byte RGB color information.
+
+---
+
 ### 'btn'
-Редактируемое свойство данного типа не присваивает значения объекту, и представляется в виде кнопки, расположенной в редакторе свойств.
-Дополнительные атрибуты:
+
+An editable property of this type does not assign values to the object and is represented as a button located in the properties editor.
+Additional attributes:
+
 ##### title : String
-Всплывающая подсказка, отображаемая при наведении курсора на кнопку.
+
+A tooltip displayed when hovering over the button.
+
 ##### hotkey : Number
-Код горячей клавиши, для данной кнопки. Если горячая клавиша требует удержания Ctrl, то к данному коду следует прибавить 1000.
+
+The code of the hotkey for this button. If the hotkey requires holding Ctrl, add 1000 to this code.
+
 ##### onClick : Function<DisplayObject>
-Функция, вызываемая при нажатии кнопки. Функция будет вызвана для каждого выделенного в данный момент объекта сцены, при этом выделенный объект будет передан ей в качестве аргумента.
-_____________________________________________
+
+A function called when the button is clicked. The function will be called for each currently selected scene object, with the selected object passed to it as an argument.
+
+---
+
 ### 'splitter'
-Разделитель группы редактируемых полей.
-Принято, что каждый компонент начинает описание редактируемых полей с разделителя. Однако, разделителей может быть больше, либо он может отсутствовать вовсе, по усмотрению разработчика.
-Дополнительные атрибуты:
+
+A separator of a group of editable fields.
+It is customary for each component to start the description of editable fields with a separator. However, there can be more separators, or it may be absent altogether, at the developer's discretion.
+Additional attributes:
+
 ##### title : String
-Заголовок, который будет отображен в заголовке группы.
-_____________________________________________
+
+The title that will be displayed in the group header.
+
+---
+
 ### 'ref'
-Не редактируемое поле - ссылка на объект. Поля данного типа введены для того, чтобы автоматически чистить ссылки при переиспользовании объектов. Подробнее: [Пулинг объектов](Custom-Components#pool).
-При удалении объекта, Thing-Editor проверяет объект на наличие ссылок на другие объекты сцены. Все ссылки должны быть очищены в методе [onRemove](Custom-Components#onremove), либо для ссылки должно быть описано поле 'ref', для автоматической очистки. Это помогает избежать ошибок при разработке.
+
+A non-editable field - a reference to an object. Fields of this type are introduced to automatically clean up references when reusing objects. More: [Object Pooling](Custom-Components#pool).
+When an object is deleted, Thing-Editor checks the object for references to other scene objects. All references must be cleared in the [onRemove](Custom-Components#onremove) method, or a 'ref' field must be described for the reference for automatic cleanup. This helps avoid errors during development.
 
 ##### onClick : Function<refFieldValue>
-Функция, вызываемая при клике по данному полю в редакторе свойств.
-_____________________________________________
+
+A function called when clicking on this field in the properties editor.
+
+---
+
 ### 'call'
-Редактируемые поля данного типа имеют строковое значение, представляющее собой текстовый путь к функции или методу, для вызова оных при наступлении некоторого события. Подробнее: [Callback редактор](editor.Properties#call).
-Методы и функции, имя которых начинается со знака подчеркивания, считаются приватными, и невидимы для визуального редактора путей, однако, такие имена можно вписать в поле вручную, при необходимости.
-Функции и методы, имена которых начинаются с заглавной буквы считаются конструкторами, и не доступны для использования как целевых в редакторе путей, однако, при необходимости такие имена также можно вписать в поле вручную.
-При создании собственных компонентов, разработчик может управлять видимостью методов и объектов в редакторе путей при помощи [маркеров видимости и приоритета в редакторе путей](#markers).
-_____________________________________________
+
+Editable fields of this type have a string value representing a text path to a function or method to call them when a certain event occurs. More: [Callback Editor](editor.Properties#call).
+Methods and functions whose names start with an underscore are considered private and are invisible to the visual path editor, but such names can be manually entered into the field if necessary.
+Functions and methods whose names start with a capital letter are considered constructors and are not available for use as targets in the path editor, but such names can also be manually entered into the field if necessary.
+When creating custom components, the developer can manage the visibility of methods and objects in the path editor using [visibility and priority markers in the path editor](#markers).
+
+---
+
 ### 'data-path'
-Редактируемые поля данного типа имеют строковое значение, представляющее собой текстовый путь к *javascript* переменной, для чтения или записи значения заданной переменной из компонента. Подробнее: [Data-Path редактор](editor.Properties#data-path)
-Дополнительные атрибуты:
+
+Editable fields of this type have a string value representing a text path to a _javascript_ variable for reading or writing the value of the specified variable from the component. More: [Data-Path Editor](editor.Properties#data-path)
+Additional attributes:
+
 ##### isValueValid : Function<any> : Boolean
-Данный атрибут позволяет проверить значение, расположенное по указанному пути на валидность. Чаще всего данная проверка применяется, когда компоненту необходимо указать путь к объекту, имеющему определенный тип.
-Примером использования такой проверки может служить описание поля [container](components.Container) компонента [Spawner](components.Spawner):
+
+This attribute allows checking the value located at the specified path for validity. Most often, this check is applied when the component needs to specify a path to an object of a certain type.
+An example of using such a check can be the description of the [container](components.Container) field of the [Spawner](components.Spawner) component:
+
 ```javascript
 {
 	name:'container',
@@ -283,21 +392,26 @@ _____________________________________________
 	}
 },
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Spawner](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/spawner.js).
-Данное поле должно указывать на объект, имеющий тип Container, иначе значение не будет принято как целевое в редакторе путей.
 
-При создании собственных компонентов, разработчик может управлять видимостью методов и объектов в редакторе путей при помощи [маркеров видимости и приоритета в редакторе путей](#markers).
+_Javascript_ code above is taken from the [source code of the Spawner component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/spawner.js).
+This field should point to an object of type Container, otherwise, the value will not be accepted as a target in the path editor.
+
+When creating custom components, the developer can manage the visibility of methods and objects in the path editor using [visibility and priority markers in the path editor](#markers).
 
 <a id="selection-fabrics" class="anchor" href="#selection-fabrics" aria-hidden="true"></a>
-Функции-фабрики для генерации дескрипторов редактируемых полей
---------------------------
+Factory Functions for Generating Descriptors of Editable Fields
+
+---
+
 #### window.makeSoundSelector(startsWith : String = null, canBeEmpty : Boolean = true)
-Генерирует список значений для выпадающего списка, содержащий все звуки, имеющиеся в проекте.
 
-**startsWith** - позволяет отфильтровать элементы списка, указав стартовую часть имени звуков (подпапку), которые будут доступны в списке.
-**canBeEmpty** - делает возможной очистку значения редактируемого поля (добавляет пустой элемент в начало списка).
+Generates a list of values for a dropdown list containing all sounds available in the project.
 
-Как пример, данная функция используется для описания редактируемого поля [sndClick](components.Button#sndclick), в компоненте [Button](components.Button):
+**startsWith** - allows filtering list items by specifying the starting part of the sound names (subfolder) that will be available in the list.
+**canBeEmpty** - makes it possible to clear the value of the editable field (adds an empty item to the beginning of the list).
+
+As an example, this function is used for describing the editable field [sndClick](components.Button#sndclick) in the [Button](components.Button) component:
+
 ```javascript
 {
 	type: String,
@@ -305,16 +419,21 @@ _____________________________________________
 	name: 'sndClick'
 },
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Button](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/button.js).
-_____________________________________________
+
+_Javascript_ code above is taken from the [source code of the Button component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/button.js).
+
+---
+
 #### window.makePrefabSelector ( startsWith : String = null, canBeEmpty : Boolean = true, filter : Function<>:Boolean = null )
-Генерирует список значений для выпадающего списка, содержащий префабы, имеющиеся в проекте.
 
-**startsWith** - позволяет отфильтровать элементы списка, указав стартовую часть имени префабов (подпапку), которые будут доступны в списке.
-**canBeEmpty** - делает возможной очистку значения редактируемого поля (добавляет пустой элемент в начало списка).
-**filter** - дополнительный, более гибкий фильтр. Функция, получающая сериализованные данные префаба. Возвращаемое булево значение определяет, будет ли префаб доступен в выпадающем списке.
+Generates a list of values for a dropdown list containing prefabs available in the project.
 
-Как пример, данная функция используется для описания редактируемого поля [prefabToSpawn](components.Spawner#prefabtospawn), в компоненте [Spawner](components.Spawner):
+**startsWith** - allows filtering list items by specifying the starting part of the prefab names (subfolder) that will be available in the list.
+**canBeEmpty** - makes it possible to clear the value of the editable field (adds an empty item to the beginning of the list).
+**filter** - an additional, more flexible filter. A function that receives serialized prefab data. The returned boolean value determines whether the prefab will be available in the dropdown list.
+
+As an example, this function is used for describing the editable field [prefabToSpawn](components.Spawner#prefabtospawn) in the [Spawner](components.Spawner) component:
+
 ```javascript
 {
 	name: 'prefabToSpawn',
@@ -323,73 +442,87 @@ _____________________________________________
 	important:true
 },
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Spawner](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/spawner.js).
-_____________________________________________
-#### window.makeImageSelectEditablePropertyDescriptor ( name : String, canBeEmpty : Boolean, important : Boolean, filterName : String )
-Генерирует полный дескриптор редактируемого поля, которое в конечном счете имеет вид выпадающего списка со всеми изображениями, имеющимися в проекте.
-**name** - имя редактируемого поля.
-**canBeEmpty** - делает возможной очистку значения (добавляет пустой элемент в начало списка).
-**important** - значение присваиваемое атрибуту [important](Fields-Overview#important--boolean).
-**filterName** - значение присваиваемое атрибуту [filterName](Fields-Overview#filtername--string).
 
-Как пример, данная функция используется для описания редактируемого поля [image](components.Sprite#image), в компоненте [Sprite](components.Sprite):
+_Javascript_ code above is taken from the [source code of the Spawner component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/spawner.js).
+
+---
+
+#### window.makeImageSelectEditablePropertyDescriptor ( name : String, canBeEmpty : Boolean, important : Boolean, filterName : String )
+
+Generates a full descriptor of an editable field, which ultimately appears as a dropdown list with all images available in the project.
+**name** - the name of the editable field.
+**canBeEmpty** - makes it possible to clear the value (adds an empty item to the beginning of the list).
+**important** - the value assigned to the [important](Fields-Overview#important--boolean) attribute.
+**filterName** - the value assigned to the [filterName](Fields-Overview#filtername--string) attribute.
+
+As an example, this function is used for describing the editable field [image](components.Sprite#image) in the [Sprite](components.Sprite) component:
+
 ```javascript
 	...
 	window.makeImageSelectEditablePropertyDescriptor('image', false, true),
 	...
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Sprite](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/sprite.js).
-Вызов функции вставлен непосредственно в список описания редактируемых полей, так как функция генерирует полный дескриптор редактируемого поля, а не массив со списком выбираемых элементов.
-_____________________________________________
+
+_Javascript_ code above is taken from the [source code of the Sprite component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/sprite.js).
+The function call is inserted directly into the list of editable field descriptions, as the function generates a full descriptor of the editable field, not an array with a list of selectable items.
+
+---
+
 #### makePreviewModeButton ( title : String, helpUrl : String)
-Генерирует дескриптор кнопки, для переключения компонента в режим предпросмотра. При нажатии этой кнопки в редакторе свойств, будет вызван метод компонента [__goToPreviewMode](Custom-Components#__gotopreviewmode), а при повторном нажатии или снятии выделения с компонента, будет вызван метод [__exitPreviewMode](Custom-Components#__exitpreviewmode).
 
-**title** - текст, который будет отображен на кнопке.
-**helpUrl** - ссылка на страницу документации, которая будет открыта при нажатии клавиши F1.
+Generates a descriptor of a button for switching the component to preview mode. When this button is pressed in the properties editor, the component's [\_\_goToPreviewMode](Custom-Components#__gotopreviewmode) method will be called, and when pressed again or deselecting the component, the [\_\_exitPreviewMode](Custom-Components#__exitpreviewmode) method will be called.
 
-Как пример, данная функция используется в компоненте [Trigger](components.Trigger), для предпросмотра триггера в неактивном состоянии:
+**title** - the text that will be displayed on the button.
+**helpUrl** - the link to the documentation page that will open when the F1 key is pressed.
+
+As an example, this function is used in the [Trigger](components.Trigger) component for previewing the trigger in an inactive state:
+
 ```javascript
 	...
 	window.makePreviewModeButton('Preview switched', 'components.Trigger#preview-switched'),
-	
+
 	...
 ```
-*Javascript* код, приведенный выше, взят из [исходного кода компонента Trigger](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/trigger.js).
-Вызов функции вставлен непосредственно в список описания редактируемых полей, так как функция генерирует полный дескриптор редактируемого поля (кнопки).
+
+_Javascript_ code above is taken from the [source code of the Trigger component](https://github.com/Megabyteceer/thing-editor/blob/master/js/engine/components/trigger.js).
+The function call is inserted directly into the list of editable field descriptions, as the function generates a full descriptor of the editable field (button).
 
 <a id="markers" class="anchor" href="#markers" aria-hidden="true"></a>
-Маркеры видимости и приоритета в редакторе путей
--------------------------------
+Visibility and Priority Markers in the Path Editor
 
-Для того чтобы скрыть или выделить объект в [редакторе путей](editor.Properties#call), можно присвоить объекту специальное свойство - маркер, имеющее одно из зарезервированных Thing-Editor имен:
+---
 
-*___EDITOR_isHiddenForChooser* : Boolean
-Скрывает объект из списка выбора как для [редактора пути к методу](editor.Properties#call), так и для [редактора пути к данным](editor.Properties#data-path).
+To hide or highlight an object in the [path editor](editor.Properties#call), you can assign a special property - a marker, with one of the reserved Thing-Editor names:
 
-*___EDITOR_isHiddenForCallbackChooser* : Boolean
-Скрывает объект из списка выбора для [редактора пути к методу](editor.Properties#call). В [редакторе пути к данным](editor.Properties#data-path) объект остается доступным.
+_\_\_\_EDITOR_isHiddenForChooser_ : Boolean
+Hides the object from the selection list for both the [method path editor](editor.Properties#call) and the [data path editor](editor.Properties#data-path).
 
-*___EDITOR_isHiddenForDataChooser* : Boolean
-Скрывает объект из списка выбора для [редактора пути к данным](editor.Properties#data-path). В [редакторе пути к методу](editor.Properties#call) объект остается доступным.
+_\_\_\_EDITOR_isHiddenForCallbackChooser_ : Boolean
+Hides the object from the selection list for the [method path editor](editor.Properties#call). In the [data path editor](editor.Properties#data-path), the object remains available.
 
-*___EDITOR_isGoodForChooser* : Boolean
-Выделяет объект в списке [редактора пути к данным](editor.Properties#data-path) и [редактора пути к методу](editor.Properties#call).
+_\_\_\_EDITOR_isHiddenForDataChooser_ : Boolean
+Hides the object from the selection list for the [data path editor](editor.Properties#data-path). In the [method path editor](editor.Properties#call), the object remains available.
 
-*___EDITOR_isGoodForCallbackChooser*chooser : Boolean
-Выделяет объект только в списке [редактора пути к методу](editor.Properties#call).
+_\_\_\_EDITOR_isGoodForChooser_ : Boolean
+Highlights the object in the list of both the [data path editor](editor.Properties#data-path) and the [method path editor](editor.Properties#call).
 
-*___EDITOR_ChooserOrder : Number
-Изменяет приоритет объекта в списке выбора. Чем больше число, тем выше объект будет находиться в списке выбора. При этом объекты сцены имеют приоритет по умолчанию равный 100000, редактируемые поля компонентов - 10000, а объекты выделенные маркером видимости - 100, все остальные объекты и свойства - 0.
-Кнопка возврата из списка имеет приоритет 10000000.
+*\_\_\_EDITOR_isGoodForCallbackChooser*chooser : Boolean
+Highlights the object only in the list of the [method path editor](editor.Properties#call).
 
+\*\_\_\_EDITOR_ChooserOrder : Number
+Changes the priority of the object in the selection list. The larger the number, the higher the object will be in the selection list. Scene objects have a default priority of 100000, editable fields of components - 10000, and objects marked with visibility markers - 100, all other objects and properties - 0. The return button from the list has a priority of 10000000.
 
-[<- Предыдущая страница](Custom-Components)
-[Следующая страница ->](VSCode.settings)
+[<- Previous Page](Custom-Components)
+[Next Page ->](VSCode.settings)
 
-Связанные темы:
-----------------------------
-[Редактор свойств](Properties)
+## Related Topics:
 
-[Разработка Custom компонентов](Custom-Components)
+[Properties Editor](Properties)
 
-[Компоненты](Components-Overview)
+[Custom Component Development](Custom-Components)
+
+[Components](Components-Overview)
+
+```
+
+```

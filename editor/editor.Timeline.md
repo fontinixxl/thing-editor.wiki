@@ -1,242 +1,264 @@
-Окно Анимации (Timeline)
-======================
+# Animation Window (Timeline)
 
-Для открытия окна *Окно Анимации* (Таймлайн), необходимо выделить на сцене объект [MovieClip](components.MovieClip) и нажать кнопку [Open Timeline](components.MovieClip#timeline) (Ctrl + L), которая появится в [Редакторе свойств](editor.Properties). Таймлайн окно имеет вид, представленный на Рис. 1.
+To open the _Animation Window_ (Timeline), you need to select a [MovieClip](components.MovieClip) object on the scene and press the [Open Timeline](components.MovieClip#timeline) button (Ctrl + L), which will appear in the [Properties Editor](editor.Properties). The Timeline window looks as shown in Figure 1.
 
-![Таймлайн](img/timeline.jpg)
+![Timeline](img/timeline.jpg)
 
-Рис. 1
+Figure 1
 
-В данном окне отображаются анимированные свойства, выделенных на сцене [MovieClip](components.MovieClip) объектов.
+This window displays the animated properties of the [MovieClip](components.MovieClip) objects selected on the scene.
 
-Время на шкале измеряется в кадрах. 1 секунда времени анимации равна 60 кадрам на временной шкале.
+Time on the scale is measured in frames. 1 second of animation time equals 60 frames on the timeline.
 
-В верхнем левом углу Таймлайна расположены кнопки вертикального и горизонтального зума шкалы анимации.
+In the upper left corner of the Timeline, there are buttons for vertical and horizontal zoom of the animation scale.
 
-![Кнопки зума](img/zoom-buttons.jpg)
+![Zoom buttons](img/zoom-buttons.jpg)
 
-Маркер времени
-----------------------------
+## Time Marker
 
-![Маркер времени](img/time-marker.jpg)
+![Time Marker](img/time-marker.jpg)
 
-Вертикальная красная линия, присутствующая в окне Таймлайна, является маркером текущего времени. Перемещение этого маркера по шкале времени осуществляется путем его перетаскивания мышью, за его верхнюю расширенную часть, либо горячими клавишами **<**, **>**. При этом *MovieClip* на игровом экране анимируется, в соответствии с текущим временем маркера. Также, переместить маркер текущего времени можно кликом мыши по верхней желтой полосе Таймлана.
+The vertical red line present in the Timeline window is the current time marker. Moving this marker along the timeline is done by dragging it with the mouse by its upper extended part or using the hotkeys **<**, **>**. The _MovieClip_ on the game screen is animated according to the current time of the marker. Additionally, you can move the current time marker by clicking the mouse on the upper yellow stripe of the Timeline.
 
+## Creating Object Animation
 
-Создание анимации объекта
-----------------------------
-Для того, чтобы анимировать объект, необходимо установить маркер времени на то время, в котором необходимо создать *ключевой кадр* анимации:
+To animate an object, you need to set the time marker to the time where you want to create a _keyframe_ of the animation:
 
-![Перетащить Маркер времени](img/time-marker-drag.jpg)
+![Drag Time Marker](img/time-marker-drag.jpg)
 
-После этого меняем значение свойства объекта в редакторе свойств, либо с помощью [маркеров трансформации](editor.Viewport#transformation) на [Игровом экране](editor.Viewport). Например, перетаскиваем MovieClip по экрану:
+After that, change the object's property value in the properties editor or using the [transformation markers](editor.Viewport#transformation) on the [Game Screen](editor.Viewport). For example, drag the MovieClip across the screen:
 
-![Перетащить MovieClip](img/drag-to-animate.jpg)
+![Drag MovieClip](img/drag-to-animate.jpg)
 
+At this point, two animation scales will be created on the Timeline for the _x_ and _y_ properties, where keyframes will be recorded:
 
-При этом на Таймлайне для свойств *x* и *y* будут созданы две шкалы анимации, на которых будут записаны ключевые кадры (Keyframes):
+![Animation recorded](img/animation-recorded.jpg)
 
-![Анимация записана](img/animation-recorded.jpg)
+Each scale has a _value graph_ of the property in the form of a horizontal curved line, helping to visually control the animation.
 
-Каждая шкала имеет *график значения* свойства, в виде горизонтальной изогнутой линии, помогающий визуально контролировать анимацию.
+> By default, keyframes with the type [SMOOTH](editor.Timeline#smooth) (Smoothed) are created for the _x_, _y_ properties. Animation with keyframes of this type has an inertia effect. More details on keyframe types and their properties will be described below.
 
-> По умолчанию, для *x*, *y* свойств создаются ключевые кадры с типом [SMOOTH](editor.Timeline#smooth) (Смягченные). Анимация с ключевыми кадрами такого типа - имеет эффект инерции. Подробнее типы ключевых кадров и их свойства будут описаны ниже.
+By moving the time marker further along the scale and changing the object's properties (x, y, rotation, image, and others) through the properties editor, you can create an infinitely long animation that will subsequently be played in the game in real time.
 
-Перемещая маркер времени все дальше по шкале, и меняя свойства (x, y, rotation, image и другие) объекта через редактор свойств, можно создать бесконечно длинную анимацию, которая будет в последующем воспроизведена в игре, в реальном времени.
+To preview the animation, you need to move the time marker along the scale.
 
-Для предварительного просмотра анимации необходимо двигать маркер времени по шкале.
+To view the final version of the animation in real time, you need to run the scene (Ctrl + Space).
 
-Для просмотра финального варианта анимации в реальном времени, необходимо запустить сцену на выполнение (Ctrl + Space).
+When playing the animation in a running scene, playback markers are shown on the timeline as vertical red lines on each animation scale. This allows you to track the animation's operation and get an idea of which section of the animation is being played at the current time for each animated field.
 
-При воспроизведении анимации в работающей сцене, на таймлайне показываются маркеры воспроизведения, в виде вертикальных красных линий на каждой шкале анимации. Это позволяет отслеживать работу анимации, и получать представление о том, какой участок анимации воспроизводится в данный момент времени для каждого анимированного поля.
+Any manipulations with the animation can be undone or redone at any time by pressing the [Undo/Redo](editor.MainMenu#undo-redo) buttons (Ctrl + Z), (Ctrl + Y).
 
-Любые манипуляции с анимацией могут быть в любой момент отменены либо повторены, нажатием кнопок [Undo/Redo](editor.MainMenu#undo-redo) (Ctrl + Z), (Ctrl + Y).
+## Animated Object Properties
 
-Анимированные свойства объекта
-----------------------------
-Каждое свойство объекта имеет свою собственную шкалу анимации, которая создается для свойства при первой попытке его анимировать.
+Each object property has its own animation scale, which is created for the property at the first attempt to animate it.
 
-> Если редактировать значение свойства MovieClip объекта, в то время как маркер времени стоит на нулевом кадре, то шкала анимации для этого свойства создана не будет. Считается что производится установка начальной позы для объекта. Анимация поля создается только когда маркер времени стоит на не нулевой отметке времени.
+> If you edit the value of a MovieClip object's property while the time marker is at frame zero, the animation scale for this property will not be created. It is considered that the initial pose for the object is being set. The animation field is created only when the time marker is at a non-zero time mark.
 
-В левой части каждой шкалы анимации, отображается имя свойства, которому данная анимация принадлежит, и кнопки управления шкалой анимации:
- **×** - Remove field animation... - удаляет анимацию данного поля.
- **<** - Previous Keyframe - переход маркера времени к предыдущему ключевому кадру анимации данного поля (Действие данной кнопки похоже на действие горячей клавиши **Ctrl + <** ).
- **●** - Toggle Keyframe - добавляет либо удаляет ключевой кадр в текущей отметке времени, на которую указывает маркер времени.
- **>** - Next Keyframe - переход маркера времени к следующему ключевому кадру анимации данного поля (Действие данной кнопки похоже на действие горячей клавиши **Ctrl + >** ).
+On the left side of each animation scale, the name of the property to which this animation belongs is displayed, along with the animation scale control buttons:
+**×** - Remove field animation... - removes the animation of this field.
+**<** - Previous Keyframe - moves the time marker to the previous keyframe of this field's animation (The action of this button is similar to the hotkey **Ctrl + <**).
+**●** - Toggle Keyframe - adds or removes a keyframe at the current time mark indicated by the time marker.
+**>** - Next Keyframe - moves the time marker to the next keyframe of this field's animation (The action of this button is similar to the hotkey **Ctrl + >**).
 
+## Working with Keyframes
 
-Работа с ключевыми кадрами
-----------------------------
-Ключевые кадры, расположенные на шкале анимации, могут быть перемещены, скопированы, или удалены. Также каждый ключевой кадр имеет множество настроек, которые могут быть изменены для группы ключевых кадров, либо для отдельного ключевого кадра.
+Keyframes located on the animation scale can be moved, copied, or deleted. Each keyframe also has many settings that can be changed for a group of keyframes or for an individual keyframe.
 
-Для изменения положения ключевого кадра на временной шкале, необходимо перетащить его левой кнопкой мыши.
+To change the position of a keyframe on the timeline, you need to drag it with the left mouse button.
 
-Перетаскивание ключевого кадра с зажатой клавишей *Alt*, создает копию ключевого кадра, при этом исходный кадр остается на месте.
+Dragging a keyframe while holding the _Alt_ key creates a copy of the keyframe, leaving the original frame in place.
 
-Перетаскивать ключевые кадры можно как по отдельности, так и группой. Для выделения группы ключевых кадров, можно кликать по ним с нажатой клавишей *Ctrl*, либо выделить группу прямоугольной рамкой, начав перетаскивание с пустого участка Таймлайна.
+Keyframes can be dragged either individually or as a group. To select a group of keyframes, you can click on them while holding the _Ctrl_ key or select a group with a rectangular frame by starting to drag from an empty area of the Timeline.
 
-Клик правой кнопкой по ключевому кадру удаляет его, а клик правой кнопкой по пустому участку шкалы анимации создает в месте клика новый ключевой кадр.
+Right-clicking on a keyframe deletes it, and right-clicking on an empty area of the animation scale creates a new keyframe at the click location.
 
-Для удаления всех ключевых кадров, выделенных в данный момент на таймлайне, нажмите клавишу *Del* на клавиатуре. Стоит напомнить, что нажатие клавиши *Del*, в то время как ни оного ключевого карда на Таймлайне не выделено, удаляет [MovieClip](components.MovieClip) объект со сцены полностью.
+To delete all keyframes currently selected on the timeline, press the _Del_ key on the keyboard. It is worth noting that pressing the _Del_ key while no keyframe is selected on the Timeline deletes the [MovieClip](components.MovieClip) object from the scene entirely.
 
-В таймлайне присутствует возможность копировать ключевые кадры между разными MovieClip объектами. Для этого нужно выделить группу ключевых кадров на таймлайне и нажать сочетание клавиш Ctrl + C, чтобы с копировать кадры в специальный буфер обмена. Затем необходимо выделить MovieClip, в который необходимо скопировать анимацию, и нажать клавиши Ctrl + V. Скопированные ключевые кадры будут вставлены на таймлайн, при этом уже существующие ключевые кадры, время и поле которых совпадает с одним из вставляемых кадров, будут замещены. Буфер обмена таймлана не перетирает системный буфер обмена и буфер обмена дерева сцены.
+The timeline allows copying keyframes between different MovieClip objects. To do this, you need to select a group of keyframes on the timeline and press the Ctrl + C key combination to copy the frames to a special clipboard. Then you need to select the MovieClip to which you want to copy the animation and press Ctrl + V. The copied keyframes will be inserted into the timeline, and any existing keyframes whose time and field match one of the inserted frames will be replaced. The timeline clipboard does not overwrite the system clipboard and the scene tree clipboard.
 
-> Перетащить или удалить ключевой кадр, находящийся на нулевой отметке времени (стартовый ключевой кадр), невозможно, однако возможно копирование таких ключевых кадров перетаскиванием с клавишей *Alt*.
+> It is impossible to drag or delete a keyframe located at the zero time mark (starting keyframe), but it is possible to copy such keyframes by dragging with the _Alt_ key.
 
-> При перетаскивании одного ключевого кадра поверх другого ключевого кадра, в одну и туже отметку времени, будет произведено затирание исходного ключевого кадра. Расположение двух ключевых кадров на одной отметке времени невозможно.
+> When dragging one keyframe over another keyframe to the same time mark, the original keyframe will be overwritten. It is impossible to place two keyframes at the same time mark.
 
-Настройка свойств ключевых кадров
-----------------------------
-При выделении одного или нескольких ключевых кадров, в нижней части таймлайна отображаются панель редактируемых свойств ключевого кадра. Данные свойства будут описаны в порядке их расположения на панели, слева на право:
+## Setting Keyframe Properties
 
-![Свойства ключевого кадра](img/smooth-keyframe-props.jpg)
+When one or more keyframes are selected, a panel of editable keyframe properties is displayed at the bottom of the timeline. These properties will be described in order of their placement on the panel, from left to right:
+
+![Keyframe Properties](img/smooth-keyframe-props.jpg)
 
 ##### Action
-Данное поле позволяет привязать к ключевому кадру функцию (колбек), которая будет вызвана в момент прохождения анимации через данный ключевой кадр. Данное поле является [Callback редактором](editor.Properties#call), порядок работы с которым совпадает [с редактором колбеков](editor.Properties#call) в редакторе свойств, например для события [onClick](#onClick) компонента кнопки. Подробнее о работе c [с редактором колбеков](editor.Properties#call).
 
-На ключевых кадрах, имеющих привязанное к ним действие *Action*, отображается буква 'A'.
+This field allows you to bind a function (callback) to a keyframe, which will be called when the animation passes through this keyframe. This field is a [Callback Editor](editor.Properties#call), and its operation is similar to the [callback editor](editor.Properties#call) in the properties editor, for example, for the [onClick](#onClick) event of a button component. More details on working with the [callback editor](editor.Properties#call).
 
-Перечислим самые распространенные действия, назначаемые ключевым кадрам:
+Keyframes with an _Action_ bound to them display the letter 'A'.
+
+Let's list the most common actions assigned to keyframes:
+
 ```
 this.stop
 ```
-останавливает воспроизведение анимации у данного [MovieClip](components.MovieClip) объекта.
-Ключевые кадры, которым присвоено данное действие, помечены символом квадрата.
+
+stops the animation playback for this [MovieClip](components.MovieClip) object.
+Keyframes assigned this action are marked with a square symbol.
 
 ```
 this.remove
 ```
-удаляет данный [MovieClip](components.MovieClip) объект со сцены. Это действие полезно, для автоматического удаления объекта со сцены в конце анимации.
+
+removes this [MovieClip](components.MovieClip) object from the scene. This action is useful for automatically removing the object from the scene at the end of the animation.
 
 <a id="gotolabelif-example" class="anchor" href="#gotolabelif-example" aria-hidden="true"></a>
+
 ```
 this.gotoLabelIf`portrait-animation,isPortrait
 ```
-переход на [метку](#labels) 'portrait-animation', в случае, если игра находится в портретном режиме.
+
+jumps to the [label](#labels) 'portrait-animation' if the game is in portrait mode.
 
 ```
 Sound.play`click
 ```
-воспроизводит звук с именем *click*.
 
+plays the sound named _click_.
 
+The full list of functions available for binding to a keyframe opens when you press the ellipsis button '...' located to the right of the _Action_ field.
+Functions can be bound to a keyframe from the object to which the animation belongs, as well as methods of neighboring objects or global functions built into Thing-Engine or written by the developer in _javascript_.
 
-Полный список функций, доступных для привязки к ключевому кадру, открывается при нажатии кнопки многоточия '...', расположенной справа от поля *Action*.
-К ключевому кадру могут быть привязаны функции как самого объекта, которому принадлежит анимация, так и методы соседних с ним объектов, либо глобальные функции встроенные в Thing-Engine, либо написанные разработчиком в *javascript*.
-_____________________________________________
+---
+
 ##### Type
-Тип ключевого кадра. Данное свойство представляет из себя выпадающий список, с выбором одного из пяти типов ключевых кадров, существующих в Thing-Engine:
+
+Keyframe type. This property is a dropdown list with a choice of one of the five keyframe types existing in Thing-Engine:
 
 ###### SMOOTH
 
-![SMOOTH ключевой кадр](img/smooth-keyframe.jpg)
+![SMOOTH keyframe](img/smooth-keyframe.jpg)
 
-Смягченный тип. Ключевые кадры данного типа работают с физически правильным просчетом движения. Учитывается масса объекта, сила, и трение, заданные через свойства [Power и Damp](editor.Timeline#power-damp-preset) и его инерция. Объект не движется к такому ключевому кадру детерминированно, а лишь на время, пока такой ключевой кадр является целевым, включается физическая сила (магнит), которая тянет объект к данной точке. При достижении анимацией данного ключевого кадра, не гарантируется что объект будет находиться в точке назначения.
+Smoothed type. Keyframes of this type work with physically correct motion calculations. The object's mass, force, and friction, set through the [Power and Damp](editor.Timeline#power-damp-preset) properties, and its inertia are taken into account. The object does not move deterministically to such a keyframe, but only while such a keyframe is the target, a physical force (magnet) is activated, pulling the object to this point. When the animation reaches this keyframe, it is not guaranteed that the object will be at the destination point.
 
-Ключевые кадры такого типа позволяют делать движение объектов более естественным за меньшее число действий со стороны разработчика (аниматора). Не смотря на физически правильный просчет анимации, ключевые кадры данного типа не несут большой вычислительной нагрузки, и работают быстрее чем аналогичная Spline анимация.
+Keyframes of this type allow making the movement of objects more natural with fewer actions from the developer (animator). Despite the physically correct animation calculation, keyframes of this type do not carry a heavy computational load and work faster than similar Spline animation.
 
 ###### LINEAR
 
-![LINEAR ключевой кадр](img/linear-keyframe.jpg)
+![LINEAR keyframe](img/linear-keyframe.jpg)
 
-Линейный тип. Ключевые кадры данного типа двигают объект по прямой, c равномерной линейной скоростью. При достижении анимацией данного ключевого кадра, гарантируется, что объект будет находиться точно в указанной точке.
+Linear type. Keyframes of this type move the object in a straight line with a uniform linear speed. When the animation reaches this keyframe, it is guaranteed that the object will be exactly at the specified point.
 
 ###### DISCRETE
 
-![DISCRETE ключевой кадр](img/discrete-keyframe.jpg)
+![DISCRETE keyframe](img/discrete-keyframe.jpg)
 
-Дискретный тип. Ключевые кадры данного типа перемещают объект без анимации, моментально, присваивая свойству объекта фиксированное значение, когда анимация проходит через данный ключевой кадр.
+Discrete type. Keyframes of this type move the object without animation, instantly assigning the object's property a fixed value when the animation passes through this keyframe.
 
-> Для нечисловых свойств (String, Boolean), допустимы ключевые кадры только данного типа, так как Bool и String не могут иметь промежуточных значений.
+> For non-numeric properties (String, Boolean), only keyframes of this type are allowed, as Bool and String cannot have intermediate values.
 
 ###### BOUNCE ⬇, BOUNCE ⬆
 
-![BOUNCE ⬇ ключевой кадр](img/jump-floor-keyframe.jpg)
-![BOUNCE ⬆ ключевой кадр](img/jump-roof-keyframe.jpg)
+![BOUNCE ⬇ keyframe](img/jump-floor-keyframe.jpg)
+![BOUNCE ⬆ keyframe](img/jump-roof-keyframe.jpg)
 
-Движение с отскоком. Ключевые кадры данного типа ускоряют объект в направлении заданной точки, и в момент, когда свойство объекта достигает заданного значения, происходит отскок, в обратном направлении. Сила отскока задается свойством ключевого кадра [Bouncing](editor.Timeline#gravity-bouncing), а сила ускорения свойством [Gravity](editor.Timeline#gravity-bouncing).
+Bounce movement. Keyframes of this type accelerate the object towards the specified point, and at the moment when the object's property reaches the specified value, a bounce occurs in the opposite direction. The bounce strength is set by the keyframe property [Bouncing](editor.Timeline#gravity-bouncing), and the acceleration strength by the property [Gravity](editor.Timeline#gravity-bouncing).
 
-> Если при использовании кадра данного типа анимация происходит дискретно, и отскока не происходит, необходимо сменить тип отскока на противоположный.
+> If the animation occurs discretely when using this type of frame and no bounce occurs, you need to change the bounce type to the opposite one.
 
-_____________________________________________
+---
+
 ##### Set speed
-Данное свойство ключевого кадра доступно только для полей, имеющих числовой (Number) тип. *Set speed* устанавливает стартовую скорость анимации. Другими словами, *Set speed* похоже на придание объекту внешнего импульса (толчка) в момент, когда анимация проходит через ключевой кадр, у которого установлено *Set speed* свойство.
 
-При изменении значения данного свойства, график значения, на шкале анимации, будет иметь преломление вверх или вниз, в зависимости от величины *Set speed*.
+This keyframe property is available only for fields with a numeric (Number) type. _Set speed_ sets the starting speed of the animation. In other words, _Set speed_ is similar to giving the object an external impulse (push) at the moment when the animation passes through the keyframe with the _Set speed_ property set.
 
-Для того чтобы свойство *Set speed* работало, необходимо, чтобы следующий ключевой кадр анимации имел тип *SMOOTH* или *BOUNCE*, так как только у этих типов скорость анимации является динамически рассчитываемой величиной.
-_____________________________________________
+When changing the value of this property, the value graph on the animation scale will have a bend upwards or downwards, depending on the _Set speed_ magnitude.
+
+For the _Set speed_ property to work, the next animation keyframe must have the type _SMOOTH_ or _BOUNCE_, as only these types have dynamically calculated animation speed.
+
+---
+
 ##### Time random
-Случайная задержка или ускорение времени. Данное свойство позволяет добавить вариативности (фактор случайности) в анимацию.  При установке свойству *Time random* значения меньше нуля, анимация будет замедляться на данном ключевом кадре на случайное число кадров от 0 до n, и достигнет следующего ключевого кадра позже. Если *Time random* значение больше нуля, то анимация будет проскакивать случайное число кадров от 0 до n, и достигнет следующего ключевого кадра быстрее. Величина *Time random* отображается на шкале времени в виде синей линии над ключевым кадром:
 
-![Time random ключевого кадра](img/random-delay.jpg)
-_____________________________________________
+Random time delay or acceleration. This property allows adding variability (randomness factor) to the animation. When the _Time random_ property is set to a value less than zero, the animation will slow down at this keyframe by a random number of frames from 0 to n and will reach the next keyframe later. If the _Time random_ value is greater than zero, the animation will skip a random number of frames from 0 to n and will reach the next keyframe faster. The _Time random_ value is displayed on the timeline as a blue line above the keyframe:
+
+![Time random keyframe](img/random-delay.jpg)
+
+---
+
 ##### Loop
-Точка зацикливания или перехода. *Loop* задает время, на которое анимация  перепрыгнет при достижении данного ключевого кадра. Если Loop значение совпадает со временем самого ключевого кадра, то считается что ключевой кадр не имеет точки перехода.
 
-Точка перехода отображается на шкале анимации в виде зеленой стрелки под ключевым кадром:
+Loop or transition point. _Loop_ sets the time to which the animation will jump when reaching this keyframe. If the Loop value matches the keyframe's time, it is considered that the keyframe does not have a transition point.
 
-![Loop ключевого кадра](img/loop-point.jpg)
+The transition point is displayed on the animation scale as a green arrow under the keyframe:
 
-При этом наконечник этой стрелки можно перетаскивать левой кнопкой мыши, и выделять в группе вместе с ключевыми кадрами. Правый клик по стрелке перехода удаляет переход.
+![Loop keyframe](img/loop-point.jpg)
 
-Для быстрой установки точки перехода для всех выделенных в данный момент ключевых кадров, можно кликнуть по шкале анимации удерживая клавишу *Ctrl*.
+The tip of this arrow can be dragged with the left mouse button and selected in a group with keyframes. Right-clicking on the transition arrow deletes the transition.
 
-Когда точка перехода у ключевого кадра задана, рядом с полем 
+To quickly set a transition point for all currently selected keyframes, you can click on the animation scale while holding the _Ctrl_ key.
 
-Точка перехода влияет только на анимацию отдельного поля. Это позволяет устанавливать для каждого свойства свой период и время зацикливания. Анимация, в которой периоды зацикливания свойств не совпадают, получает бесконечное количество вариаций при воспроизведении, что может быть использовано для придания анимациям интересных непредсказуемых эффектов.
+When a transition point is set for a keyframe, next to the field
 
-> Если некоторые ключевые кадры на шкале анимации полупрозрачные, это значит что они находятся в недостижимой области анимации, которая образовалась за счет точки перехода или действия *this.stop*, привязанному к впереди стоящему ключевому кадру. Полупрозрачные ключевые кадры могут быть удалены без видимого эффекта на анимацию.
+The transition point affects only the animation of a separate field. This allows setting a different period and looping time for each property. Animation with non-matching property looping periods gets an infinite number of variations during playback, which can be used to give animations interesting unpredictable effects.
 
-> Точка зацикливания может иметь отрицательное значение. Такая точка будет невидима на таймлайне, но ее значение можно редактировать через свойства ключевого кадра.
-_____________________________________________
+> If some keyframes on the animation scale are semi-transparent, it means they are in an unreachable animation area formed by the transition point or the _this.stop_ action bound to the preceding keyframe. Semi-transparent keyframes can be deleted without visible effect on the animation.
+
+> The looping point can have a negative value. Such a point will be invisible on the timeline, but its value can be edited through the keyframe properties.
+
+---
+
 ##### Power, Damp, Preset
-Сила и трение. Данные свойства доступны только у ключевых кадров с типом *SMOOTH*. Эти свойства отвечают за инерционность и скорость объекта. Данные свойства являются глобальными для [MovieClip](components.MovieClip), и их изменение у одного ключевого кадра, влечет  изменение этих свойств у всех ключевых кадров данного [MovieClip](components.MovieClip) объекта.
 
-*Power* - является показателем силы, которая тянет объект к целевой точке. Чем больше это значение, тем быстрее будет ускоряться объект.
-*Damp* - является показателем сопротивления среды, ограничивающим максимальную скорость объекта и ускорение. Чем больше это значение, тем сопротивление меньше, и тем больше инерции у объекта, тем дольше и сильнее он будет раскачиваться вокруг целевой точки (приходить в равновесие).
-*Preset* - выбор предустановленных настроек для *Power* и *Damp*. В этом выпадающем списке представлено несколько, часто используемых комбинаций, позволяющих быстро установить желаемую динамику для анимируемого объекта.
+Force and friction. These properties are available only for keyframes with the _SMOOTH_ type. These properties are responsible for the object's inertia and speed. These properties are global for the [MovieClip](components.MovieClip), and changing them for one keyframe will change these properties for all keyframes of this [MovieClip](components.MovieClip) object.
 
-При настройке параметров *Power* и *Damp*, графики значений на шкалах анимаций пересчитываются с новыми настройками, что позволяет отслеживать примерную динамику объекта по форме графиков.
+_Power_ - is an indicator of the force pulling the object to the target point. The larger this value, the faster the object will accelerate.
+_Damp_ - is an indicator of the medium's resistance, limiting the object's maximum speed and acceleration. The larger this value, the less resistance, and the more inertia the object has, the longer and stronger it will oscillate around the target point (reach equilibrium).
+_Preset_ - selection of preset settings for _Power_ and _Damp_. This dropdown list presents several commonly used combinations that allow quickly setting the desired dynamics for the animated object.
 
-_____________________________________________
+When adjusting the _Power_ and _Damp_ parameters, the value graphs on the animation scales are recalculated with the new settings, allowing tracking of the object's approximate dynamics by the graph shapes.
+
+---
+
 ##### Gravity, Bouncing
-Сила тяжести и упругость отскока. Данные свойства доступны только у ключевых кадров с типом *BOUNCE*. Эти свойства отвечают за ускорение объекта, при движении к целевой точке, и коэффициент отскока.
 
-*Power* - является показателем силы, которая тянет объект к целевой точке. Чем больше это значение, тем быстрее будет ускоряться объект.
-*Damp* - является показателем сопротивления среды, ограничивающим максимальную скорость объекта и ускорение. Чем больше это значение, тем сопротивление меньше, и тем больше инерции у объекта, тем дольше и сильнее он будет раскачиваться вокруг целевой точки (приходить в равновесие).
-*Preset* - выбор предустановленных настроек для *Power* и *Damp*. В этом выпадающем списке представлено несколько, часто используемых комбинаций, позволяющих быстро установить желаемую динамику для анимируемого объекта.
+Gravity and bounce elasticity. These properties are available only for keyframes with the _BOUNCE_ type. These properties are responsible for the object's acceleration when moving to the target point and the bounce coefficient.
 
-При настройке параметров *Gravity* и *Bouncing*, график значений на шкале анимации, пересчитывается с новыми настройками, что позволяет отслеживать примерную динамику и время прыжков объекта по форме графика. 
+_Power_ - is an indicator of the force pulling the object to the target point. The larger this value, the faster the object will accelerate.
+_Damp_ - is an indicator of the medium's resistance, limiting the object's maximum speed and acceleration. The larger this value, the less resistance, and the more inertia the object has, the longer and stronger it will oscillate around the target point (reach equilibrium).
+_Preset_ - selection of preset settings for _Power_ and _Damp_. This dropdown list presents several commonly used combinations that allow quickly setting the desired dynamics for the animated object.
+
+When adjusting the _Gravity_ and _Bouncing_ parameters, the value graph on the animation scale is recalculated with the new settings, allowing tracking of the object's approximate dynamics and jump times by the graph shape.
 
 <a id="labels" class="anchor" href="#labels" aria-hidden="true"></a>
-Метки перехода
-----------------------------
-На одном Таймлайне можно совмещать несколько анимаций, которые могут воспроизводиться по очереди, командой из *javascript* (методы [gotoLabel](components.MovieClip#gotolabel-labelname--string), [gotoLabelRecursive](components.MovieClip#gotolabelrecursive-labelname--string)), любо по команде от другого объекта на сцене, например от объекта [Button](components.Button) событие [onClick](#onClick) с параметром *all.myMovieClipName.gotoLabel`run*.
+Transition Labels
 
-Начало каждой анимации обозначается текстовой меткой.
-Новая метка создается правым кликом по верхней желтой линейке Таймлайна:
+---
 
-![Метки](img/timeline-labels.jpg)
+On one Timeline, you can combine several animations that can be played sequentially by a command from _javascript_ (methods [gotoLabel](components.MovieClip#gotolabel-labelname--string), [gotoLabelRecursive](components.MovieClip#gotolabelrecursive-labelname--string)), or by a command from another object on the scene, for example, from a [Button](components.Button) object with the [onClick](#onClick) event and the parameter _all.myMovieClipName.gotoLabel`run_.
 
-Метки можно перетаскивать левой кнопкой мыши, и выделять в группе с ключевыми кадрами.
-Правый клик по метке удаляет ее, а двойной клик - переименовывает.
+The start of each animation is marked by a text label.
+A new label is created by right-clicking on the top yellow line of the Timeline:
 
-При переходе на метку, во время работы игры, не происходит моментального переключения состояния анимации. Переход будет совершен плавно. Длительность перехода определяется расстоянием от точки перехода до следующего за ней ключевого кадра. Если точка перехода совершает переход на ключевой кадр с типом SMOOTH или BOUNCE, то в переходе будет учтена текущая инерция объекта в момент перехода. При переходе на ключевой кадр с типом LINEAR, переход будет линейным.
+![Labels](img/timeline-labels.jpg)
 
-Нет строгого разделения таймлайна на отдельные анимации. В конце каждой анимации должна быть добавлена команда this.stop, в [Action](#Action) свойство одного из ключевых кадров, либо анимация полей должна быть зациклена, если не требуется переход одной анимации в другую. За счет точек перехода, можно сделать переходы из одной анимации в любую точку другой анимации. Все переходы будут бесшовными.
+Labels can be dragged with the left mouse button and selected in a group with keyframes.
+Right-clicking on a label deletes it, and double-clicking renames it.
 
-Составные анимации
-----------------------------
-Для создания сложных анимированных объектов, состоящих из множества деталей, необходимо вкладывать [MovieClip](components.MovieClip) объекты один в другой (можно комбинировать их с объектами другого типа), и анимировать каждый [MovieClip](components.MovieClip) в отдельности.
-Можно выделять сразу несколько [MovieClip](components.MovieClip) объектов и редактировать и предварительно просматривать их анимации группой.
-Синхронизация анимированных объектов осуществляется за счет размещения в них меток с одинаковыми именами, благодаря чему, при вызове метода [gotoLabelRecursive](components.MovieClip#gotolabelrecursive-labelname--string), у корневого объекта анимации, все [MovieClip](components.MovieClip), имеющие указанную при вызове метода метку, начнут воспроизведение требуемой анимации синхронно. Такой подход позволяет гибко комбинировать анимации, создавая определенные метки только у части вложенных объектов.
+When transitioning to a label during the game, there is no instant switch of the animation state. The transition will be smooth. The transition duration is determined by the distance from the transition point to the next keyframe. If the transition point transitions to a keyframe with the SMOOTH or BOUNCE type, the current inertia of the object at the transition moment will be taken into account. When transitioning to a keyframe with the LINEAR type, the transition will be linear.
 
-[<- Предыдущая страница](editor.Prefabs)
-[Следующая страница ->](editor.Scenes)
+There is no strict division of the timeline into separate animations. At the end of each animation, the command this.stop should be added to the [Action](#Action) property of one of the keyframes, or the field animations should be looped if a transition from one animation to another is not required. Transition points allow making transitions from one animation to any point of another animation. All transitions will be seamless.
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+## Composite Animations
 
-[Callback редактор](editor.Properties#call)
+To create complex animated objects consisting of multiple parts, you need to nest [MovieClip](components.MovieClip) objects within each other (you can combine them with objects of other types) and animate each [MovieClip](components.MovieClip) individually.
+You can select multiple [MovieClip](components.MovieClip) objects at once and edit and preview their animations as a group.
+Synchronization of animated objects is achieved by placing labels with the same names in them, allowing all [MovieClip](components.MovieClip) objects with the specified label to start playing the required animation synchronously when the [gotoLabelRecursive](components.MovieClip#gotolabelrecursive-labelname--string) method is called on the root animation object. This approach allows flexibly combining animations by creating specific labels only for part of the nested objects.
+
+[<- Previous page](editor.Prefabs.md)
+[Next page ->](editor.Scenes.md)
+
+## Related topics:
+
+[Game Editor Interface](editor.Overview)
+
+[Callback Editor](editor.Properties#call)
+
+```
+
+```

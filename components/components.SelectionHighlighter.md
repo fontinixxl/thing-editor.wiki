@@ -1,38 +1,39 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/select.png) SelectionHighlighter
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/select.png) SelectionHighlighter
 
-Наследуется от [DSprite](components.DSprite), и включает в себя все его свойства.
+Inherits from [DSprite](components.DSprite), and includes all its properties.
 
-**SelectionHighlighter** - компонент, предназначенный для обозначения выбора некоторого объекта на экране.
+**SelectionHighlighter** - a component designed to indicate the selection of a certain object on the screen.
 
-*SelectionHighlighter* требует присутствия четырех дочерних угловых элементов с именами **lt, rt, lb, rb**, которые соответствуют четырем углам. Эти элементы будут позиционированы по углам выбранного объекта.
+_SelectionHighlighter_ requires the presence of four child corner elements named **lt, rt, lb, rb**, which correspond to the four corners. These elements will be positioned at the corners of the selected object.
 
-Свойства доступные из Javascript:
-------------------------
+## Properties available from Javascript:
+
 #### selectedObject
-Тип: [DisplayObject]
 
-Текущий выделенный объект.
+Type: [DisplayObject]
 
-------------------------
+The currently selected object.
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 #### select (object : DisplayObject | String | null)
 
-Устанавливает выделение на экранный объект *object* переданный в качестве параметра.
-Если метод вызван с пустым параметром, то выделение будет снято, и *SelectionHighlighter* станет невидимым.
-Если в качестве параметра будет передана строка, она будет использована как 'data-path' путь к целевому объекту.
-При выделение объекта для *SelectionHighlighter* объекта вызывается метод [gotoLabelRecursive](components.MovieClip) с меткой **'select'**.
+Sets the selection on the screen object _object_ passed as a parameter.
+If the method is called with an empty parameter, the selection will be removed, and _SelectionHighlighter_ will become invisible.
+If a string is passed as a parameter, it will be used as a 'data-path' path to the target object.
+When selecting an object for the _SelectionHighlighter_ object, the method [gotoLabelRecursive](components.MovieClip) is called with the label **'select'**.
 
-[<- Предыдущая страница](components.NineSlicePlane)
-[Следующая страница ->](components.ScrollLayer)
+[<- Previous page](components.NineSlicePlane.md)
+[Next page ->](components.ScrollLayer.md)
 
-Связанные темы:
-----------------------------
+## Related topics:
 
-[Свойства, унаследованные от DSprite](components.DSprite#xSpeed)
+[Properties inherited from DSprite](components.DSprite#xSpeed)
 
-[Редактируемые поля](Fields-Overview)
+[Editable fields](Fields-Overview)
 
+```
+
+```

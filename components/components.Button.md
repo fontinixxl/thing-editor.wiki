@@ -1,150 +1,184 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/button.png) Button
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/button.png) Button
 
-Наследуется от [DSprite](components.DSprite), и включает в себя все его свойства.
+Inherits from [DSprite](components.DSprite) and includes all its properties.
 
-**Button** - простой кликабельный компонент игрового интерфейса, обеспечивающий взаимодействие с игроком.
+**Button** - a simple clickable game interface component that provides interaction with the player.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### hoverImage
-Тип: [String](Fields-Overview#String)
 
-По умолчанию кнопка имеет внешний вид, определяемый свойством [image](components.Sprite#image), унаследованным от [Sprite](components.Sprite). *hoverImage* позволяет определить как будет выглядеть кнопка при наведении курсора. В случае, если значение свойства *hoverImage* установлено в 'none' (в javascript оно примет значение *null*), Button реализует *hover* эффект увеличением размера кнопки на 10%. Чтобы отключить этот эффект увеличения - установите значение *hoverImage* равным значению *image*.
+Type: [String](Fields-Overview#String)
 
-Дополнительно при наведении курсора на кнопку, для нее вызывается метод [gotoLabelRecursive](components.MovieClip#gotolabelrecursive-labelname--string) с меткой **'btn-over'**. При уходе курсора с кнопки это метод вызывается с меткой **'btn-out'**. Это позволяет анимировать *over* эффект кнопки с использованием дочерних анимированых [MovieClip компонентов](components.MovieClip).
+By default, the button has an appearance defined by the [image](components.Sprite#image) property inherited from [Sprite](components.Sprite). _hoverImage_ allows you to define how the button will look when the cursor is hovered over it. If the _hoverImage_ property is set to 'none' (in JavaScript it will take the value _null_), the Button implements a _hover_ effect by increasing the button size by 10%. To disable this enlargement effect, set the _hoverImage_ value equal to the _image_ value.
 
-_____________________________________________
+Additionally, when the cursor hovers over the button, the [gotoLabelRecursive](components.MovieClip#gotolabelrecursive-labelname--string) method is called with the label **'btn-over'**. When the cursor leaves the button, this method is called with the label **'btn-out'**. This allows animating the button's _over_ effect using child animated [MovieClip components](components.MovieClip).
+
+---
+
 #### pressImage
-Тип: [String](Fields-Overview#String)
 
-По умолчанию кнопка имеет внешний вид, определяемый свойством [image](components.Sprite#image), унаследованным от [Sprite](components.Sprite). *pressImage* позволяет определить как будет выглядеть кнопка при нажатии на нее. В случае, если значение свойства *pressImage* установлено в 'none' (в javascript оно примет значение *null*), Button реализует *press* эффект уменьшением размера кнопки в 0.9 раза. Чтобы отключить этот эффект - установите значение *pressImage* равным значению *image*.
+Type: [String](Fields-Overview#String)
 
-_____________________________________________
+By default, the button has an appearance defined by the [image](components.Sprite#image) property inherited from [Sprite](components.Sprite). _pressImage_ allows you to define how the button will look when it is pressed. If the _pressImage_ property is set to 'none' (in JavaScript it will take the value _null_), the Button implements a _press_ effect by reducing the button size by 0.9 times. To disable this effect, set the _pressImage_ value equal to the _image_ value.
+
+---
+
 #### disabledImage
-Тип: [String](Fields-Overview#String)
 
-По умолчанию кнопка имеет внешний вид, определяемый свойством [image](components.Sprite#image), унаследованным от [Sprite](components.Sprite). *disabledImage* позволяет определить как будет выглядеть кнопка в disabled состоянии (состояние когда ее свойство [interactive](components.Container#interactive), унаследованное от [Container](components.Container) установленно в *false*). В случае, если значение свойства *disabledImage* установлено в 'none' (в javascript оно примет значение *null*), Button реализует *disabled* эффект прозрачностью кнопки. Чтобы отключить этот эффект прозрачности - установите значение *disabledImage* равным значению *image*, либо [disabledAlpha](#disabledAlpha) равное 1;
+Type: [String](Fields-Overview#String)
 
-_____________________________________________
+By default, the button has an appearance defined by the [image](components.Sprite#image) property inherited from [Sprite](components.Sprite). _disabledImage_ allows you to define how the button will look in a disabled state (when its [interactive](components.Container#interactive) property, inherited from [Container](components.Container), is set to _false_). If the _disabledImage_ property is set to 'none' (in JavaScript it will take the value _null_), the Button implements a _disabled_ effect by making the button transparent. To disable this transparency effect, set the _disabledImage_ value equal to the _image_ value, or [disabledAlpha](#disabledAlpha) equal to 1;
+
+---
+
 #### disabledAlpha
-Тип: [Number](Fields-Overview#Number)
 
-Задает прозрачность кнопки в *disabled* состоянии, для случаев когда [disabledImage](#disabledImage) не задано.
+Type: [Number](Fields-Overview#Number)
 
-_____________________________________________
+Sets the button's transparency in a _disabled_ state, for cases when [disabledImage](#disabledImage) is not specified.
+
+---
+
 #### onClick
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать действие, которое будет вызываться нажатием кнопки. Это может быть вызов метода любого из присутствующих на сцене объектов, либо любой javascript метод, встроенный в Thing-editor, либо метод, написанный разработчиком для конкретной игры. Это поле имеет строковое значение, однако в редакторе свойств, оно имеет кнопки, позволяющие выбирать действие из списка доступных значений. Например, метод [ShowScene](Game#showscene-scenename-string-fadertype--string--faderdefault) (Показать сцену), при выборе которого будет предложено выбрать сцену, которая должна быть показана.
+Type: [call](Fields-Overview#call)
 
-Подробнее см. [Callback редактор](editor.Properties#call)
+A field that allows you to bind an action that will be triggered by clicking the button. This can be a method call of any object present on the scene, any JavaScript method built into Thing-editor, or a method written by the developer for a specific game. This field has a string value, but in the properties editor, it has buttons that allow you to select an action from a list of available values. For example, the [ShowScene](Game#showscene-scenename-string-fadertype--string--faderdefault) method (Show Scene), which, when selected, will prompt you to choose the scene to be displayed.
 
-_____________________________________________
+See more [Callback editor](editor.Properties#call)
+
+---
+
 #### afterClick
-Тип: [call](Fields-Overview#call)
 
-Поле имеет тоже назначение что и [onClick](#onClick). Добавлено для редких случаев, когда нужно вызвать два простых действия по нажатию одной кнопки. Больше для этого подходит написание собственного javascript метода *onMyButtonClick* и вызывать его, но иногда, возможность избежать лишного метода может быть оправданной для легковесных безкодовых UI конструкций. Подробнее см. [Callback редактор](editor.Properties#call)
+Type: [call](Fields-Overview#call)
 
-_____________________________________________
+The field has the same purpose as [onClick](#onClick). Added for rare cases when you need to call two simple actions with one button press. It is more suitable to write your own JavaScript method _onMyButtonClick_ and call it, but sometimes, the ability to avoid an extra method can be justified for lightweight no-code UI constructions. See more [Callback editor](editor.Properties#call)
+
+---
+
 #### hotkey
-Тип: [Number](Fields-Overview#Number)
 
-Данное поле определяет keyCode, при нажатии которой на клавиатуре произойдет срабатывание данной кнопки. Самые распространенный keyCodes: 32 (Пробел),  17 (Enter), 28 (Esc). 
+Type: [Number](Fields-Overview#Number)
 
-_____________________________________________
+This field defines the keyCode that will trigger this button when pressed on the keyboard. The most common keyCodes: 32 (Space), 17 (Enter), 28 (Esc).
+
+---
+
 #### sndClick
-Тип: [String](Fields-Overview#String)
 
-Поле задает звук, который будет воспроизведен при клике по данной кнопке. В редакторе свойств, это свойство имеет вид выпадающего списка. В javascript коде оно имеет строковое значение, которое является путем к звуковому файлу, без расширения, начиная от папки '/snd/' проекта. [Подробнее про работу со звуком](editor.Sounds)
+Type: [String](Fields-Overview#String)
 
-Для вновь созданной кнопки это значение автоматически ставится в 'click', если звук с таким именем присутствует в папке */snd/*.
+The field sets the sound that will be played when this button is clicked. In the properties editor, this property appears as a dropdown list. In JavaScript code, it has a string value, which is the path to the sound file, without extension, starting from the project's '/snd/' folder. [More about working with sound](editor.Sounds)
 
-_____________________________________________
+For a newly created button, this value is automatically set to 'click' if a sound with that name is present in the _/snd/_ folder.
+
+---
+
 #### sndOver
-Тип: [String](Fields-Overview#String)
 
-Поле задает звук, который будет воспроизведен при наведении курсора на данную кнопку. В редакторе свойств, это свойство имеет вид выпадающего списка. В javascript коде оно имеет строковое значение, которое является путем к звуковому файлу, начиная от папки '/snd/' проекта, без расширения. [Подробнее про работу со звуком](editor.Sounds)
+Type: [String](Fields-Overview#String)
 
-Для вновь созданной кнопки это значение автоматически ставится в 'over', если звук с таким именем присутствует в папке */snd/*.
+The field sets the sound that will be played when the cursor hovers over this button. In the properties editor, this property appears as a dropdown list. In JavaScript code, it has a string value, which is the path to the sound file, starting from the project's '/snd/' folder, without extension. [More about working with sound](editor.Sounds)
 
-_____________________________________________
+For a newly created button, this value is automatically set to 'over' if a sound with that name is present in the _/snd/_ folder.
+
+---
+
 #### repeatDelay
-Тип: [Number](Fields-Overview#Number)
 
-Кнопка может вызывать автоповтор клика, при ее длительном нажатии. Это бывает полезно, для кнопок '+' '-' управляющих некоторыми счетчиками. *repeatDelay* определяет как долго нужно удерживать кнопку, в нажатом состоянии, перед тем как начнется повторное срабатывание. Задержка задается в кадрах. 60 кадров равняется одной секунде.
+Type: [Number](Fields-Overview#Number)
 
-_____________________________________________
+The button can trigger an auto-repeat click when held down for a long time. This can be useful for '+' '-' buttons controlling some counters. _repeatDelay_ determines how long the button needs to be held down before it starts repeating. The delay is set in frames. 60 frames equal one second.
+
+---
+
 #### repeatInterval
-Тип: [Number](Fields-Overview#Number)
 
-Задает интервал между автоматическими повторами срабатывания кнопки. Интервал задается в кадрах. 60 кадров равняется одной секунде.
+Type: [Number](Fields-Overview#Number)
 
-_____________________________________________
+Sets the interval between automatic repeats of the button's action. The interval is set in frames. 60 frames equal one second.
+
+---
+
 #### isOvered
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Свойство, доступное только для чтения, определяет, находится ли курсор игрока над этой кнопкой.
+Type: [Boolean](Fields-Overview#Boolean)
 
-_____________________________________________
+A read-only property that determines if the player's cursor is over this button.
+
+---
+
 #### isDowned
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Свойство, доступное только для чтения, определяет, является ли кнопка нажатой в данный момент.
+Type: [Boolean](Fields-Overview#Boolean)
 
-_____________________________________________
+A read-only property that determines if the button is currently pressed.
+
+---
+
 #### Button.downedButton
-Тип: [Button | null]
 
-Статическое свойство, возвращающее нажатую в данный момент кнопку.
+Type: [Button | null]
 
-_____________________________________________
+A static property that returns the button currently being pressed.
+
+---
+
 #### Button.overredButton
-Тип: [Button | null]
 
-Статическое свойство, возвращающее кнопку, над которой находится курсор пользователя.
+Type: [Button | null]
 
-------------------------
+A static property that returns the button over which the user's cursor is currently hovering.
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 #### enable ()
 
-Метод, который устанавливает значение поля [interactive](components.Container#interactive) в *true*, и применяет внешний вид кнопки по умолчанию, если до этого кнопка находилась в состоянии *disabled*.
-Использование этого метода предпочтительнее прямому присвоению *true* полю [interactive](components.Container#interactive), так как в последнем случае внешний вид кнопки будет проигнорирован.
+A method that sets the [interactive](components.Container#interactive) field to _true_ and applies the default appearance of the button if it was previously in a _disabled_ state.
+Using this method is preferable to directly assigning _true_ to the [interactive](components.Container#interactive) field, as in the latter case, the button's appearance will be ignored.
 
-______________________________________________
+---
+
 #### disable ()
 
-Метод, который устанавливает значение поля [interactive](components.Container#interactive) в *false*, и применяет *disabled* вид кнопки, в соответствии с настройками полей [disabledImage](#disabledImage) и [disabledAlpha](#disabledAlpha).
-Использование этого метода предпочтительнее прямому присвоению *false* полю [interactive](components.Container#interactive), так как в последнем случае внешний вид кнопки будет проигнорирован.
+A method that sets the [interactive](components.Container#interactive) field to _false_ and applies the _disabled_ appearance of the button according to the settings of the [disabledImage](#disabledImage) and [disabledAlpha](#disabledAlpha) fields.
+Using this method is preferable to directly assigning _false_ to the [interactive](components.Container#interactive) field, as in the latter case, the button's appearance will be ignored.
 
-______________________________________________
+---
+
 #### callClick ()
 
-Вызов этого метода эмулирует нажатие кнопки. Нажатие произойдет только в том случае, если свойство [isCanBePressed](components.Container#isCanBePressed) этой кнопки возвращает *true*. 
+Calling this method simulates a button press. The press will only occur if the [isCanBePressed](components.Container#isCanBePressed) property of this button returns _true_.
 
-______________________________________________
+---
+
 #### Button.globalOnClick
-Статический глобальный обработчик нажатий кнопок. Данный метод введен для добавления трекинга действий игрока.
+
+A static global button click handler. This method is introduced to add player action tracking.
+
 ```javascript
 Button.globalOnClick = (button, clickSource) => {
-	console.log('Event trace: button click, ' + button.name + '; ' + clickSource);
+  console.log("Event trace: button click, " + button.name + "; " + clickSource);
 };
 ```
 
-[<- Предыдущая страница](components.MultilineText)
-[Следующая страница ->](components.Label)
+[<- Previous page](components.MultilineText.md)
+[Next page ->](components.Label.md)
 
-Связанные темы:
-----------------------------
-[Изменение формы кликабельной области при помощи компонента Shape](components.Shape#shape-as-hit-area)
+## Related topics:
 
-[Callback редактор](editor.Properties#call)
+[Changing the shape of the clickable area using the Shape component](components.Shape#shape-as-hit-area)
 
-[Свойства, унаследованные от DSprite](components.DSprite#xSpeed)
+[Callback editor](editor.Properties#call)
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from DSprite](components.DSprite#xSpeed)
 
+[Editable fields](Fields-Overview)
+
+```
+
+```

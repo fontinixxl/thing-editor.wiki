@@ -1,94 +1,129 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/music.png) BgMusic
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/music.png) BgMusic
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**BgMusic** - компонент, воспроизводящий зацикленный звук, или музыку. Так как *BgMusic* является частью иерархии сцены или игрового объекта, при удалении игрового объекта или закрытии сцены, зацикленный звук автоматически остановится. В этом заключается удобство использования экранного *BgMusic* объекта, для зацикленных звуков и музыки. В добавок, появление на игровом экране [модальных диалогов](Development-Basics#modals) автоматически приглушит или остановит воспроизведение музыки или звука в зависимости от настроек *BgMusic* объекта. Так же *BgMusic* позволяет создавать модальные диалоги, или даже [фейдеры](Development-Basics#fader) со своей фоновой музыкой. Thing-Engine автоматически определит какую именно музыку воспроизводить, а какую остановить в каждый момент времени.
+**BgMusic** - a component that plays a looped sound or music. Since _BgMusic_ is part of the scene hierarchy or game object, when the game object is deleted or the scene is closed, the looped sound will automatically stop. This makes it convenient to use the on-screen _BgMusic_ object for looped sounds and music. Additionally, the appearance of [modal dialogs](Development-Basics#modals) on the game screen will automatically mute or stop the music or sound playback depending on the _BgMusic_ object's settings. _BgMusic_ also allows creating modal dialogs or even [faders](Development-Basics#fader) with their own background music. Thing-Engine will automatically determine which music to play and which to stop at any given moment.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### intro
-Тип: [String](Fields-Overview#String)
 
-Вступление. Указывает на звуковой файл, который будет воспроизводиться один раз в начале данной музыки. В редакторе свойств данное поле представляет из себя выпадающий список со всеми имеющимися в проекте звуками.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Introduction. Points to the sound file that will be played once at the beginning of this music. In the property editor, this field is a dropdown list with all the sounds available in the project.
+
+---
+
 #### loop
-Тип: [String](Fields-Overview#String)
 
-Петля. Указывает на звуковой файл, который будет воспроизводиться зациклено, после окончания вступления, если вступление [intro](#intro) указано.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Loop. Points to the sound file that will be played in a loop after the introduction ends, if the introduction [intro](#intro) is specified.
+
+---
+
 #### isPlaying
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включение/выключение данного звука.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enable/disable this sound.
+
+---
+
 #### volume
-Тип: [Number](Fields-Overview#Number)
 
-Громкость воспроизведения для данного звука. Реальная громкость будет зависеть так же от значения глобальной переменной [game.Sound.musicVol](utils.Sound#soundmusicvol--number), либо от переменной, указанной разработчиком в поле [globalVolumePath](#globalVolumePath)
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Playback volume for this sound. The actual volume will also depend on the value of the global variable [game.Sound.musicVol](utils.Sound#soundmusicvol--number), or the variable specified by the developer in the field [globalVolumePath](#globalVolumePath).
+
+---
+
 #### globalVolumePath
-Тип: [data-path](Fields-Overview#data-path)
 
-Данное поле указывает путь к переменной javascript (Подробнее: [Data-Path редактор](editor.Properties#data-path)). Значение указанной переменной будет использоваться как глобальный регулятор громкости. По умолчанию глобальная громкость берется из переменной [game.Sound.musicVol](utils.Sound#soundmusicvol--number), однако, если *BgMusic* объект используется в качестве зацикленного звукового эффекта для некоторого игрового объекта, то правильно установить значение *globalVolumePath* равным *'game.Sound.soundsVol'*, что привяжет глобальную громкость данного звука к глобальной настройке громкости для звуковых эффектов. Подробнее [класс Sound](utils.Sound)
-_____________________________________________
+Type: [data-path](Fields-Overview#data-path)
+
+This field specifies the path to a JavaScript variable (More: [Data-Path editor](editor.Properties#data-path)). The value of the specified variable will be used as a global volume regulator. By default, the global volume is taken from the variable [game.Sound.musicVol](utils.Sound#soundmusicvol--number), however, if the _BgMusic_ object is used as a looped sound effect for a certain game object, it is correct to set the _globalVolumePath_ value to _'game.Sound.soundsVol'_, which will bind the global volume of this sound to the global volume setting for sound effects. More [Sound class](utils.Sound).
+
+---
+
 #### fadeIn
-Тип: [Number](Fields-Overview#Number)
 
-Скорость нарастания звука в секундах, при его старте.
-В том случае, если вступление [intro](#intro) для данного *BGMusic* объекта задано, то при старте воспроизведения фейд не будет применен, так как предполагается, что intro всегда имеет естественное вступление.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sound fade-in speed in seconds when it starts.
+If the introduction [intro](#intro) for this _BGMusic_ object is specified, then the fade will not be applied at the start of playback, as it is assumed that the intro always has a natural introduction.
+
+---
+
 #### fadeOut
-Тип: [Number](Fields-Overview#Number)
 
-Скорость затухания звука в секундах, при его остановке.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sound fade-out speed in seconds when it stops.
+
+---
+
 #### volumeUnderModals
-Тип: [Number](Fields-Overview#Number)
 
-Уровень громкости, который будет задан данному звуку, в случае если сцена на которой он находится будет перекрыта [модальным диалогом](Development-Basics#modals). В том случае если модальный диалог содержит свой собственный *BGMusic* объект, то все перекрытые таким диалогом звуки остановятся полностью. В случае, если данный *BGMusic* объект используется как зацикленный звуковой эффект, то правильно устанавливать его *volumeUnderModals* равным нулю.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The volume level that will be set for this sound if the scene it is on is covered by a [modal dialog](Development-Basics#modals). If the modal dialog contains its own _BGMusic_ object, then all sounds covered by such a dialog will stop completely. If this _BGMusic_ object is used as a looped sound effect, it is correct to set its _volumeUnderModals_ to zero.
+
+---
+
 #### onIntroFinish
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать действие, которое будет вызываться при завершении воспроизведения вступления [intro](#intro). Подробнее см. [Callback редактор](editor.Properties#call)
-_____________________________________________
+Type: [call](Fields-Overview#call)
+
+A field that allows binding an action that will be called upon the completion of the introduction [intro](#intro). More see [Callback editor](editor.Properties#call).
+
+---
+
 #### dynamicPreloading
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Установка данного поля в *true*, отключает предварительную загрузку звуковых файлов перед входом на сцену. Сцена начнет выполняться без музыки, а как только звуковые файлы загрузятся с сервера, музыка автоматически начнет воспроизведение. Подробнее: [Отложенная загрузка звуковых ресурсов](editor.Sounds#loading).
+Type: [Boolean](Fields-Overview#Boolean)
 
-------------------------
+Setting this field to _true_ disables preloading of sound files before entering the scene. The scene will start executing without music, and as soon as the sound files are loaded from the server, the music will automatically start playing. More: [Deferred loading of sound resources](editor.Sounds#loading).
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 #### setVolume(volume : Number)
 
-Установка громкости для данного *BGMusic* объекта. Использование этого метода равносильно .volume = value. Метод введен для возможности управлять громкостью из колбеков кнопок или из ключевых кадров [таймлана MovieClip](editor.Timeline#action).
-______________________________________________
+Sets the volume for this _BGMusic_ object. Using this method is equivalent to .volume = value. The method is introduced to allow volume control from button callbacks or from keyframes [timeline MovieClip](editor.Timeline#action).
+
+---
+
 #### play(fade : Number | undefined)
 
-Старт воспроизведения. Переводит [isPlaying](#isPlaying) в *true*;
-______________________________________________
+Starts playback. Sets [isPlaying](#isPlaying) to _true_;
+
+---
+
 #### stop(fade : Number | undefined)
 
-Остановка воспроизведения. Переводит [isPlaying](#isPlaying) в *false*;
-______________________________________________
+Stops playback. Sets [isPlaying](#isPlaying) to _false_;
+
+---
+
 #### resetPosition()
 
-Сбрасывает текущую позицию воспроизведения в самое начало. Метод [stop](#stop) только приостанавливает воспроизведение, без сброса позиции.
+Resets the current playback position to the very beginning. The [stop](#stop) method only pauses playback without resetting the position.
 
-[<- Предыдущая страница](components.SpawnerRing)
-[Следующая страница ->](components.NineSlicePlane)
+[<- Previous page](components.SpawnerRing.md)
+[Next page ->](components.NineSlicePlane.md)
 
-Связанные темы:
-----------------------------
-[Библиотека звуков](editor.Sounds)
+## Related topics:
 
-[Свойства, унаследованные от Container](components.Container#name)
+[Sound Library](editor.Sounds)
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
 
-[Настройки звука](ProjectSettings#sound-settings)
+[Components](Components-Overview)
+
+[Sound Settings](ProjectSettings#sound-settings)
+
+```
+
+```

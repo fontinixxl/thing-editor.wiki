@@ -1,61 +1,79 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/spawner-ring.png) SpawnerRing
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/spawner-ring.png) SpawnerRing
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**SpawnerRing** - компонент, чье действие похоже на [Spawner](components.Spawner). SpawnerRing генерирует кольцо из экземпляров [префаба](Development-Basics#prefab) и добавляет их в заданный контейнер. Самое распространенное применение - взрыв из частиц. Однако *SpawnerRing* может использоваться для генерации пуль или спавна врагов.
+**SpawnerRing** - a component whose action is similar to [Spawner](components.Spawner). SpawnerRing generates a ring of instances of a [prefab](Development-Basics#prefab) and adds them to a specified container. The most common use is an explosion of particles. However, _SpawnerRing_ can be used to generate bullets or spawn enemies.
 
-Редактируемые свойства:
-------------------------
- 
+## Editable properties:
+
 #### prefabToSpawn
-Тип: [String](Fields-Overview#String)
 
-Указывает имя [префаба](Development-Basics#prefab), который будет спавниться на сцену. В редакторе свойств поле представляет из себя выпадающий список, с перечислением всех префабов в библиотеке.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Specifies the name of the [prefab](Development-Basics#prefab) that will be spawned on the scene. In the properties editor, the field is a dropdown list enumerating all prefabs in the library.
+
+---
+
 #### speed
-Тип: [Number](Fields-Overview#Number)
 
-Задает скорость, которая будет присвоена полям xSpeed, ySpeed заспавленных объектов, с учетом их положения в генерируемом кольце. Скорость будет направлена радиально от центра спавнера.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the speed that will be assigned to the xSpeed, ySpeed fields of the spawned objects, considering their position in the generated ring. The speed will be directed radially from the center of the spawner.
+
+---
+
 #### speedRandom
-Тип: [Number](Fields-Overview#Number)
 
-Задает максимальное значение случайного разброса скорости. Случайный разброс скорости приплюсовывается к фиксированной скорости [speed](#speed).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the maximum value of random speed dispersion. The random speed dispersion is added to the fixed speed [speed](#speed).
+
+---
+
 #### count
-Тип: [Number](Fields-Overview#Number)
 
-Количество объектов которое будет сгенерировано при отдельном вызове метода [spawn](#spawn).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The number of objects that will be generated with a single call of the [spawn](#spawn) method.
+
+---
+
 #### countRandom
-Тип: [Number](Fields-Overview#Number)
 
-Задает максимальное значение случайного разброса количества спавнящихся объектов. Случайный разброс приплюсовывается к фиксированному количеству [count](#count).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the maximum value of random dispersion of the number of spawning objects. The random dispersion is added to the fixed number [count](#count).
+
+---
+
 #### container
-Тип: [data-path](Fields-Overview#data-path)
 
-Текстовый путь, указывающий на контейнер, в который будут добавляться, спавнящиеся объекты.  Подробнее о путях к объектам: [Data-Path редактор](editor.Properties#data-path)
-Если контейнер не указан, то объекты будут спавниться в текущую сцену, или текущий модальный элемент.
+Type: [data-path](Fields-Overview#data-path)
 
-> Важно отметить: большое количество частиц спавнящихся в корень сцены, это может вызвать подвисания при отрисовке дерева сцены в редакторе.
+A text path pointing to the container where the spawning objects will be added. More about object paths: [Data-Path editor](editor.Properties#data-path)
+If the container is not specified, objects will be spawned in the current scene or the current modal element.
 
-------------------------
+> It is important to note: a large number of particles spawning in the root of the scene may cause lags when rendering the scene tree in the editor.
 
-Методы:
-------------------------
+---
+
+## Methods:
+
 #### spawn ()
 
-Вызывает спавн кольца объектов.
+Triggers the spawn of a ring of objects.
 
-[<- Предыдущая страница](components.Spawner)
-[Следующая страница ->](components.BGMusic)
+[<- Previous page](components.Spawner.md)
+[Next page ->](components.BGMusic.md)
 
-Связанные темы:
-----------------------------
-[Библиотека префабов](editor.Prefabs)
+## Related topics:
 
-[Свойства, унаследованные от Container](components.Container#name)
+[Prefab Library](editor.Prefabs)
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
+
+[Components](Components-Overview)
+
+```
+
+```

@@ -1,52 +1,70 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/slice9.png) NineSlicePlane
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/slice9.png) NineSlicePlane
 
-Наследуется от [Sprite](components.Sprite), и включает в себя все его свойства.
+Inherits from [Sprite](components.Sprite), and includes all its properties.
 
-**NineSlicePlane** - компонент, который позволяет растягивать изображение, сохраняя пропорции углов и краев изображения. Компонент напрямую импортируется из [pixi.js](https://pixijs.download/dev/docs/PIXI.NineSlicePlane.html)
+**NineSlicePlane** - a component that allows you to stretch an image while preserving the proportions of the corners and edges of the image. The component is directly imported from [pixi.js](https://pixijs.download/dev/docs/PIXI.NineSlicePlane.html)
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### width
-Тип: [Number](Fields-Overview#Number)
 
-Ширина изображения в пикселях.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The width of the image in pixels.
+
+---
+
 #### height
-Тип: [Number](Fields-Overview#Number)
 
-Высота изображения в пикселях.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The height of the image in pixels.
+
+---
+
 #### leftWidth
-Тип: [Number](Fields-Overview#Number)
 
-Ширина левого поля в пикселях. Задает ширину области изображения которая будет оставаться неизменной при растяжении изображения до нужных размеров.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The width of the left field in pixels. Sets the width of the image area that will remain unchanged when stretching the image to the desired size.
+
+---
+
 #### rightWidth
-Тип: [Number](Fields-Overview#Number)
 
-Ширина правого поля в пикселях. Задает ширину области изображения которая будет оставаться неизменной при растяжении изображения до нужных размеров.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The width of the right field in pixels. Sets the width of the image area that will remain unchanged when stretching the image to the desired size.
+
+---
+
 #### topHeight
-Тип: [Number](Fields-Overview#Number)
 
-Высота верхнего поля в пикселях. Задает высоту области изображения которая будет оставаться неизменной при растяжении изображения до нужных размеров.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The height of the top field in pixels. Sets the height of the image area that will remain unchanged when stretching the image to the desired size.
+
+---
+
 #### bottomHeight
-Тип: [Number](Fields-Overview#Number)
 
-Высота нижнего поля в пикселях. Задает высоту области изображения которая будет оставаться неизменной при растяжении изображения до нужных размеров.
+Type: [Number](Fields-Overview#Number)
 
-[<- Предыдущая страница](components.BGMusic)
-[Следующая страница ->](components.SelectionHighlighter)
+The height of the bottom field in pixels. Sets the height of the image area that will remain unchanged when stretching the image to the desired size.
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Sprite](components.Sprite#image)
+[<- Previous page](components.BGMusic.md)
+[Next page ->](components.SelectionHighlighter.md)
 
-[Компоненты](Components-Overview)
+## Related topics:
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from Sprite](components.Sprite#image)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
 
 [PIXI.NineSlicePlane](https://pixijs.download/v5.0.2/docs/PIXI.NineSlicePlane.html)
+
+```
+
+```

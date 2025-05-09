@@ -1,29 +1,30 @@
-Редактор тайловых карт (Tilemap Editor)
-======================
+# Tilemap Editor
 
-Для открытия окна *Редактор тайловых карт*, необходимо выделить на сцене объект [Tilemap](components.Tilemap) и нажать кнопку [Open TileEditor](components.Tilemap#tilemap) (Ctrl + L), которая появится в [Редакторе свойств](editor.Properties). Редактор тайловых карт имеет вид, представленный на Рис. 1.
+To open the _Tilemap Editor_ window, you need to select the [Tilemap](components.Tilemap) object in the scene and click the [Open TileEditor](components.Tilemap#tilemap) button (Ctrl + L), which will appear in the [Properties Editor](editor.Properties). The Tilemap Editor looks as shown in Figure 1.
 
-![Редактор тайловых карт](img/tileeditor.jpg)
+![Tilemap Editor](img/tileeditor.jpg)
 
-Рис. 1
+Figure 1
 
+Tile editing is done by clicking a tile on the screen with the left mouse button. Right-clicking clears the tile.
 
-Редактирование тайлов производится кликом тайла на экране левой кнопкой мыши. Клик правой кнопкой очищает тайл.
+The tile type is selected in the window, in the **TileType** dropdown list. To quickly switch between tile types, you can use hotkeys - numbers from 0 to 9. Left-clicking on the tilemap while holding the Ctrl key selects the type of the clicked tile as the current type.
 
-Тип тайла выбирается в окне, в выпадающем списке **TileType**. Для быстрого переключения между типами тайлов можно использовать горячие клавиши - цифры от 0 до 9. Клик левой кнопкой мыши по тайловой карте с зажатой клавишей Ctrl, выбирает тип кликнутого тайла в качестве текущего типа.
+> The list of available tile types is determined by the [TileProcessor](tileMapProcessor) module of your project. This module also defines the correspondence between tile images and tile types.
 
-> Список доступных типов тайлов определяется [TileProcessor](tileMapProcessor) модулем вашего проекта. Так же в этом модуле определяется соответствие изображений тайлов и типов тайлов.
+The **Brush size** parameter sets the brush size in tiles.
 
-Параметр **Brush size** задает размер кисти в тайлах.
+The **Clear map** button clears the entire tilemap.
 
-Кнопка **Clear map** очищает всю тайловую карту. 
+[<- Previous page](editor.Textures.md)
+[Next page ->](editor.Notifications.md)
 
+## Related topics:
 
-[<- Предыдущая страница](editor.Textures)
-[Следующая страница ->](editor.Notifications)
-
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+[Game Editor Interface](editor.Overview)
 
 [TileProcessor](tileMapProcessor)
+
+```
+
+```

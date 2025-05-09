@@ -1,156 +1,193 @@
-Редактор свойств (Properties window)
-======================
+# Properties window
 
-По умолчанию, окно Редактора Свойств расположено в левом верхнем углу окна редактора, рядом с деревом сцены, и имеет вид, представленный на Рис. 1.
+By default, the Properties window is located in the upper left corner of the editor window, next to the scene tree, and appears as shown in Fig. 1.
 
-![Окно дерева сцены](img/properties.jpg)
+![Scene tree window](img/properties.jpg)
 
-Рис. 1
+Fig. 1
 
-В *редакторе свойств* отображаются свойства текущего выделенного на сцене объекта. Редактор свойств позволяет настраивать объекты сцены, меняя их свойства, по усмотрению разработчика игры.
+The _properties editor_ displays the properties of the currently selected object in the scene. The properties editor allows you to configure scene objects by changing their properties at the discretion of the game developer.
 
-Все свойства в редакторе объединены в группы. Каждую группу можно свернуть, либо развернуть, кликнув по заголовку группы.
+All properties in the editor are grouped. Each group can be collapsed or expanded by clicking on the group header.
 
-При клике по имени свойства с удержанием клавиши *Ctrl*, имя поля копируется в буфер обмена.
+Clicking on a property name while holding the _Ctrl_ key copies the field name to the clipboard.
 
-В Thing-Editor поддерживается выделение нескольких объектов одновременно. При этом в редакторе свойств, отображаются значения свойств только первого из выделенных объектов. Редактирование свойства, при множественном выделении объектов, присваивает новое введенное значение всем выделенным объектам, за исключением [числовых свойств](editor.Properties#number), которые могу редактироваться относительно исходного значения содержащегося в каждом из выделенных объектов.
+Thing-Editor supports selecting multiple objects simultaneously. In this case, the properties editor displays the property values of only the first selected object. Editing a property when multiple objects are selected assigns the newly entered value to all selected objects, except for [numeric properties](editor.Properties#number), which can be edited relative to the original value contained in each of the selected objects.
 
-Каждое редактируемое свойство имеет свой тип, определяющий как именно будут выглядеть элементы пользовательского интерфейса, для редактирования данного конкретного свойства. Каждый тип редактируемого поля имеет свои особенности.
+Each editable property has its type, which determines how the user interface elements for editing that particular property will look. Each type of editable field has its features.
 
 <a id="fields-types" class="anchor" href="#fields-types" aria-hidden="true"></a>
-Типы редактируемых полей
-----------------------------------------
+Types of Editable Fields
+
+---
+
 ##### String
-*Текстовое поле*
 
-![поле Редактора тестового свойства](img/field-text.jpg)
+_Text field_
 
-Стандартное однострочное текстовое поле, предназначенное для редактирования текстовых свойств объекта. Примером поля, имеющего данный тип, является поле [name](components.Container#name), которое идет первым в списке свойств.
+![Text property editor field](img/field-text.jpg)
 
-В полях данного типа поддерживается навигация по текстовой строке стрелками клавиатуры и мышью, копирование и вставка из буфера обмена системными горячими клавишами, либо правым кликом мыши.
-_____________________________________________
+A standard single-line text field intended for editing the text properties of an object. An example of a field of this type is the [name](components.Container#name) field, which is the first in the list of properties.
+
+In fields of this type, navigation through the text string is supported using keyboard arrows and the mouse, as well as copying and pasting from the clipboard using system hotkeys or right-clicking the mouse.
+
+---
+
 ##### Number
-*Числовое поле*
 
-![поле Редактора числового свойства](img/field-number.jpg)
+_Numeric field_
 
-Числовое поле, предназначенное для редактирования числовых свойств объекта. Примером поля, имеющего данный тип, является поле [x](components.Container#x), которое идет вторым в списке свойств.
+![Numeric property editor field](img/field-number.jpg)
 
-Поля данного типа имеют кнопки увеличения ▲ и уменьшения ▼ значения. Шаг увеличения и уменьшения зависит от конкретного поля. Некоторые поля имеют целочисленный шаг, а некоторые - дробный. Если потянуть за одну их таких стрелок вверх или вниз, перетаскиванием мышью, то значение поля будет быстро прокручиваться. Если при таком перетаскивании мышью удерживать клавишу Ctrl, то скорость изменения значения увеличится десятикратно. В дополнение к стрелкам в самом поле, поддерживается изменение значения нажатием клавиш клавиатуры *Стрелка вверх*, *Стрелка вниз*, при этом удержание клавиши Ctrl, так же увеличивает шаг изменения значения в десять раз.
+A numeric field intended for editing the numeric properties of an object. An example of a field of this type is the [x](components.Container#x) field, which is the second in the list of properties.
 
-Манипуляции стрелками и перетаскиванием, в то время как на сцене выделено более одного объекта, увеличивают и уменьшают значение свойств, у каждого из выделенных объектов независимо. Если же значение числового поля отредактировано вводом числа с клавиатуры, то всем выделенным объектам будет присвоено одно и тоже введенное значение.
+Fields of this type have buttons to increase ▲ and decrease ▼ the value. The increment and decrement step depends on the specific field. Some fields have an integer step, while others have a fractional step. If you drag one of these arrows up or down with the mouse, the field value will scroll quickly. Holding the Ctrl key while dragging the mouse increases the rate of change tenfold. In addition to the arrows in the field itself, the value can be changed by pressing the _Up Arrow_ and _Down Arrow_ keys on the keyboard, and holding the Ctrl key also increases the step change by ten times.
 
-> При перетаскивании значения стрелками в редакторе числовых свойств, происходит захват курсора мыши, при котором курсор становится невидимым. Если в этот момент произойдет переключение фокуса на другое окно, например окно отладчика, то курсор может остаться невидимым на всегда. Для возвращения курсора на экран, необходимо нажать клавишу Esc.
+Manipulations with arrows and dragging, while more than one object is selected in the scene, increase and decrease the property values of each selected object independently. If the numeric field value is edited by entering a number from the keyboard, the same entered value will be assigned to all selected objects.
 
-Числовые поля поддерживают ввод математических выражений.
-_____________________________________________
+> When dragging the value with arrows in the numeric property editor, the mouse cursor is captured, making it invisible. If the focus switches to another window at this moment, such as the debugger window, the cursor may remain invisible forever. To return the cursor to the screen, press the Esc key.
+
+Numeric fields support the input of mathematical expressions.
+
+---
+
 ##### Boolean
-*Выключатель*
 
-![поле Редактора булева свойства](img/field-bool.jpg)
+_Switch_
 
-Поля данного типа предназначены для редактирования *Boolean* свойств объектов. Это поле представляет из себя стандартный чекбокс, клик по которому переключает значение поля в во включенное, состояние и обратно. (*true* и *false* соответственно). Примером поля, имеющего данный тип, является поле [visible](components.Container#visible).
-_____________________________________________
+![Boolean property editor field](img/field-bool.jpg)
+
+Fields of this type are intended for editing _Boolean_ properties of objects. This field is a standard checkbox, clicking on which toggles the field value to the enabled state and back. (_true_ and _false_ respectively). An example of a field of this type is the [visible](components.Container#visible) field.
+
+---
+
 ##### 'rect'
-*Прямоугольная область*
 
-![поле Редактора свойств "Прямоугольная область"](img/field-rect.jpg)
+_Rectangular area_
 
-Поля данного типа представляют из себя группу числовых полей, редактирующих **x**, **y**, **w** *(ширину)*, **h** *(высоту)*,  прямоугольной области, привязанной как свойство к объекту сцены. Поведение и порядок работы с каждым из числовых полей этой группы, совпадает с поведением [поля Редактирования числового свойства](editor.Properties#number). В некоторых случаях, в верхней части группы  доступна галочка отключения, позволяющая отключить прямоугольную область (присвойть свойству пустое значение *null*), либо включить ее. Примером поля, имеющего данный тип, является поле [rect](Fields-Overview#rect), объекта [Scissor](components.Scissors).
+![Rectangular area property editor field](img/field-rect.jpg)
 
-При выделении объекта, имеющего поля данного типа, на игровом экране отображается вспомогательная визуализация прямоугольной области, для удобства.
-_____________________________________________
+Fields of this type are a group of numeric fields editing **x**, **y**, **w** _(width)_, **h** _(height)_, of a rectangular area attached as a property to a scene object. The behavior and order of working with each of the numeric fields in this group match the behavior of the [Numeric property editor field](editor.Properties#number). In some cases, a disable checkbox is available at the top of the group, allowing you to disable the rectangular area (assign the property an empty value _null_) or enable it. An example of a field of this type is the [rect](Fields-Overview#rect) field of the [Scissor](components.Scissors) object.
+
+When an object with fields of this type is selected, an auxiliary visualization of the rectangular area is displayed on the game screen for convenience.
+
+---
+
 ##### 'color'
-*Цвет*
 
-![поле Редактора свойств "цвет"](img/field-color.jpg)
+_Color_
 
-Поля данного типа представляют из себя кнопку выбора цвета. При ее нажатии открывается системный диалог выбора цвета. Примером поля, имеющего данный тип, является поле [backgroundColor](components.Scene#backgroundcolor), корневого объекта сцены ([Scene](components.Scene)).
-_____________________________________________
+![Color property editor field](img/field-color.jpg)
+
+Fields of this type are a color selection button. Pressing it opens the system color selection dialog. An example of a field of this type is the [backgroundColor](components.Scene#backgroundcolor) field of the root scene object ([Scene](components.Scene)).
+
+---
+
 ##### 'btn'
-*Кнопка*
 
-![поле Редактора свойств "кнопка"](img/field-btn.jpg)
+_Button_
 
-Поле данного типа представляет из себя кнопку, при нажатии которой производится некоторая быстрая операция с выделенным объектом сцены, либо открывается дополнительное окно. Примером такой кнопки является поле [timeline](components.MovieClip#timeline), объекта [MovieClip](components.MovieClip), открывающая окно [Timeline](editor.Timeline)
-_____________________________________________
+![Button property editor field](img/field-btn.jpg)
+
+A field of this type is a button that, when pressed, performs a quick operation with the selected scene object or opens an additional window. An example of such a button is the [timeline](components.MovieClip#timeline) field of the [MovieClip](components.MovieClip) object, which opens the [Timeline](editor.Timeline) window.
+
+---
+
 ##### 'select'
-*Выпадающий список*
 
-![поле Редактора "выпадающий список"](img/field-select.jpg)
+_Dropdown list_
 
-Поле данного типа представляет из себя кнопку, открывающую выпадающий список допустимых значений:
+![Dropdown list property editor field](img/field-select.jpg)
 
-![раскрытое поле Редактора "выпадающий список"](img/field-select-open.jpg)
+A field of this type is a button that opens a dropdown list of allowable values:
 
-Количество значений, отображаемых в списке ограничено двадцатью. В случае, если необходимое вам значение не входит в список, воспользуйтесь полем поиска, в верхней части списка.
+![Expanded dropdown list property editor field](img/field-select-open.jpg)
 
-В большинстве случаев, верхняя позиция списка является пустой, и служит для очистки значения. Иногда это поле имеет название (none, empty, - - -), a иногда не содержит текста, но все равно доступно для выбора. Вид пустого поля зависит от конкретного редактируемого свойства.
+The number of values displayed in the list is limited to twenty. If the value you need is not in the list, use the search field at the top of the list.
 
-Примером поля "выпадающий список" является поле [image](components.Sprite#image), объекта [Sprite](components.Sprite).
-_____________________________________________
+In most cases, the top position of the list is empty and serves to clear the value. Sometimes this field has a name (none, empty, - - -), and sometimes it contains no text but is still selectable. The appearance of the empty field depends on the specific editable property.
+
+An example of a "dropdown list" field is the [image](components.Sprite#image) field of the [Sprite](components.Sprite) object.
+
+---
+
 ##### 'splitter'
-*Разделитель*
 
-![поле Редактора "разделитель"](img/field-splitter.jpg)
+_Splitter_
 
-Поле данного типа является заголовком группы, объединяющей несколько полей. При клике на такой заголовок группа сворачивается, либо разворачивается. Данное поле служит для удобства, и не отвечает за значение какого-либо поля.
+![Splitter property editor field](img/field-splitter.jpg)
 
-_____________________________________________
+A field of this type is a group header that combines several fields. Clicking on such a header collapses or expands the group. This field is for convenience and does not account for the value of any field.
+
+---
+
 ##### 'call'
-*Callback Редактор*
 
-![поле Редактора "Callback"](img/field-call.jpg)
+_Callback Editor_
 
-Поле данного типа имеет текстовое значение, и хранит путь к *javascript* функции, которая будет вызвана при наступлении некоторого события в компоненте.
+![Callback property editor field](img/field-call.jpg)
 
-В поле имеется кнопка многоточия '...', открывающая окно "редактор пути":
+A field of this type has a text value and stores the path to a _javascript_ function that will be called when a certain event occurs in the component.
 
-![Редактор пути"](img/path-editor.jpg)
+The field has an ellipsis button '...', which opens the "path editor" window:
 
-В данном окне отображается список доступных функций и объектов, которые могут содержать в себе функции. Редактор путей напоминает своей работой окно перемещения по папкам диска, стартовой "папкой" которого, является объект [game](Game), чьи функции и свойства описаны в [описании модуля game](Game). Перемещаясь по папкам, нам необходимо выбрать "файл" - функцию, которая должна быть вызвана при наступлении события в компоненте.
+![Path editor"](img/path-editor.jpg)
 
-Верхний пункт списка в виде стрелки '↰', является кнопкой возврата на уровень выше (возврат в "родительскую папку" текущего пути).
+This window displays a list of available functions and objects that may contain functions. The path editor works similarly to a disk folder navigation window, with the starting "folder" being the [game](Game) object, whose functions and properties are described in the [game module description](Game). Navigating through the folders, we need to select a "file" - the function that should be called when an event occurs in the component.
 
-В окне имеется поле поиска "Search", для быстрого поиска нужного значения в списке. Поиск осуществляется только на текущем уровне и не находит функции вложенные в объекты ("подпапки").
+The top item in the list, in the form of an arrow '↰', is a button to return to the previous level (return to the "parent folder" of the current path).
 
-В заголовке окна отображается текущий путь. Под заголовком располагается зеленая кнопка "применить" ✔. При нажатии этой кнопки окно редактора закрывается и текущий выбранный путь присваивается свойству. При клике за пределами диалога - диалог закрывается, и редактирование отменяется.
+The window has a "Search" field for quickly finding the desired value in the list. The search is performed only at the current level and does not find functions nested in objects ("subfolders").
 
-Если выбранная функция требует указания параметров, то может быть либо отображен дополнительный диалог, для выбора допустимого параметра, либо в конец пути будет добавлен символ отделения параметров **`**, после которого можно впечатать значение параметра вручную в текстовое поле. Если параметров указывается более одного, то их следует отделять запятой. Параметры, состоящие из цифр знака минуса и точки, при вызове функции преобразуются в *Number*. В качестве Boolean значений лучше указывать 1 и 0 либо 1 и пустое значение, так как если впечатать 'false', этот параметр будет передан как текстовая строка, и будет считаться истинным.
+The window header displays the current path. Below the header is a green "apply" button ✔. Pressing this button closes the editor window and assigns the current selected path to the property. Clicking outside the dialog closes the dialog and cancels the editing.
 
-Когда сцена запущена на выполнение, поля описываемого типа имеют кнопку "точки останова" с иконкой красного квадрата "■". Клик по этой кнопке активирует точку остонова, которая сработает при вызове данного события у данного объекта. Выполнение *javascript* будет остановлено, перед началом парсинга пути, что позволит по-шагово отследить путь выбора функции и ее вызов, через пошаговый отладчик *javascript*. Такие точки останова активны только в пределах текущего запуска сцены.
-_____________________________________________
+If the selected function requires specifying parameters, either an additional dialog may be displayed to select an allowable parameter, or a parameter separator symbol **`** will be added to the end of the path, after which you can manually enter the parameter value in the text field. If more than one parameter is specified, they should be separated by commas. Parameters consisting of numbers, minus signs, and dots are converted to _Number_ when the function is called. For Boolean values, it is better to specify 1 and 0 or 1 and an empty value, as entering 'false' will pass this parameter as a text string and will be considered true.
+
+When the scene is running, fields of the described type have a "breakpoint" button with a red square icon "■". Clicking this button activates a breakpoint that will trigger when this event is called on this object. _javascript_ execution will be paused before parsing the path, allowing step-by-step tracking of the function selection path and its call through the _javascript_ step debugger. Such breakpoints are only active within the current scene run.
+
+---
+
 ##### 'data-path'
-*Data-path Редактор*
 
-Поле данного типа имеет текстовое значение, и хранит путь к *javascript* переменной, значение которой будет использоваться в компоненте как источник данных.
+_Data-path Editor_
 
-В поле имеется кнопка многоточия '...', открывающая окно "редактор пути", подробно описанный выше, в поле [Callback редактор](editor.Properties#call). Два этих поля имеют похожий функционал, с той разницей, что *Callback Редактор* указывает путь к функции - колбеку, а *Data-path Редактор* к объекту или переменной.
+A field of this type has a text value and stores the path to a _javascript_ variable, the value of which will be used in the component as a data source.
 
-В случае, если путь, заданный в *Data-path Редакторе* указывает на функцию, то компонентом будет использоваться значение, возвращаемое при вызове данной функции. При этом в такую функцию можно передать параметры, указанные в конце пути после знака **`**. Синтаксис указания параметров совпадает с синтаксисом параметров [Callback Редактора](editor.Properties#call).
-_____________________________________________
+The field has an ellipsis button '...', which opens the "path editor" window, described in detail above, in the [Callback Editor](editor.Properties#call) field. These two fields have similar functionality, with the difference that the _Callback Editor_ specifies the path to a function - a callback, and the _Data-path Editor_ to an object or variable.
+
+If the path specified in the _Data-path Editor_ points to a function, the component will use the value returned when this function is called. In this case, parameters can be passed to such a function, specified at the end of the path after the **`** sign. The parameter syntax matches the parameter syntax of the [Callback Editor](editor.Properties#call).
+
+---
+
 ##### 'ref'
-*Ссылка*
 
-![поле Редактора "ссылка"](img/field-ref.jpg)
+_Reference_
 
-Поле данного типа является не редактируемым. Оно служит для вспомогательного отображения значения поля, и для автоматической очистки данного поля при повторном использовании объекта (см. [Пулинг экранных объектов](Custom-Components#pool).
+![Reference property editor field](img/field-ref.jpg)
 
-Во время работы игры, поля данного типа могу иметь значения разного типа, но в основном, они являются ссылками на экранные объекты. При клике по значению такого поля происходит выделение объекта, на который данное поле ссылается, либо значение поля отображается в виде текстового сообщения, если значение не является экранным объектом.
+A field of this type is non-editable. It serves to display the field value and to automatically clear this field when the object is reused (see [Pooling screen objects](Custom-Components#pool).
 
-Примером поля "Ссылка" является поле **_container**, объекта [Spawner](components.Spawner). В то время как путь к контейнеру указывается в редактируемом поле [container](components.Spawner#container), ссылка на сам контейнер кешируется при запуске игры в ссылочном поле **_container**, для быстрого доступа к нему при спавне объектов.
+During the game, fields of this type can have values of different types, but mostly they are references to screen objects. Clicking on the value of such a field selects the object to which this field refers, or the field value is displayed as a text message if the value is not a screen object.
+
+An example of a "Reference" field is the **\_container** field of the [Spawner](components.Spawner) object. While the path to the container is specified in the editable [container](components.Spawner#container) field, the reference to the container itself is cached at game startup in the reference field **\_container** for quick access to it when spawning objects.
 
 <a id="change-type" class="anchor" href="#change-type" aria-hidden="true"></a>
-Присвоение типа выделенному объекту
-----------------------------------------
-В самой верхней части редактора свойств указан тип текущего выделенного компонента, рядом с которым расположена кнопка смены типа '...'. При нажатии этой кнопки откроется список всех имеющихся типов. при этом для сцены будут отображены типы сцен.
-При смене типа объекта, значения полей, присутствующих в старом типе но отсутствующих в новом выбранном типе будут потеряны, а поля отсутствующие в исходном типе но присутствующие в новом выбранном типе примут значения по умолчанию. Новый тип будет присвоен всем выделенным объектам на сцене. Смена типа может быть отменена нажатием клавиш (Ctrl + Z), как и любая операция, производимая со сценой.
+Assigning a Type to the Selected Object
 
-[<- Предыдущая страница](editor.SceneTree)
-[Следующая страница ->](editor.Classes)
+---
 
-Связанные темы:
-----------------------------
-[Добавление своих редактируемых полей](Fields-Overview)
+At the very top of the properties editor, the type of the currently selected component is indicated, next to which is the type change button '...'. Pressing this button opens a list of all available types, and scene types will be displayed for the scene.
+When changing the type of an object, the values of fields present in the old type but absent in the newly selected type will be lost, and fields absent in the original type but present in the newly selected type will take default values. The new type will be assigned to all selected objects in the scene. The type change can be undone by pressing (Ctrl + Z), like any operation performed with the scene.
 
-[Интерфейс игрового редактора](editor.Overview)
+[<- Previous page](editor.SceneTree.md)
+[Next page ->](editor.Classes.md)
+
+## Related topics:
+
+[Adding your own editable fields](Fields-Overview)
+
+[Game editor interface](editor.Overview)
+
+```
+
+```

@@ -1,63 +1,68 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/timer.png) Delay
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/timer.png) Delay
 
+**Delay** - a component similar to the _javascript_ function [setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout), which is used for a one-time function call with a specified delay. _Delay_ is not available for adding to the scene through the scene editor and is only used from _javascript_ by calling the static method [Delay.delay()](#delay).
 
-**Delay** - компонент, аналог *javascript* функции [setTimeouthttps://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout, который служит для однократного вызова функции с заданной задержкой. *Delay* не доступен для добавления на сцену через редактор сцен, и используется только из *javascript* вызовом статического метода [Delay.delay()](#delay).
+> Why should the _Delay.delay()_ method be used in game logic instead of the standard _setTimeout()_ for javascript? A timer created through _Delay.delay()_ is automatically linked to the current scene, and if the player closes the scene and returns to the main menu of the game, or a modal dialog appears on the screen, the timer will be paused until the player returns to the scene where the timer was created. If the scene or object to which the timer is linked is destroyed, the timer will be automatically canceled. This helps avoid a large number of errors during game development. Additionally, in the game editor, the game can be paused for debugging purposes. All timers created at this moment are displayed in the scene tree, and the current time of each timer can be edited in the properties editor.
 
-> Почему в игровой логике следует использовать метод *Delay.delay()* вместо стандартного для javascript *setTimeout()*? Счетчик созданный через *Delay.delay()* автоматически привязывается к текущей сцене, и если игрок закроет сцену и выйдет в главное меню игры, или на экране появится модальный диалог, счетчик будет приостановлен до возвращения игрока в сцену, в которой счетчик создан. Если сцена или объект, к которому счетчик привязан уничтожается - то счетчик будет отменен автоматически. Это позволяет избежать большого количества ошибок при разработке игры. В дополнение, в игровом редакторе, игра может быть поставлена на паузу в целях отладки. Все созданные на данный момент счетчики отображаются в дереве сцены, и текущее время каждого счетчика может быть отредактировано в редакторе свойств.
+For game events occurring with a certain delay, it is not necessary to use _javascript_ and _Delay_. You can use the [MovieClip](components.MovieClip) component and place keyframes on its timeline to call the necessary methods at the right time.
 
-Для игровых событий, наступающих с определенной задержкой не обязательно использовать *javascript* и *Delay*. Можно воспользоваться компонентом [MovieClip](components.MovieClip) и расположить на его таймлайне ключевые кадры с вызовом нужных методов в нужное время.
-
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### delay
-Тип: [Number](Fields-Overview#Number)
 
-В данном поле хранится задержка в кадрах (60 кадров равно одной секунде) оставшаяся до срабатывания счетчика.
+Type: [Number](Fields-Overview#Number)
 
-------------------------
+This field stores the delay in frames (60 frames equal one second) remaining until the timer triggers.
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 ##### Delay.delay (callback : Function, delayFrames : Number, container : DisplayObject = game.currentContainer)
-**Возвращаемый тип:** [Delay]
 
-Создает привязанный к сцене счетчик, по истечению которого будет вызвана функция, переданная в параметре **callback**.
+**Return type:** [Delay]
 
-Параметр **delayFrames** - определяет длительность задержки в кадрах (60 кадров равно одной секунде) по истечению которой сработает счетчик.
+Creates a scene-bound timer, upon expiration of which the function passed in the **callback** parameter will be called.
 
-Параметром **container** можно задать экранный объект, к которому будет привязан созданный счетчик в качестве дочернего объекта. Если оставить этот параметр пустым, то созданный счетчик будет привязан к [game.currentContainer](Game#currentcontainer--displayobject).
+The **delayFrames** parameter determines the duration of the delay in frames (60 frames equal one second) after which the timer will trigger.
+
+The **container** parameter can specify the screen object to which the created timer will be linked as a child object. If this parameter is left empty, the created timer will be linked to [game.currentContainer](Game#currentcontainer--displayobject).
 
 ```javascript
-	import Delay from "thing-editor/js/engine/components/delay";
+import Delay from "thing-editor/js/engine/components/delay";
 
-	function callback() {
-		console.log("Half of second has past.")
-	}
+function callback() {
+  console.log("Half of second has past.");
+}
 
-	let d = Delay.delay(callback, 30); //30 frames (half of second) delay
+let d = Delay.delay(callback, 30); //30 frames (half of second) delay
 
-	d.remove(); // to cancel delay.
+d.remove(); // to cancel delay.
 ```
-_____________________________________________
+
+---
+
 #### remove()
 
-Данный метод унаследован, и может быть использован для досрочной отмены задержки и удаления *Delay* объекта со сцены.
-_____________________________________________
+This inherited method can be used for early cancellation of the delay and removal of the _Delay_ object from the scene.
+
+---
+
 #### skip()
 
-Немедленное выполнение обработчика *callback* и удаление *Delay* объекта со сцены.
+Immediate execution of the _callback_ handler and removal of the _Delay_ object from the scene.
 
+[<- Previous page](components.SceneLinkedPromise.md)
+[Next page ->](components.BitmapText.md)
 
-[<- Предыдущая страница](components.SceneLinkedPromise)
-[Следующая страница ->](components.BitmapText)
+## Related topics:
 
-Связанные темы:
-----------------------------
 [SceneLinkedPromise](components.SceneLinkedPromise)
 
-[HTTP запросы SceneLinkedRequest](components.SceneLinkedRequest)
+[HTTP requests SceneLinkedRequest](components.SceneLinkedRequest)
 
-[Общая информация для Javascript разработчика](Development-Basics)
+[General information for Javascript developers](Development-Basics)
+
+```
+
+```

@@ -1,31 +1,37 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/click-outside.png) ClickOutsideTrigger
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/click-outside.png) ClickOutsideTrigger
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**ClickOutsideTrigger** - компонент, который позволяет отследить нажатие за пределами контейнера. Этот компонент полезен для автоматического сворачивания выдвигающихся панелей интерфейса, скрытия подсказок. Достаточно обернуть объект, клик за пределами которого нужно отследить в этот компонент.
+**ClickOutsideTrigger** - a component that allows tracking clicks outside the container. This component is useful for automatically collapsing interface panels, hiding tooltips. Simply wrap the object, outside of which you need to track clicks, in this component.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### onClickOutside
-Тип: [call](Fields-Overview#call)
 
-Текстовое поле определяющее путь к методу, который будет вызван при клике за пределами данного контейнера. Подробнее см. [Callback редактор](editor.Properties#call)
-Чаще всего указывает на метод [hide](components.Trigger#hide) объекта [Trigger](components.Trigger)
-_____________________________________________
+Type: [call](Fields-Overview#call)
+
+A text field defining the path to the method that will be called when clicking outside this container. See more in [Callback editor](editor.Properties#call)
+Most often points to the [hide](components.Trigger#hide) method of the [Trigger](components.Trigger) object.
+
+---
+
 #### additionalContainers
-Тип: [Number](Fields-Overview#Number)
 
-Список дополнительных контейнеров, не являющихся дочерними контейнерами экземпляра **ClickOutsideTrigger**, клик по которым будет считаться внутренним, и не вызывать срабатывания [onClickOutside](#onClickOutside) события. Значения данного поля представляет из себя одну, или множество записей, в формате [data-path редактора](Fields-Overview#data-path), разделенных запятой.
+Type: [Number](Fields-Overview#Number)
 
-[<- Предыдущая страница](components.ScrollLayer)
-[Следующая страница ->](components.PrefabReference)
+A list of additional containers that are not child containers of the **ClickOutsideTrigger** instance, clicking on which will be considered internal and will not trigger the [onClickOutside](#onClickOutside) event. The values of this field represent one or multiple entries in the [data-path editor](Fields-Overview#data-path) format, separated by commas.
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+[<- Previous page](components.ScrollLayer.md)
+[Next page ->](components.PrefabReference.md)
 
-[Callback редактор](editor.Properties#call)
+## Related topics:
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
+
+[Callback editor](editor.Properties#call)
+
+[Components](Components-Overview)
+
+```
+
+```

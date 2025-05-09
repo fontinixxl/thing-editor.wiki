@@ -1,19 +1,18 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/promise.png) SceneLinkedPromise
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/promise.png) SceneLinkedPromise
 
-> Ожидается, что разработчик владеет знаниями о *javascript* [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), перед прочтением данного раздела.
+> It is expected that the developer has knowledge of _javascript_ [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) before reading this section.
 
-**SceneLinkedPromise** - компонент, аналог *javascript* [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), который используется как интерфейс для асинхронных операций. *SceneLinkedPromise* не доступен для добавления на сцену через редактор сцен, и используется только из *javascript* вызовом статического метода [SceneLinkedPromise.promise()](components.SceneLinkedPromise#scenelinkedpromisepromiseexecutor--function-owner--displayobject--gamecurrentcontainer).
+**SceneLinkedPromise** - a component similar to _javascript_ [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), which is used as an interface for asynchronous operations. _SceneLinkedPromise_ is not available for adding to the scene through the scene editor and is used only from _javascript_ by calling the static method [SceneLinkedPromise.promise()](components.SceneLinkedPromise#scenelinkedpromisepromiseexecutor--function-owner--displayobject--gamecurrentcontainer).
 
-> **Почему в игровой логике следует использовать *SceneLinkedPromise* вместо стандартного для javascript [Promise()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)?** Promise, созданный через *SceneLinkedPromise.promise()*, автоматически привязывается к текущей сцене, и если игрок закроет сцену и выйдет в главное меню игры, или на экране появится модальный диалог, Promise будет приостановлен, до возвращения игрока в сцену, в которой Promise был создан. В дополнение, в игровом редакторе, игра может быть поставлена на паузу в целях отладки. Если сцена или объект, к которому Promise привязан, уничтожается - то Promise будет отменен автоматически, при этом, только finally обработчики будут вызваны. Это позволяет избежать большого количества ошибок при разработке. Более того, SceneLinkedPromise облегчает отладку ошибок, происходящих внутри обработчиков, так как не перехватывает исключения при запуске игры в редакторе и в отладочном билде.
+> **Why should _SceneLinkedPromise_ be used in game logic instead of the standard javascript [Promise()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)?** A Promise created through _SceneLinkedPromise.promise()_ is automatically linked to the current scene, and if the player closes the scene and returns to the main menu of the game, or a modal dialog appears on the screen, the Promise will be paused until the player returns to the scene where the Promise was created. Additionally, in the game editor, the game can be paused for debugging purposes. If the scene or object to which the Promise is linked is destroyed, the Promise will be automatically canceled, and only the finally handlers will be called. This helps avoid a large number of errors during development. Moreover, SceneLinkedPromise facilitates debugging errors occurring inside handlers, as it does not catch exceptions when running the game in the editor and in the debug build.
 
-Методы:
-------------------------
+## Methods:
 
 #### SceneLinkedPromise.promise(executor : Function, owner : DisplayObject = game.currentContainer)
-**Возвращаемый тип:** SceneLinkedPromise
 
-Данный метод создает новый SceneLinkedPromise, привязанный к объекту сцены, переданному в качестве параметра **owner**. В параметр **executor** должна быть передана функция, принимающая два колбека resolve и reject, аналогично стандартному *Promise*.
+**Return type:** SceneLinkedPromise
+
+This method creates a new SceneLinkedPromise, linked to the scene object passed as the **owner** parameter. The **executor** parameter should be a function that takes two callbacks, resolve and reject, similar to the standard _Promise_.
 
 ```javascript
 	import SceneLinkedPromise from "thing-editor/js/engine/components/scene-linked-request.js";
@@ -29,43 +28,51 @@
 	});
 	promise1.then((value) {
 		console.log(value);
-		// ожидаемый вывод: "foo"
+		// expected output: "foo"
 	});
 	promise1.catch((err) {
 		console.log(err);
-		// ожидаемый вывод: "error"
+		// expected output: "error"
 	});
 	promise1.finally(() {
-		// SceneLinkedPromise был завершен, либо удален со сцены до того как он был завершен.
+		// SceneLinkedPromise was finished or removed from the scene before it was finished.
 		console.log('Promise finished or removed from scene before it was finished.');
 	});
 ```
 
-Фактически, разрешение Promise происходит внутри метода [update](Custom-Components#update), компонента *SceneLinkedPromise*. Это автоматически приостанавливает Promise, в случае, если сцена, к которой Promise привязано, в данный момент не активна.
+In fact, the resolution of the Promise occurs inside the [update](Custom-Components#update) method of the _SceneLinkedPromise_ component. This automatically pauses the Promise if the scene to which the Promise is linked is currently inactive.
 
-Если *SceneLinkedPromise.promise* метод вызван из [onShow](Custom-Components#onshow) метода сцены, и в качестве **owner** указан объект [game.currentFader](Game#currentfader--displayobject), то созданный Promise будет привязан к фейдеру, и сцена не начнет отображаться до тех пор, пока Promise не будет разрешен.
+If the _SceneLinkedPromise.promise_ method is called from the scene's [onShow](Custom-Components#onshow) method, and the **owner** is specified as the [game.currentFader](Game#currentfader--displayobject) object, then the created Promise will be linked to the fader, and the scene will not start displaying until the Promise is resolved.
 
-______________________________________________
+---
 
 #### SceneLinkedPromise.all(array : Array\<SceneLinkedPromise\>)
-**Возвращаемый тип:** SceneLinkedPromise
 
-Метод работает аналогично стандартному методу javascript [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)
-______________________________________________
-#### SceneLinkedPromise.resolve(value : *)
-**Возвращаемый тип:** SceneLinkedPromise
+**Return type:** SceneLinkedPromise
 
-Метод работает аналогично стандартному методу javascript [Promise.resolve](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve)
-______________________________________________
+The method works similarly to the standard javascript method [Promise.all](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)
 
+---
 
-[<- Предыдущая страница](components.SceneLinkedRequest)
-[Следующая страница ->](components.Delay)
+#### SceneLinkedPromise.resolve(value : \*)
 
-Связанные темы:
-----------------------------
-[Привязанный ко времени сцены игровой таймаут (Delay)](components.Delay)
+**Return type:** SceneLinkedPromise
 
-[Компоненты](Components-Overview)
+The method works similarly to the standard javascript method [Promise.resolve](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve)
 
-[Редактируемые поля](Fields-Overview)
+---
+
+[<- Previous page](components.SceneLinkedRequest.md)
+[Next page ->](components.Delay.md)
+
+## Related topics:
+
+[Scene-timed game timeout (Delay)](components.Delay)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```

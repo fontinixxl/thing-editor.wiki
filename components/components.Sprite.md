@@ -1,70 +1,80 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/sprite.png) Sprite
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/sprite.png) Sprite
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**Sprite** - видимый на игровом экране статический объект (картинка). Sprite - это класс, напрямую взятый из [pixi.js](https://pixijs.download/dev/docs/PIXI.Sprite.html)
+**Sprite** - a static object (image) visible on the game screen. Sprite is a class directly taken from [pixi.js](https://pixijs.download/dev/docs/PIXI.Sprite.html)
 
-Thing-Editor расширяет стандартный pixi Sprite несколькими свойствами, для его совместимости с редактором свойств.
+Thing-Editor extends the standard pixi Sprite with several properties for its compatibility with the property editor.
 
-По умолчанию, опорная точка (pivot) спрайта находится в левом верхнем углу. Для того чтобы переместить опорную точку используйте его редактируемые свойства pivot.x, pivot.y, унаследованные от Container.
+By default, the pivot point of the sprite is located at the top left corner. To move the pivot point, use its editable properties pivot.x, pivot.y, inherited from Container.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### image
-Тип: [String](Fields-Overview#String)
 
-Название изображения, вид которого примет данный спрайт. В редакторе свойств это поле выглядит в виде выпадающего списка [Подробнее](editor.Properties#select), в котором находятся все изображения из папки `img`. В коде это свойство принимает строковое значение, которое является путем к файлу изображения, начиная от папки '/img/' проекта.
+Type: [String](Fields-Overview#String)
 
-Значение EMPTY, является пустым, при его выборе спрайт становится невидимым. Значение WHITE, соответствует встроенной в PIXI системной текстуре, представляющей из себя белый квадрат размером 16 х 16 пикселей, которая очень часто бывает полезной при создании сплошных заливок.
+The name of the image that this sprite will take the appearance of. In the property editor, this field appears as a dropdown list [More details](editor.Properties#select), which contains all images from the `img` folder. In the code, this property takes a string value, which is the path to the image file, starting from the project's '/img/' folder.
 
-В редакторе, для каждого вновь созданного спрайта или любого унаследованного от него компонента, полю *image* автоматически присваивается значение поля [icon](ProjectSettings#icon--string) (если icon ссылается на изображение в папке *img/*) из файла настроек проекта. Подробнее см. [настройки проекта](ProjectSettings). Это гарантирует что спрайт будет видимым сразу после добавления на сцену. Однако, для вновь созданного [Button](components.Button) этому полю присваивается значение 'ui/button.png', если такое изображение присутствует по пути /img/ui/button.png.
-_____________________________________________
+The EMPTY value is empty, and when selected, the sprite becomes invisible. The WHITE value corresponds to a built-in PIXI system texture, representing a white square of 16 x 16 pixels, which is often useful for creating solid fills.
+
+In the editor, for each newly created sprite or any component inherited from it, the _image_ field is automatically assigned the value of the [icon](ProjectSettings#icon--string) field (if the icon refers to an image in the _img/_ folder) from the project settings file. See more [project settings](ProjectSettings). This ensures that the sprite will be visible immediately after being added to the scene. However, for a newly created [Button](components.Button), this field is assigned the value 'ui/button.png', if such an image is present at the path /img/ui/button.png.
+
+---
 
 #### tint
-Тип: [Number](Fields-Overview#Number)
 
-Свойство [pixi.js спрайта](https://pixijs.download/dev/docs/PIXI.Sprite.html#tint), отвечающее за его цветокоррекцию. В редакторе свойств это значение отображается в шестнадцатеричном виде. Поле имеет Number тип, поэтому, добавлять знак # в начале этого поля не нужно.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
 
+The [pixi.js sprite](https://pixijs.download/dev/docs/PIXI.Sprite.html#tint) property responsible for its color correction. In the property editor, this value is displayed in hexadecimal form. The field has a Number type, so adding a # sign at the beginning of this field is not necessary.
+
+---
 
 #### tintR
-Тип: [Number](Fields-Overview#Number)
 
-свойство добавленное в Thing-Editor для управления частью **tint** отвечающей за красный (Red) цвет. Значение 255 - значение по умолчанию. 0 - полностью отключает красный цвет в спрайте. Это свойство доступно из javascript. Данное свойство помечено как *notSeriazable*, и его значение не сохраняется в файл, так как значение уже сохраняется внутри **tint** поля.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
 
+A property added in Thing-Editor to control the **tint** part responsible for the red (Red) color. The value 255 is the default value. 0 completely disables the red color in the sprite. This property is accessible from javascript. This property is marked as _notSeriazable_, and its value is not saved to a file, as the value is already saved inside the **tint** field.
+
+---
 
 #### tintG
-Тип: [Number](Fields-Overview#Number)
 
-свойство добавленное в Thing-Editor для управления частью **tint** отвечающей за зеленый (Green) цвет. Значение 255 - значение по умолчанию. 0 - полностью отключает зеленый цвет в спрайте. Это свойство доступно из javascript. Данное свойство помечено как *notSeriazable*, и его значение не сохраняется в файл, так как значение уже сохраняется внутри **tint** поля.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
 
+A property added in Thing-Editor to control the **tint** part responsible for the green (Green) color. The value 255 is the default value. 0 completely disables the green color in the sprite. This property is accessible from javascript. This property is marked as _notSeriazable_, and its value is not saved to a file, as the value is already saved inside the **tint** field.
+
+---
 
 #### tintB
-Тип: [Number](Fields-Overview#Number)
 
-свойство добавленное в Thing-Editor для управления частью **tint** отвечающей за синий (Blue) цвет. Значение 255 - значение по умолчанию. 0 - полностью отключает синий цвет в спрайте. Это свойство доступно из javascript. Данное свойство помечено как *notSeriazable*, и его значение не сохраняется в файл, так как значение уже сохраняется внутри **tint** поля.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+A property added in Thing-Editor to control the **tint** part responsible for the blue (Blue) color. The value 255 is the default value. 0 completely disables the blue color in the sprite. This property is accessible from javascript. This property is marked as _notSeriazable_, and its value is not saved to a file, as the value is already saved inside the **tint** field.
+
+---
 
 #### blendMode
-Тип: [String](Fields-Overview#String)
 
-Свойство [pixi.js спрайта](https://pixijs.download/dev/docs/PIXI.Sprite.html#blendMode), отвечающее за режим смешивания для данного спрайта. В редакторе свойств данное поле выглядит как выпадающий список со множеством режимов, однако, на момент написания данной документации WebGL поддерживает только NORMAL, ADD, MULTIPLY и SCREEN.
+Type: [String](Fields-Overview#String)
 
-[<- Предыдущая страница](components.Container)
-[Следующая страница ->](components.DSprite)
+The [pixi.js sprite](https://pixijs.download/dev/docs/PIXI.Sprite.html#blendMode) property responsible for the blending mode for this sprite. In the property editor, this field appears as a dropdown list with multiple modes, however, at the time of writing this documentation, WebGL only supports NORMAL, ADD, MULTIPLY, and SCREEN.
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+[<- Previous page](components.Container.md)
+[Next page ->](components.DSprite.md)
 
-[Окно текстур](Components-Overview)
+## Related topics:
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
 
-[Редактируемые поля](Fields-Overview)
+[Texture window](Components-Overview)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
 
 [PIXI.Sprite](https://pixijs.download/dev/docs/PIXI.Sprite.html)
+
+```
+
+```

@@ -1,91 +1,123 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/spawner.png) Spawner
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/spawner.png) Spawner
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container) and includes all its properties.
 
-**Spawner** - компонент, непрерывно создающий экземпляры [префаба](Development-Basics#prefab) и добавляющий их в заданный контейнер. Самое распространенное применение - источник частиц. Однако может использоваться для генерации пуль при выстреле или спавна врагов.
+**Spawner** is a component that continuously creates instances of a [prefab](Development-Basics#prefab) and adds them to a specified container. The most common use is as a particle source. However, it can be used to generate bullets when shooting or spawn enemies.
 
-> Если сам спавнер или любой из его родителей имеет *visible* равное *false*, то генерация частиц отключается.
+> If the spawner itself or any of its parents has _visible_ set to _false_, particle generation is disabled.
 
-Редактируемые свойства:
-------------------------
- 
+## Editable properties:
+
 #### prefabToSpawn
-Тип: [String](Fields-Overview#String)
 
-Указывает имя [префаба](Development-Basics#prefab), который будет спавниться на сцену. В редакторе свойств поле представляет из себя выпадающий список, с перечислением всех префабов в библиотеке.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Specifies the name of the [prefab](Development-Basics#prefab) that will be spawned on the scene. In the property editor, the field is a dropdown list enumerating all prefabs in the library.
+
+---
+
 #### enabled
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Данное поле отключает спавн объектов.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+This field disables the spawning of objects.
+
+---
+
 #### delay
-Тип: [Number](Fields-Overview#Number)
 
-Задает начальную задержку в кадрах (60 кадров равно одной секунде), на время которой отключается спавн объектов. Если поле [enabled](#enabled) установлено в *false*, то обратный отсчет задержки останавливается.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the initial delay in frames (60 frames equal one second), during which object spawning is disabled. If the [enabled](#enabled) field is set to _false_, the delay countdown stops.
+
+---
+
 #### interval
-Тип: [Number](Fields-Overview#Number)
 
-Задает задержку в кадрах (60 кадров равно одной секунде), между спавном объектов.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the delay in frames (60 frames equal one second) between object spawns.
+
+---
+
 #### intervalRandom
-Тип: [Number](Fields-Overview#Number)
 
-Задает максимальное значение случайной задержки между спавном объектов, которая приплюсовывается к фиксированной задержке [interval](#interval).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the maximum value of random delay between object spawns, which is added to the fixed delay [interval](#interval).
+
+---
+
 #### speed
-Тип: [Number](Fields-Overview#Number)
 
-Задает скорость, которая будет присвоена полям xSpeed, ySpeed сгенерированного объекта, с учетом текущего направления Spawner'а.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the speed that will be assigned to the xSpeed, ySpeed fields of the generated object, taking into account the current direction of the Spawner.
+
+---
+
 #### speedRandom
-Тип: [Number](Fields-Overview#Number)
 
-Задает максимальное значение случайного разброса скорости. Случайный разброс скорости приплюсовывается к фиксированной скорости [speed](#speed).
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Sets the maximum value of random speed variation. Random speed variation is added to the fixed speed [speed](#speed).
+
+---
+
 #### applyRotation
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Если эта опция триггера включена, то сгенерированному объекту устанавливается *rotation* по направлению присвоенной ему скорости.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+If this trigger option is enabled, the generated object is assigned _rotation_ in the direction of its assigned speed.
+
+---
+
 #### container
-Тип: [data-path](Fields-Overview#data-path)
 
-Текстовый путь, указывающий на контейнер, в который будут добавляться, спавнящиеся объекты.  Подробнее о путях к объектам: [Data-Path редактор](editor.Properties#data-path)
-Если контейнер не указан, то объекты будут спавниться в текущую сцену, или текущий модальный элемент.
+Type: [data-path](Fields-Overview#data-path)
 
-> Важно отметить: большое количество частиц спавнящихся в корень сцены, это может вызвать подвисания при отрисовке дерева сцены в редакторе.
+Text path indicating the container to which the spawned objects will be added. More about object paths: [Data-Path editor](editor.Properties#data-path)
+If no container is specified, objects will be spawned in the current scene or the current modal element.
 
-------------------------
+> It is important to note: a large number of particles spawning in the root of the scene can cause lags when rendering the scene tree in the editor.
 
-Методы:
-------------------------
+---
+
+## Methods:
 
 #### enable ()
 
-Устанавливает поле [enabled](#enabled) в *true*.
-______________________________________________
+Sets the [enabled](#enabled) field to _true_.
+
+---
+
 #### disable ()
 
-Устанавливает поле [enabled](#enabled) в *false*.
-______________________________________________
+Sets the [enabled](#enabled) field to _false_.
+
+---
+
 #### spawn ()
 
-Вызывает спавн отдельного объекта в соответствии с настройками спавнера.
-______________________________________________
+Triggers the spawn of a single object according to the spawner settings.
+
+---
+
 #### setSpeed (speed: Number)
 
-Устанавливает новое значение параметру [speed](#speed). Данный метод предназначен для управления скоростью частиц из [MovieClip](components.MovieClip) анимаций.
+Sets a new value for the [speed](#speed) parameter. This method is intended for controlling particle speed from [MovieClip](components.MovieClip) animations.
 
-[<- Предыдущая страница](components.Fill)
-[Следующая страница ->](components.SpawnerRing)
+[<- Previous page](components.Fill.md)
+[Next page ->](components.SpawnerRing.md)
 
-Связанные темы:
-----------------------------
-[Библиотека префабов](editor.Prefabs)
+## Related topics:
 
-[Свойства, унаследованные от Container](components.Container#name)
+[Prefab Library](editor.Prefabs)
 
-[Компоненты](Components-Overview)
+[Properties inherited from Container](components.Container#name)
+
+[Components](Components-Overview)
+
+```
+
+```

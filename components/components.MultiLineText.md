@@ -1,52 +1,66 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/multiline-text.png) MultiLineText
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/multiline-text.png) MultiLineText
 
-Наследуется от [Text](components.Text), и включает в себя все его свойства.
+Inherits from [Text](components.Text), and includes all its properties.
 
-**MultilineText** - компонент, позволяющий отобразить текст на экране с автоматическим переносом строк.
+**MultilineText** - a component that allows displaying text on the screen with automatic line wrapping.
 
-Редактируемые свойства:
-------------------------
+## Editable Properties:
 
-_____________________________________________
+---
+
 #### maxWidthLandscape
-Тип: [Number](Fields-Overview#Number)
 
-Ширина текста в пикселях для ландшафтного режима.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Text width in pixels for landscape mode.
+
+---
+
 #### maxWidthPortrait
-Тип: [Number](Fields-Overview#Number)
 
-Ширина текста в пикселях для портретного режима.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Text width in pixels for portrait mode.
+
+---
+
 #### maxHeightLandscape
-Тип: [Number](Fields-Overview#Number)
 
-Максимальная высота текста в пикселях для ландшафтного режима. При выходе за указанный размер, текст будет уменьшен путем уменьшения его свойств *scale.x*, *scale.y*.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Maximum text height in pixels for landscape mode. If it exceeds the specified size, the text will be reduced by decreasing its _scale.x_, _scale.y_ properties.
+
+---
+
 #### maxHeightPortrait
-Тип: [Number](Fields-Overview#Number)
 
-Максимальная высота текста в пикселях для портретного режима. При выходе за указанный размер, текст будет уменьшен путем уменьшения его свойств *scale.x*, *scale.y*.
+Type: [Number](Fields-Overview#Number)
 
+Maximum text height in pixels for portrait mode. If it exceeds the specified size, the text will be reduced by decreasing its _scale.x_, _scale.y_ properties.
 
-_____________________________________________
+---
+
 #### breakWords
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Разрешает переносы с разрывом слов.
+Type: [Boolean](Fields-Overview#Boolean)
 
-[<- Предыдущая страница](components.Text)
-[Следующая страница ->](components.Button)
+Allows word-breaking.
 
-Связанные темы:
-----------------------------
-[редактор тестовых ресурсов](editor.Text)
+[<- Previous page](components.Text.md)
+[Next page ->](components.Button.md)
 
-[Data-Path редактор](editor.Properties#data-path)
+## Related Topics:
 
-[Свойства, унаследованные от Text](components.Text#text)
+[text resource editor](editor.Text)
 
-[Компоненты](Components-Overview)
+[Data-Path editor](editor.Properties#data-path)
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from Text](components.Text#text)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```

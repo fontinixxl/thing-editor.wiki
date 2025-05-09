@@ -1,14 +1,17 @@
-[компоненты](ParticleContainer) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/particle-container.png) ParticleContainer
-===================================================================
+# [components](ParticleContainer) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/particle-container.png) ParticleContainer
 
-**ParticleContainer** - этот компонент является полной копией обычного [контейнера](components.Container), за исключением того, что [forAllChildren](components.Container#forallchildrencallback--function) и [gotoLabelRecursivecomponents.Container#gotolabelrecursive-labelname--string) данного компонента переопределены пустыми методами в целях оптимизации.
-Основное назначение *ParticleContainer* - целевой контейнер для компонента [Spawner](components.Spawner).
+**ParticleContainer** - this component is a complete copy of the regular [container](components.Container), except that [forAllChildren](components.Container#forallchildrencallback--function) and [gotoLabelRecursivecomponents.Container#gotolabelrecursive-labelname--string) of this component are overridden with empty methods for optimization purposes.
+The main purpose of _ParticleContainer_ is the target container for the [Spawner](components.Spawner) component.
 
-[<- Предыдущая страница](components.BitmapText)
-[Следующая страница ->](ProjectSettings)
+[<- Previous page](components.BitmapText.md)
+[Next page ->](components/ProjectSettings.md)
 
-Связанные темы:
-----------------------------
-[Компоненты](Components-Overview)
+## Related topics:
 
-[Редактируемые поля](Fields-Overview)
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```

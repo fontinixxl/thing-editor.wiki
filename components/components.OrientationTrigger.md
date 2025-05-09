@@ -1,47 +1,54 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/orientation-trigger.png) OrientationTrigger
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/orientation-trigger.png) OrientationTrigger
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-Thing-Editor поддерживает создание игр, работающих в портретном и ландшафтном режиме (см. [настройки проекта, ориентация и размеры экрана.](ProjectSettings#screenorientation--string), с автоматическим переключением между этими режимами. **OrientationTrigger** - контейнер, который переключает свое положение, в зависимости от текущей ориентации экрана.
-Свойства, для которых реализовано переключение режима: *x, y, alpha, rotation, scaleX, scaleY*.
-Отредактировав эти свойства в режиме пейзажа, вы можете переключить сцену в портретный режим [переключение ориентации Viewport'а](editor.Viewport#---switch-screen-orientation-ctrl--o) и присвоить этим 5 свойствам новые значения. Теперь при переключении в пейзаж и обратно, эти свойства будут переключать свои значения. Таким образом, обернув экранные объекты в *OrientationTrigger* вы можете управлять положением и видимостью данных объектов на экране в зависимости  от текущей ориентации.
+Thing-Editor supports creating games that work in both portrait and landscape modes (see [project settings, screen orientation and sizes.](ProjectSettings#screenorientation--string), with automatic switching between these modes. **OrientationTrigger** is a container that switches its position depending on the current screen orientation. Properties for which mode switching is implemented: _x, y, alpha, rotation, scaleX, scaleY_. By editing these properties in landscape mode, you can switch the scene to portrait mode [switching Viewport orientation](editor.Viewport#---switch-screen-orientation-ctrl--o) and assign new values to these 5 properties. Now, when switching to landscape and back, these properties will switch their values. Thus, by wrapping screen objects in _OrientationTrigger_ you can control the position and visibility of these objects on the screen depending on the current orientation.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### onPortrait
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать вызов произвольного метода при переходе сцены в портретный режим см. [Callback редактор](editor.Properties#call)
-_____________________________________________
+Type: [call](Fields-Overview#call)
+
+A field that allows you to bind the call of an arbitrary method when the scene switches to portrait mode see [Callback editor](editor.Properties#call)
+
+---
+
 #### onLandscape
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать вызов произвольного метода при переходе сцены в пейзажный режим см. [Callback редактор](editor.Properties#call)
+Type: [call](Fields-Overview#call)
 
-------------------------
+A field that allows you to bind the call of an arbitrary method when the scene switches to landscape mode see [Callback editor](editor.Properties#call)
 
-Служебные поля:
-------------------------
-_____________________________________________
+---
+
+## Service fields:
+
+---
+
 #### Centralize
 
-В редакторе свойств - это поле представляет из себя кнопку, для быстрой централизации объекта относительно его дочерних объектов. Добавлено для удобства при редактировании сцены. В javascript это поле не доступно.
-_____________________________________________
-##### landscapeX, landscapeY, landscapeAlpha, landscapeScaleX, landscapeScaleY, landscapeR, portraitX, portraitY,portraitAlpha, portraitScaleX, portraitScaleY, portraitR
+In the properties editor, this field is a button for quickly centralizing the object relative to its child objects. Added for convenience when editing the scene. In javascript, this field is not available.
 
-Служебные поля, доступные в редакторе свойств только для чтения. Хранят портретные и ландшафтные значения для переключаемых полей. Доступ к этим полям из javascript в обычных случаях, не имеет необходимости.
+---
 
-[<- Предыдущая страница](components.TextInput)
-[Следующая страница ->](components.Resizer)
+##### landscapeX, landscapeY, landscapeAlpha, landscapeScaleX, landscapeScaleY, landscapeR, portraitX, portraitY, portraitAlpha, portraitScaleX, portraitScaleY, portraitR
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+Service fields, available in the properties editor for read-only. They store portrait and landscape values for switchable fields. Access to these fields from javascript is usually not necessary.
 
-[Компоненты](Components-Overview)
+[<- Previous page](components.TextInput.md)
+[Next page ->](components.Resizer.md)
 
-[Callback редактор](editor.Properties#call)
+## Related topics:
 
-[настройки проекта](ProjectSettings)
+[Properties inherited from Container](components.Container#name)
+
+[Components](Components-Overview)
+
+[Callback editor](editor.Properties#call)
+
+[project settings](ProjectSettings)
+
+```
+
+```

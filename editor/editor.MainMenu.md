@@ -1,71 +1,94 @@
-Главное меню
-======================
+# Main Menu
 
-Главное меню расположено в верхней части окна, в виде ряда кнопок (Рис. 1).
+The main menu is located at the top of the window, in the form of a row of buttons (Fig. 1).
 
-![Главное меню](img/main-menu.jpg)
+![Main Menu](img/main-menu.jpg)
 
-Рис. 1
+Fig. 1
 
-Кнопки главного меню
-----------------------------------------
+## Main Menu Buttons
 
 ### "Open Project..."
-Открыть проект.
-При нажатии данной кнопки появляется список Thing-Engine проектов, находящихся в папке *games*, игрового редактора. Необходимо выбрать проект, который вы хотите открыть. Клик мышью за пределами диалога закрывает его. Иконку и название каждого проекта можно изменить в файле настроек проекта. См. [настройки проекта](ProjectSettings).
 
-Горячая клавиша (Enter) открывает первый проект в списке.
+Open a project.
+Clicking this button displays a list of Thing-Engine projects located in the _games_ folder of the game editor. You need to select the project you want to open. Clicking outside the dialog closes it. The icon and name of each project can be changed in the project settings file. See [project settings](ProjectSettings).
 
-При каждом старте редактора последний открытый проект открывается автоматически.
-_____________________________________________
+The hotkey (Enter) opens the first project in the list.
+
+Each time the editor starts, the last opened project is opened automatically.
+
+---
+
 ### "Build"
-Собрать релизный билд игры.
-При нажатии данной кнопки запускается сборка игры через [webpack](https://webpack.js.org/). Билд будет собран в папке *release*, в директории игры.
-После удачной сборки, игра будет автоматически открыта в новом оке. Для этого необходимо разрешить всплывающие окна.
-В случае возникновения ошибок при сборке, в консоли серверного окна Thing-Editor, будет отображен вывод [webpack](https://webpack.js.org/) сборщика, который поможет устранить ошибку. Файл релизных настроек [webpack](https://webpack.js.org/), находится в файле *config/webpack.prod.js*.
 
-Из релизной сборки удаляются все вызовы функции [assert](utils#assertcondition--boolean-message--string), и код заключенный в [Теги условной компиляции](Custom-Components#tags).
-_____________________________________________
+Build the release version of the game.
+Clicking this button starts the game build via [webpack](https://webpack.js.org/). The build will be assembled in the _release_ folder in the game directory.
+After a successful build, the game will automatically open in a new window. You need to allow pop-ups for this.
+If there are errors during the build, the output of the [webpack](https://webpack.js.org/) builder will be displayed in the console of the Thing-Editor server window, which will help fix the error. The release settings file for [webpack](https://webpack.js.org/) is located in the _config/webpack.prod.js_ file.
+
+All calls to the [assert](utils#assertcondition--boolean-message--string) function and code enclosed in [Conditional Compilation Tags](Custom-Components#tags) are removed from the release build.
+
+---
+
 ### "Build debug"
-Собрать отладочный билд игры.
-При нажатии данной кнопки запускается сборка игры через [webpack](https://webpack.js.org/). Билд будет собран в папке *debug*, в директории игры.
-Отличие данной сборки от [релизной сборки](editor.MainMenu#build), заключается в том, что отключаются любые оптимизации *javascript*, из сборки не удаляются вызовы функции [assert](utils#assertcondition--boolean-message--string), и код заключенный в [DEBUG тег условной компиляции](Custom-Components#tags) остается в билде.
 
-Используйте данную сборку для выявления ошибок в игре, запущенной вне редактора.
-_____________________________________________
+Build the debug version of the game.
+Clicking this button starts the game build via [webpack](https://webpack.js.org/). The build will be assembled in the _debug_ folder in the game directory.
+The difference between this build and the [release build](editor.MainMenu#build) is that all _javascript_ optimizations are disabled, calls to the [assert](utils#assertcondition--boolean-message--string) function are not removed from the build, and code enclosed in the [DEBUG conditional compilation tag](Custom-Components#tags) remains in the build.
+
+Use this build to identify errors in the game running outside the editor.
+
+---
+
 ### "Open Text Editor"
-Открыть [Редактор текстовых ресурсов](editor.Text). Горячая клавиша *(Ctrl + E)*.
-При нажатии данной кнопки открывается окно текстовых ресурсов, используемых для локализации игры на несколько языков. Подробнее описание окна см. [Редактор текстовых ресурсов](editor.Text)
-_____________________________________________
+
+Open the [Text Resource Editor](editor.Text). Hotkey _(Ctrl + E)_.
+Clicking this button opens the window of text resources used for localizing the game into multiple languages. For more details, see [Text Resource Editor](editor.Text).
+
+---
+
 ### "Open textures Viewer"
-Открыть [Навигатор текстур](editor.Textures). Горячая клавиша *(Ctrl + I)*.
-При нажатии данной кнопки открывается окно с текстурами, имеющимися в проекте. В данном окне настраивается режим загрузки для текстур, и в последующем будет добавлена настройки упаковки текстур в атласы при сборке, которая на данный момент не реализована. Подробнее описание окна см. [Навигатор текстур](editor.Textures)
-_____________________________________________
+
+Open the [Texture Navigator](editor.Textures). Hotkey _(Ctrl + I)_.
+Clicking this button opens a window with the textures available in the project. In this window, the loading mode for textures is configured, and in the future, settings for packing textures into atlases during the build will be added, which is currently not implemented. For more details, see [Texture Navigator](editor.Textures).
+
+---
+
 ### "Undo", "Redo"
-История последних изменений. Горячие клавиши *(Ctrl + Z)*, *(Ctrl + Y)*.
-Данные кнопки позволяют отменить, либо повторить действия, произведенные над сценой или префабом. История работает только в режиме редактирования сцены, и отключается на время запуска сцены на выполнение.
 
-История изменений каждой сцены не очищается при переходе между сценами. Если вы отредактируете сцену, и затем перейдете в другую сцену, не перезапуская игровой редактор, то вы сможете отменить редактирование произведенное в предыдущей сцене, вернувшись в нее.
-История редактирования каждого префаба, так же сохраняется между входами в префаб для редактирования. И после сохранения изменений в префабе, изменения можно отменить, вернувшись в префаб.
+History of recent changes. Hotkeys _(Ctrl + Z)_, _(Ctrl + Y)_.
+These buttons allow you to undo or redo actions performed on the scene or prefab. The history works only in scene editing mode and is disabled while the scene is running.
 
-История изменений хранит 100 шагов. При этом последние 20 шагов хранятся как есть, с полной детализацией, а последующие шаги прореживаются с прогрессивным шагом, таким образом, что чем дальше в историю уходит отменена действий, тем больше действий отменяется за один шаг. Сотый шаг всегда хранит сцену в ее исходном состоянии, в котором она находилась в момент запуска редактора.
-_____________________________________________
+The change history of each scene is not cleared when switching between scenes. If you edit a scene and then switch to another scene without restarting the game editor, you can undo the editing done in the previous scene by returning to it.
+The editing history of each prefab is also saved between entries into the prefab for editing. After saving changes in the prefab, the changes can be undone by returning to the prefab.
+
+The change history stores 100 steps. The last 20 steps are stored as is, with full detail, and subsequent steps are thinned out with a progressive step, so that the further back in history the actions are undone, the more actions are undone in one step. The hundredth step always stores the scene in its original state, as it was at the time of the editor's launch.
+
+---
+
 ### "Project Settings"
-Открывает файл настроек текущего игрового проекта.
-При нажатии данной кнопки, файл настроек проекта [thing.project.json](ProjectSettings) открывается для редактирования в текстовом редакторе, установленном для *json* файлов по умолчанию. Подробно [настройки проекта описаны в соответствующем разделе](ProjectSettings).
-_____________________________________________
+
+Opens the settings file of the current game project.
+Clicking this button opens the project settings file [thing.project.json](ProjectSettings) for editing in the text editor set by default for _json_ files. Detailed [project settings are described in the corresponding section](ProjectSettings).
+
+---
+
 ### "Help"
-Открыть документацию для последнего элемента интерфейса, который был кликнут в игровом редакторе. Горячая клавиша *(F1)*.
-При нажатии данной кнопки, будет открыто новое окно, с документацией, наиболее подходящей к последнему кликнутому элементу интерфейса редактора.
 
-В случае, если на экране имеются незакрытые уведомления об ошибках, даная кнопка будет недоступна по нажатию F1, так как каждое сообщение об ошибке имеет свою собственную кнопку открытия справки, имеющую более высокий приоритет при нажатии горячей клавиши F1.
+Open the documentation for the last interface element that was clicked in the game editor. Hotkey _(F1)_.
+Clicking this button will open a new window with documentation most relevant to the last clicked interface element of the editor.
 
+If there are unresolved error notifications on the screen, this button will be unavailable when pressing F1, as each error message has its own help button, which takes higher priority when pressing the F1 hotkey.
 
-[<- Предыдущая страница](editor.Overview)
-[Следующая страница ->](editor.Viewport)
+[<- Previous page](editor.Overview.md)
+[Next page ->](editor.Viewport.md)
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+## Related topics:
 
-[настройки проекта](ProjectSettings)
+[Game Editor Interface](editor.Overview)
+
+[project settings](ProjectSettings)
+
+```
+
+```

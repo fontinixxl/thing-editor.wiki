@@ -1,53 +1,59 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/fly-text.png) FlyText
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/fly-text.png) FlyText
 
-Наследуется от [Text](components.Text), и включает в себя все его свойства.
+Inherits from [Text](components.Text), and includes all its properties.
 
-**FlyText** - взлетающий текст.
+**FlyText** - flying text.
 
-В играх очень часто требуется обозначить некоторое игровое действие коротким взлетающим вверх текстом. Нанесение урона - "-20", сбор монет - "+30". Или короткая подсказка при попытке открыть закрытую игровую дверь "Locked". Класс *FlyText* добавлен в *Thing-Engine* для того, чтобы разработчик не ленился сдабривать игру подобными подсказками.
+In games, it is very often necessary to denote some game action with a short text flying upwards. Dealing damage - "-20", collecting coins - "+30". Or a short hint when trying to open a closed game door "Locked". The _FlyText_ class is added to the _Thing-Engine_ so that the developer doesn't shy away from seasoning the game with such hints.
 
-*FlyText* - это единственный компонент, добавление которого на сцену через редактор сцен, в большинстве случаев, не имеет смысла. Он не имеет собственных редактируемых свойств, кроме унаследованных. Объекты этого типа встречаются только в виде [префабов](Development-Basics#prefab), выступающих в качестве шаблона взлетающей подсказки.
+_FlyText_ is the only component whose addition to the scene through the scene editor, in most cases, doesn't make sense. It has no editable properties of its own, except for the inherited ones. Objects of this type are encountered only in the form of [prefabs](Development-Basics#prefab), serving as a template for the flying hint.
 
-Пример использования:
+Example of use:
+
 ```javascript
 import FlyText from "thing-editor/js/engine/components/fly-text";
 
-FlyText.flyText('My Flying Text', 300, 300);
+FlyText.flyText("My Flying Text", 300, 300);
 ```
 
-------------------------
+---
 
-Методы:
-------------------------
+## Methods:
+
 ##### FlyText.flyText(...)
-Параметры: **text** : String, **X** = null, **Y** = null, **type** = 'flytext', **lengthAdd** = 0,  **container** = null
 
-Возвращаемое значение: [*FlyText*] - экземпляр созданной подсказки.
+Parameters: **text** : String, **X** = null, **Y** = null, **type** = 'flytext', **lengthAdd** = 0, **container** = null
 
-Вызов этого метода создает короткую взлетающую подсказку на экране.
+Return value: [*FlyText*] - instance of the created hint.
 
-* **text** - текст, который необходимо отобразить.
-* **X** - координата *x* точки, в которой текст должен появится. При этом X будет скорректирован таким образом, чтобы подсказка уместилась в экран целиком. Если оставить этот параметр пустым, или передать в него null, то подсказка появится по центру экрана.
-* **Y** - координата *y* точки, в которой текст должен появится. Если оставить этот параметр пустым, или передать в него null, то подсказка появится по центру экрана.
-* **type** - имя [префаба](Development-Basics#prefab), который будет взят в качестве шаблона для подсказки. По умолчанию это префаб 'flytext'. Отредактировав этот префаб (подробнее: [Редактирование префабов](Development-Basics#prefab)), вы зададите внешний вид взлетающих подсказок по умолчанию.
-* **lengthAdd** - продление длительности полета подсказки в кадрах. Длительность полета подсказки рассчитывается на основе длинны текста. Если автоматически рассчитанная длительность вас не устраивает, скорректируйте ее, передав дополнительное значение длительности полета в качестве этого параметра.
-* **container** - DisplayObject в который будет добавлен текст, либо текстовый путь к нему. Если данный параметр оставить пустым, то текст будет добавлен в [game.currentContainer](Game#currentcontainer--displayobject).
-______________________________________________
+Calling this method creates a short flying hint on the screen.
+
+- **text** - the text to be displayed.
+- **X** - the _x_ coordinate of the point where the text should appear. X will be adjusted so that the hint fits entirely on the screen. If this parameter is left empty or null is passed, the hint will appear at the center of the screen.
+- **Y** - the _y_ coordinate of the point where the text should appear. If this parameter is left empty or null is passed, the hint will appear at the center of the screen.
+- **type** - the name of the [prefab](Development-Basics#prefab) that will be used as a template for the hint. By default, this is the 'flytext' prefab. By editing this prefab (more details: [Editing Prefabs](Development-Basics#prefab)), you set the default appearance of the flying hints.
+- **lengthAdd** - extends the duration of the hint's flight in frames. The flight duration of the hint is calculated based on the length of the text. If the automatically calculated duration doesn't suit you, adjust it by passing an additional flight duration value as this parameter.
+- **container** - DisplayObject into which the text will be added, or a text path to it. If this parameter is left empty, the text will be added to [game.currentContainer](Game#currentcontainer--displayobject).
+
+---
+
 #### hide()
 
-Вызов этого метода для экземпляра подсказки, созданной методом [FlyText.flyText](components.FlyText#flytextflytext), вызывает скрытие подсказки, до того, как она исчезнет своим ходом.
+Calling this method for a hint instance created by the [FlyText.flyText](components.FlyText#flytextflytext) method hides the hint before it disappears on its own.
 
+[<- Previous page](components.Tilemap.md)
+[Next page ->](components.Scene.md)
 
-[<- Предыдущая страница](components.Tilemap)
-[Следующая страница ->](components.Scene)
+## Related topics:
 
-Связанные темы:
-----------------------------
-[редактор тестовых ресурсов](editor.Text)
+[test resource editor](editor.Text)
 
-[Свойства, унаследованные от Text](components.Text#text)
+[Properties inherited from Text](components.Text#text)
 
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
 
-[Редактируемые поля](Fields-Overview)
+[Editable fields](Fields-Overview)
+
+```
+
+```

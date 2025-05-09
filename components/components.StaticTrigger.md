@@ -1,31 +1,37 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/static-trigger.png) StaticTrigger
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/static-trigger.png) StaticTrigger
 
-**StaticTrigger** (Статический триггер) - компонент, который удаляет родительский экранный объект в зависимости от статического глобального условия. Родительский объект статического триггера будет удален на уровне данных библиотеки при старте игры, по-этому, при загрузке сцены или префаба, целевой объект не будет создаваться, если условие триггера [dataPath](#dataPath) срабатывает.
+**StaticTrigger** - a component that deletes the parent screen object based on a static global condition. The parent object of the static trigger will be removed at the library data level at the start of the game, so when loading a scene or prefab, the target object will not be created if the trigger condition [dataPath](#dataPath) is met.
 
-Самое распространенное применение данного компонента - создание объектов, которые должны присутствовать только в мобильной, либо только в десктопной версии игры. Именно поэтому поле [dataPath](#dataPath) имеет значение по умолчанию, равное ['isMobile.any'](Game#isMobile). При этом существует возможность присвоить собственные статические свойства объекту `game.data.myCustomCondition = true`, и ссылаться на него присвоив значение полю [dataPath](#dataPath) равное `'data.myCustomCondition'`.
+The most common use of this component is to create objects that should only be present in the mobile or desktop version of the game. This is why the [dataPath](#dataPath) field has a default value of ['isMobile.any'](Game#isMobile). However, there is the possibility to assign custom static properties to the object `game.data.myCustomCondition = true`, and refer to it by assigning the value `'data.myCustomCondition'` to the [dataPath](#dataPath) field.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### dataPath
-Тип: [data-path](Fields-Overview#data-path)
 
-Данное поля указывает путь к переменной javascript, значение которой будет указывать на необходимость удалить, либо сохранить родительский объект. Это поле может ссылаться только на глобальные переменные, существующие при старте игры.
-Подробнее о путях к переменным: [Data-Path редактор](editor.Properties#data-path)
-_____________________________________________
+Type: [data-path](Fields-Overview#data-path)
+
+This field specifies the path to a JavaScript variable, the value of which will indicate whether to delete or keep the parent object. This field can only refer to global variables that exist at the start of the game.
+More about variable paths: [Data-Path Editor](editor.Properties#data-path)
+
+---
+
 #### invert
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Инвертирует значение, считываемое из [dataPath](#dataPath)
+Type: [Boolean](Fields-Overview#Boolean)
 
-[<- Предыдущая страница](components.Trigger)
-[Следующая страница ->](components.Scissors)
+Inverts the value read from [dataPath](#dataPath)
 
-Связанные темы:
-----------------------------
-[Data-Path редактор](editor.Properties#data-path)
+[<- Previous page](components.Trigger.md)
+[Next page ->](components.Scissors.md)
 
-[Свойства, унаследованные от Container](components.Container#name)
+## Related topics:
 
-[Компоненты](Components-Overview)
+[Data-Path Editor](editor.Properties#data-path)
+
+[Properties inherited from Container](components.Container#name)
+
+[Components](Components-Overview)
+
+```
+
+```

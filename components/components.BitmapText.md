@@ -1,109 +1,138 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/bitmap-text.png) BitmapText
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/bitmap-text.png) BitmapText
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**BitmapText** - статический, видимый на игровом экране текст, использующий BitFont шрифты имеющиеся в ресурсах проекта. BitmapText - это класс, напрямую взятый из [pixi.js](https://pixijs.download/dev/docs/PIXI.BitmapText.html)
+**BitmapText** is a static, visible text on the game screen that uses BitFont fonts available in the project's resources. BitmapText is a class directly taken from [pixi.js](https://pixijs.download/dev/docs/PIXI.BitmapText.html)
 
-*BitmapText* поддерживает мультиязычность (локализацию). [Подробнее](editor.Text)
+_BitmapText_ supports multilingualism (localization). [More details](editor.Text)
 
 > <a id="adding-fonts" class="anchor" href="#adding-fonts" aria-hidden="true"></a>
-## Добавление BitmapFont шрифтов в проект
 
-Сгенерируйте шрифт при помощи утилиты [http://www.angelcode.com/products/bmfont/](http://www.angelcode.com/products/bmfont/) в формате '.xml' и переименуйте полученный *.fnt* файл в *.xml*. Текстура должна быть в формате PNG. Скопируйте .xml и .png файлы в парку проекта *img/fonts*, после чего шрифт будет доступен для выбора в редактируемом поле [font.name](#font.name) объекта *BitmapFont* добавленного на сцену.
+## Adding BitmapFont fonts to the project
 
-> Для исправления ошибки отрисовки шрифтов в релизном билде, необходимо чтобы имя шрифта начиналось с '@1x_' префикса.
+Generate a font using the utility [http://www.angelcode.com/products/bmfont/](http://www.angelcode.com/products/bmfont/) in '.xml' format and rename the resulting _.fnt_ file to _.xml_. The texture should be in PNG format. Copy the .xml and .png files to the project folder _img/fonts_, after which the font will be available for selection in the editable field [font.name](#font.name) of the _BitmapFont_ object added to the scene.
 
-Thing-Editor расширяет стандартный *pixi BitmapText* несколькими свойствами, для его совместимости с редактором свойств.
+> To fix font rendering errors in the release build, the font name must start with the '@1x\_' prefix.
 
-Редактируемые свойства:
-------------------------
+Thing-Editor extends the standard _pixi BitmapText_ with several properties for its compatibility with the properties editor.
+
+## Editable properties:
 
 #### text
-Тип: [String](Fields-Overview#String)
 
-Строковое значение, отвечающее за то, какой именно текст будет отображаться на игровом экране. Поле напрямую унаследовано из [pixi](https://pixijs.download/dev/docs/PIXI.BitmapText.html#text)
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+String value responsible for what text will be displayed on the game screen. The field is directly inherited from [pixi](https://pixijs.download/dev/docs/PIXI.BitmapText.html#text)
+
+---
+
 #### translatableText
-Тип: [String](Fields-Overview#String)
 
-Thing-Editor поддерживает мультиязычные проекты [Подробнее](editor.Text). Данное поле отвечает за то, какая именно текстовая строка из текстовых ресурсов, будет отображаться на игровом экране. В редакторе свойств это поле имеет вид выпадающего списка со всеми имеющимися в проекте текстовыми ресурсами. Подробнее: [Редактор текстовых ресурсов](editor.Text)
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Thing-Editor supports multilingual projects [More details](editor.Text). This field is responsible for which specific text string from the text resources will be displayed on the game screen. In the properties editor, this field appears as a dropdown list with all the text resources available in the project. More details: [Text Resource Editor](editor.Text)
+
+---
+
 #### font.name
-Тип: [String](Fields-Overview#String)
 
-Шрифт текстового поля. Выпадающий список с доступными в проекте BitmapFont шрифтами. [Подробнее о добавлении шрифтов в проект](#adding-fonts).
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Font of the text field. Dropdown list with available BitmapFont fonts in the project. [More details on adding fonts to the project](#adding-fonts).
+
+---
+
 #### font.size
-Тип: [Number](Fields-Overview#Number)
 
-Размер шрифта в пикселях.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Font size in pixels.
+
+---
+
 #### letterSpacing
-Тип: [Number](Fields-Overview#Number)
 
-Расстояние между символами в пикселях.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Spacing between characters in pixels.
+
+---
 
 #### tint
-Тип: [Number](Fields-Overview#Number)
 
-Свойство [pixi.js BitmapText](https://pixijs.download/dev/docs/PIXI.BitmapText.html#tint), отвечающее за его цветокоррекцию. В редакторе свойств это значение отображается в шестнадцатеричном виде. Поле имеет Number тип, поэтому, добавлять знак # в начале этого поля не нужно.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Property of [pixi.js BitmapText](https://pixijs.download/dev/docs/PIXI.BitmapText.html#tint) responsible for its color correction. In the properties editor, this value is displayed in hexadecimal form. The field is of Number type, so adding the # sign at the beginning of this field is not necessary.
+
+---
 
 #### font.align
-Тип: [String](Fields-Overview#String)
 
-Выравнивание текстового поля по ширине. В редакторе свойств это поле представляет из себя выпадающий список с доступными вариантами выравнивания.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Horizontal alignment of the text field. In the properties editor, this field appears as a dropdown list with available alignment options.
+
+---
 
 #### verticalAlign
-Тип: [String](Fields-Overview#String)
 
-Выравнивание текстового поля по высоте. В редакторе свойств это поле представляет из себя выпадающий список с доступными вариантами выравнивания.
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+Vertical alignment of the text field. In the properties editor, this field appears as a dropdown list with available alignment options.
+
+---
+
 ### textProvider
-Тип: [data-path](Fields-Overview#data-path)
 
-Данное поле указывает путь к [Label](components.Label) объекту, текстовое значение которого будет браться для отображения. Данное поле дает возможность применить логику [Label](components.Label) к [BitmapText](components.BitmapText) объекту.
-_____________________________________________
+Type: [data-path](Fields-Overview#data-path)
+
+This field specifies the path to the [Label](components.Label) object, whose text value will be used for display. This field allows applying the logic of [Label](components.Label) to a [BitmapText](components.BitmapText) object.
+
+---
+
 #### maxWidth
-Тип: [Number](Fields-Overview#Number)
 
-Данное поле унаследовано из PIXI и управляет переносами строк.
+Type: [Number](Fields-Overview#Number)
 
-_____________________________________________
+This field is inherited from PIXI and manages line breaks.
+
+---
+
 #### maxW
-Тип: [Number](Fields-Overview#Number)
 
-Максимальная ширина текста в пикселях. При установке значения этого поля больше 0, для текстового объекта включается механизм ограничения ширины. Это имеет смысл для мультиязычных полей, когда ширина текста может меняться в зависимости от  активного языка, либо для текстовых полей с динамически генерируемым текстом, когда размер текста заранее не известен, а экранная область отводимая под текст ограничена.
- 
-Ширина текстового поля ограничивается путем установки его *scale.x* и *scale.y*, что делает невозможным ручное редактирование *scale.x* и *scale.y* текстового поля.
+Type: [Number](Fields-Overview#Number)
 
-> После установки *maxW* равным нулю, чтобы отключить ограничение ширины, *scale.x* и *scale.y* могут остаться не равными единице, в этом случае может понадобиться их ручная корректировка. 
-------------------------
+Maximum text width in pixels. When setting this field's value greater than 0, a width limitation mechanism is enabled for the text object. This makes sense for multilingual fields, where the text width may change depending on the active language, or for text fields with dynamically generated text, where the text size is not known in advance, and the screen area allocated for text is limited.
 
-Служебные поля:
-------------------------
+The width of the text field is limited by setting its _scale.x_ and _scale.y_, making manual editing of _scale.x_ and _scale.y_ of the text field impossible.
+
+> After setting _maxW_ to zero to disable width limitation, _scale.x_ and _scale.y_ may remain not equal to one, in which case manual correction may be needed.
+
+---
+
+## Service fields:
 
 #### Edit Text
 
-В редакторе свойств - это поле представляет из себя кнопку, для быстрого перехода в [редактор тестовых ресурсов](editor.Text). При ее нажатии произойдет переход к редактированию текстового ресурса, привязанного к даному *Text* объекту (когда значение поля [translatableText](#translatableText) установлено), либо произойдет открытие диалога создания нового текстового ресурса, если значение поля [translatableText](#translatableText) не установлено. В javascript это поле не доступно.
+In the properties editor, this field appears as a button for quick access to the [text resource editor](editor.Text). When clicked, it will transition to editing the text resource linked to this _Text_ object (when the [translatableText](#translatableText) field is set), or it will open a dialog to create a new text resource if the [translatableText](#translatableText) field is not set. This field is not available in JavaScript.
 
+[<- Previous page](components.Delay.md)
+[Next page ->](components.ParticleContainer.md)
 
-[<- Предыдущая страница](components.Delay)
-[Следующая страница ->](components.ParticleContainer)
+## Related topics:
 
-Связанные темы:
-----------------------------
-[редактор тестовых ресурсов](editor.Text)
+[text resource editor](editor.Text)
 
-[функции локализации](utils.L)
+[localization functions](utils.L)
 
-[Свойства, унаследованные от Container](components.Container#name)
+[Properties inherited from Container](components.Container#name)
 
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
 
-[Редактируемые поля](Fields-Overview)
+[Editable fields](Fields-Overview)
 
 [PIXI.BitmapText](https://pixijs.download/dev/docs/PIXI.BitmapText.html)
+
+```
+
+```

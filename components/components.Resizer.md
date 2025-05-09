@@ -1,52 +1,70 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/resizer.png) Resizer
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/resizer.png) Resizer
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-Thing-Editor поддерживает создание игр, с динамическим размером экрана (см. [настройки проекта, ориентация и размеры экрана.](ProjectSettings#screenorientation--string). **Resizer** - контейнер, который поддерживает свои положение и масштаб, относительно текущих пропорций экрана. Его положение по оси x, y может быть задано в процентах от ширины и высоты экрана, а его масштаб по оси x, y может быть привязан к соотношению текущих высоты и ширины экрана к целевым высоте и ширине экрана, заданным в [настройках проекта](ProjectSettings#width--number).
+Thing-Editor supports the creation of games with a dynamic screen size (see [project settings, screen orientation, and sizes.](ProjectSettings#screenorientation--string). **Resizer** is a container that maintains its position and scale relative to the current screen proportions. Its position on the x, y axis can be set as a percentage of the screen width and height, and its scale on the x, y axis can be linked to the ratio of the current screen height and width to the target screen height and width set in the [project settings](ProjectSettings#width--number).
 
-Использование *Resizer* контейнера имеет смысл только в проектах с динамическим размером экрана. См.[настройки проекта](ProjectSettings).
+Using the _Resizer_ container makes sense only in projects with a dynamic screen size. See [project settings](ProjectSettings).
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### resizeX
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включение этого поля в *true*, связывает *scale.x* данного контейнера с соотношением текущей ширины экрана к ширине экрана заданной в настройках проекта.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enabling this field to _true_ links the _scale.x_ of this container to the ratio of the current screen width to the screen width set in the project settings.
+
+---
+
 #### resizeY
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включение этого поля в *true*, связывает *scale.y* данного контейнера с соотношением текущей ширины экрана к ширине экрана заданной в настройках проекта.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enabling this field to _true_ links the _scale.y_ of this container to the ratio of the current screen width to the screen width set in the project settings.
+
+---
+
 #### relativeX
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включение этого поля в *true*, включает данному контейнеру относительное положение по оси x. Поле [xPos](#xPos) при этом становится видимым для редактирования.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enabling this field to _true_ enables this container's relative position on the x-axis. The field [xPos](#xPos) then becomes visible for editing.
+
+---
+
 #### xPos
-Тип: [Number](Fields-Overview#Number)
 
-Относительное положение контейнера по оси x. Поле может принимать значение от 0 до 1, где 0 - левый край экрана, 1 - правый край экрана, 0.5 - середина экрана.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+The relative position of the container on the x-axis. The field can take a value from 0 to 1, where 0 is the left edge of the screen, 1 is the right edge of the screen, 0.5 is the middle of the screen.
+
+---
+
 #### relativeY
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включение этого поля в *true*, включает данному контейнеру относительное положение по оси y. Поле [yPos](#yPos) при этом становится видимым для редактирования.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enabling this field to _true_ enables this container's relative position on the y-axis. The field [yPos](#yPos) then becomes visible for editing.
+
+---
+
 #### yPos
-Тип: [Number](Fields-Overview#Number)
 
-Относительное положение контейнера по оси y. Поле может принимать значение от 0 до 1, где 0 - верхний край экрана, 1 - нижний край экрана, 0.5 - середина экрана.
+Type: [Number](Fields-Overview#Number)
 
-[<- Предыдущая страница](components.OrientationTrigger)
-[Следующая страница ->](components.NumberInput)
+The relative position of the container on the y-axis. The field can take a value from 0 to 1, where 0 is the top edge of the screen, 1 is the bottom edge of the screen, 0.5 is the middle of the screen.
 
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+[<- Previous page](components.OrientationTrigger.md)
+[Next page ->](components.NumberInput.md)
 
-[Компоненты](Components-Overview)
+## Related topics:
 
-[настройки проекта](ProjectSettings)
+[Properties inherited from Container](components.Container#name)
+
+[Components](Components-Overview)
+
+[project settings](ProjectSettings)
+
+```
+
+```

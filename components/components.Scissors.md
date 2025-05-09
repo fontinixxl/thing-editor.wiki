@@ -1,52 +1,54 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scissor.png) Scissors
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scissor.png) Scissors
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**Scissors** - компонент, позволяющий обрезать видимую область контейнера в форме прямоугольника.
+**Scissors** - a component that allows you to clip the visible area of a container in the shape of a rectangle.
 
-> В сравнении с [Mask](components.Mask), *Scissors* создает значительно меньшую нагрузку при отрисовке. Рекомендуется использовать *Scissors* вместо *Mask*, везде где это возможно.
+> Compared to [Mask](components.Mask), _Scissors_ creates significantly less rendering load. It is recommended to use _Scissors_ instead of _Mask_ wherever possible.
 
-> Недостатком *Scissors* является его несовместимость с [фильтрами pixi.js](https://pixijs.io/pixi-filters/docs/). Если родительский или дочерний объект *Scissors* имеет фильтр, то обрезка видимой области будет работать неправильно. В Thing-Editor, для подсветки текущего выделенного объекта используется фильтр обводки. Из-за этого, при выделении объекта, находящегося в иерархии объекта *Scissors*, обрезка не работает до тех пор, пока не снять выделение. Для обхода этой проблемы можно использовать опцию Hide-Helpers (Ctrl + H) (подробнее [работа с Viewport](editor.Viewport#hide-helpers-ctrl--h)), которая отключает обводку выделенного объекта.
+> The disadvantage of _Scissors_ is its incompatibility with [pixi.js filters](https://pixijs.io/pixi-filters/docs/). If the parent or child object of _Scissors_ has a filter, then the clipping of the visible area will not work correctly. In Thing-Editor, a stroke filter is used to highlight the currently selected object. Because of this, when selecting an object located in the hierarchy of a _Scissors_ object, clipping does not work until the selection is removed. To work around this problem, you can use the Hide-Helpers option (Ctrl + H) (more details [working with Viewport](editor.Viewport#hide-helpers-ctrl--h)), which disables the stroke of the selected object.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
+
 #### state
-Тип: [rect](Fields-Overview#rect)
 
-Задает размеры области обрезки.
-_____________________________________________
+Type: [rect](Fields-Overview#rect)
+
+Sets the dimensions of the clipping area.
+
+---
+
 #### enabled
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Отключает/включает обрезку.
+Type: [Boolean](Fields-Overview#Boolean)
 
+Disables/enables clipping.
 
+---
 
-------------------------
-
-Методы:
-------------------------
-
+## Methods:
 
 #### enable ()
 
-Метод, который устанавливает значение поля [enabled](#enabled) в *true* и включает обрезку.
+A method that sets the [enabled](#enabled) field to _true_ and enables clipping.
 
-______________________________________________
+---
+
 #### disable ()
 
-Метод, который устанавливает значение поля [enabled](#enabled) в *false* и выключает обрезку.
+A method that sets the [enabled](#enabled) field to _false_ and disables clipping.
 
+[<- Previous page](components.StaticTrigger.md)
+[Next page ->](components.Mask.md)
 
+## Related topics:
 
-[<- Предыдущая страница](components.StaticTrigger)
-[Следующая страница ->](components.Mask)
-
-Связанные темы:
-----------------------------
-[Свойства, унаследованные от Container](components.Container#name)
+[Properties inherited from Container](components.Container#name)
 
 [Mask](components.Mask)
 
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
+
+```
+
+```

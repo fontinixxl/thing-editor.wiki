@@ -1,88 +1,115 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/label.png) Label
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/label.png) Label
 
-Наследуется от [Text](components.Text), и включает в себя все его свойства.
+Inherits from [Text](components.Text), and includes all its properties.
 
-**Label** (Метка) - компонент, позволяющий отобразить значение некоторой javascript переменной в виде текста на экране.
+**Label** - a component that allows displaying the value of a certain JavaScript variable as text on the screen.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### dataPath
-Тип: [data-path](Fields-Overview#data-path)
 
-Данное поле указывает путь к переменной javascript (либо путь к свойству объекта на экране), которая будет выступать в качестве значения отображаемого в виде текста.
-Подробнее о путях к переменным: [Data-Path редактор](editor.Properties#data-path)
-Если значение переменной, путь к которой указан, окажется *undefined*, то метка автоматически станет невидимой.
-_____________________________________________
+Type: [data-path](Fields-Overview#data-path)
+
+This field specifies the path to a JavaScript variable (or the path to an object's property on the screen) that will serve as the value displayed as text.
+More about variable paths: [Data-Path editor](editor.Properties#data-path)
+If the value of the variable, whose path is specified, turns out to be _undefined_, the label will automatically become invisible.
+
+---
+
 #### refreshInterval
-Тип: [Number](Fields-Overview#Number)
 
-Данное поле указывает c какой частотой производить обновление значения метки. Интервал обновления задается в кадрах (60 кадров равно 1 секунде). Для меток, значение которых никогда не меняется после инициализации сцены, можно установить очень большой интервал в целях оптимизации производительности.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+This field specifies how often to update the label's value. The update interval is set in frames (60 frames equals 1 second). For labels whose value never changes after scene initialization, a very large interval can be set for performance optimization.
+
+---
+
 #### template
-Тип: [String](Fields-Overview#String)
 
-Метка может иметь текстовый шаблон отображения, в котором комбинация **'%d'** будет соответствовать месту вставки значения отображаемой переменной.
-В случае, если у метке задан текстовый ресурс локализации (поле [translatableText](components.Text#translatableText)), поле *template* будет игнорироваться, а **'%d'** комбинация должна быть указана внутри локализованного текста. Подробнее: [Редактор текстовых ресурсов](editor.Text)
-_____________________________________________
+Type: [String](Fields-Overview#String)
+
+The label can have a text display template, where the combination **'%d'** corresponds to the insertion point of the displayed variable's value.
+If the label has a localization text resource set (field [translatableText](components.Text#translatableText)), the _template_ field will be ignored, and the **'%d'** combination should be specified within the localized text. More details: [Text Resource Editor](editor.Text)
+
+---
+
 #### isNumeric
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включает форматирование метки в виде числа с группировкой трех разрядов пробелом.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enables formatting the label as a number with grouping of three digits by a space.
+
+---
+
 #### plusMinus
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Включает отображение знака '+' для положительных чисел.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Enables the display of the '+' sign for positive numbers.
+
+---
+
 #### counterSpeed
-Тип: [Number](Fields-Overview#Number)
 
-Управляет шагом промотки значения метки при изменении значения переменной к которой она привязана. В играх очень часто значения счетчиков изменяются с эффектом промотки, данное поле указывает как быстро эта промотка будет происходить. 1 - моментально, 0.1 - на одну десятую от интервала между новым значением переменной и текущим отображаемым меткой значением. Частота обновления метки при перемотке определяется значением поля *refreshInterval*.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Controls the scrolling step of the label's value when the value of the variable it is bound to changes. In games, counter values often change with a scrolling effect, and this field indicates how fast this scrolling will occur. 1 - instantly, 0.1 - one-tenth of the interval between the new variable value and the current label value. The refresh frequency of the label during scrolling is determined by the _refreshInterval_ field value.
+
+---
+
 #### decimalsCount
-Тип: [Number](Fields-Overview#Number)
 
-Задает количество десятичных нулей, до которых округлится значение при отображении на экран.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Specifies the number of decimal zeros to which the value will be rounded when displayed on the screen.
+
+---
+
 #### onChanged
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать действие, которое будет вызываться при изменении значения метки. Подробнее см. [Callback редактор](editor.Properties#call)
+Type: [call](Fields-Overview#call)
 
-------------------------
+A field that allows binding an action that will be called when the label's value changes. More details: [Callback Editor](editor.Properties#call)
 
-Методы:
-------------------------
+---
+
+## Methods:
+
 ##### refreshNow ()
 
-Метка имеет настраиваемый интервал обновления. Вызов данного метода сбрасывает текущий интервал, и значение метки обновится в следующем игровом кадре.
-______________________________________________
+The label has a customizable update interval. Calling this method resets the current interval, and the label's value will update in the next game frame.
+
+---
+
 ##### customizeVal (val)
 
-возвращаемое значение: String
+return value: String
 
-Этот метод полезен при создании собственных компонентов, наследующихся от *Label*. Переопределение этого метода позволяет добавить свою обработку для значения перед его выводом на кран.
-______________________________________________
+This method is useful when creating custom components inheriting from _Label_. Overriding this method allows adding custom processing for the value before displaying it on the screen.
+
+---
+
 ##### Label.formatMoney (val : Number, decimalDigitsCount : Number = 0)
 
-возвращаемое значение: String
+return value: String
 
-Статически метод, форматирующий число для отображения в игре. Цифры группируются группами по три. Данный метод используется в метке для отображения числовых значений.
+A static method that formats a number for display in the game. Numbers are grouped in groups of three. This method is used in the label to display numerical values.
 
+[<- Previous page](components.Button.md)
+[Next page ->](components.Shape.md)
 
-[<- Предыдущая страница](components.Button)
-[Следующая страница ->](components.Shape)
+## Related topics:
 
-Связанные темы:
-----------------------------
-[редактор тестовых ресурсов](editor.Text)
+[text resource editor](editor.Text)
 
-[Data-Path редактор](editor.Properties#data-path)
+[Data-Path editor](editor.Properties#data-path)
 
-[Свойства, унаследованные от Text](components.Text#text)
+[Properties inherited from Text](components.Text#text)
 
-[Компоненты](Components-Overview)
+[Components](Components-Overview)
 
-[Редактируемые поля](Fields-Overview)
+[Editable fields](Fields-Overview)
+
+```
+
+```

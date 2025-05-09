@@ -1,1 +1,5 @@
-RemoveHolder - объект заглушка, который временно добавляется на место удаляемого экранного объекта, при вызове метода (remove)[components.Container#remove]. Это необходимо для избежания пропуска в вызове **update** у объекта идущего следующим в массиве children родителя. Для того, чтобы удалить объект без добавления на его место заглушки, используйте метод (removeWithoutHolder)[components.Container#removeWithoutHolder].
+RemoveHolder - a placeholder object that is temporarily added in place of a removable screen object when the (remove)[components.Container#remove] method is called. This is necessary to avoid skipping the **update** call for the next object in the parent's children array. To remove an object without adding a placeholder in its place, use the (removeWithoutHolder)[components.Container#removeWithoutHolder] method.
+
+```
+
+```

@@ -1,53 +1,66 @@
-Функции локализации
-======================
+# Localization Functions
 
-Thing-Engine поддерживает мультиязычность для разрабатываемых в нем игр.
+Thing-Engine supports multilingualism for games developed within it.
 
-Для мультиязычности, в первую очередь, необходимо добавить текстовые ресурсы в [редакторе текстовых ресурсов.](editor.Text) После чего мультиязычный текст можно использовать при редактировании сцен (поле [translatableText](components.Text#translatableText) компонента [Text](components.Text)), либо из *javascript*.
+For multilingualism, first, you need to add text resources in the [text resource editor.](editor.Text) After that, multilingual text can be used when editing scenes (the [translatableText](components.Text#translatableText) field of the [Text](components.Text) component), or from _javascript_.
 
-Перед использованием модуля **L** (localization) в коде *javascript* необходимо импортировать его следующим образом:
+Before using the **L** (localization) module in _javascript_ code, you need to import it as follows:
 
 ```javascript
 import L from "thing-editor/js/engine/utils/l.js";
 ```
 
-В [редакторе колбеков](editor.Properties#call) данный модуль доступен по пути **'game.L'**
+In the [callbacks editor](editor.Properties#call), this module is available at the path **'game.L'**
 
-------------------------
+---
 
-Статические методы:
-------------------------
+## Static Methods:
 
 #### L(key : String, value1 : String, value2 : String)
-**Возвращаемый тип:** String
 
-Возвращает локализованный текст для ключа **key**. Если указан параметр **value1**, его значение будет вставлено в место текстовой комбинации **%d** (data), если таковая имеется в локализованном тексте. Параметр **value2** замещает **$s** (second data).
-_____________________________________________
+**Return type:** String
+
+Returns the localized text for the **key**. If the **value1** parameter is specified, its value will be inserted in place of the text combination **%d** (data), if present in the localized text. The **value2** parameter replaces **$s** (second data).
+
+---
+
 #### L.setCurrentLanguage(languageId : String)
 
-Устанавливает текущий язык для игры. При этом текст во всех существующих текстовых полях, у которых задано поле [translatableText](components.Text#translatableText), будет обновлен.
+Sets the current language for the game. The text in all existing text fields with the [translatableText](components.Text#translatableText) field set will be updated.
 
-При старте игры, язык выбирается автоматически, в соответствии с системным языком браузера игрока. Если в игре отсутствует локализация для языка браузера, то будет выбран Английский (en) язык, как язык по умолчанию.
-_____________________________________________
+At the start of the game, the language is selected automatically according to the player's browser system language. If the game lacks localization for the browser's language, English (en) will be chosen as the default language.
+
+---
+
 #### L.has(key : String)
-**Возвращаемый тип:** Boolean
 
-Проверяет существование заданного ключа в таблице переводов.
-_____________________________________________
+**Return type:** Boolean
+
+Checks for the existence of the specified key in the translation table.
+
+---
+
 #### L.getCurrentLanguageId()
-**Возвращаемый тип:** String
 
-Возвращает код текущего языка.
-_____________________________________________
+**Return type:** String
+
+Returns the code of the current language.
+
+---
+
 #### L.getLanguagesList()
-**Возвращаемый тип:** Array\<String\>
 
-Возвращает список добавленных в проект языков. Подробнее: [Редактор текстовых ресурсов](editor.Text)
+**Return type:** Array\<String\>
 
+Returns a list of languages added to the project. More details: [Text Resource Editor](editor.Text)
 
-[<- Предыдущая страница](Lib)
-[Следующая страница ->](utils.Sound)
+[<- Previous page](../Lib.md)
+[Next page ->](utils.Sound.md)
 
-Связанные темы:
-----------------------------
-[Общая информация для Javascript разработчика](Development-Basics)
+## Related Topics:
+
+[General Information for Javascript Developer](Development-Basics)
+
+```
+
+```

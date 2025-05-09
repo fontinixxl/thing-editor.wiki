@@ -1,63 +1,74 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scene.png) Scene
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/scene.png) Scene
 
-Наследуется от [Container](components.Container), и включает в себя все его свойства.
+Inherits from [Container](components.Container), and includes all its properties.
 
-**Scene** - компонент, который является корневым (root) элементом для игровых (и не игровых) сцен. Thing-Engine поддерживает присутствие в игре множества сцен и переходы между ними, с автоматической динамической загрузкой и выгрузкой ресурсов. В любой момент времени на экране находится одна из сцен, которая является текущей. (Подробнее см. [Управление сценами и модальными объектами.](Development-Basics#flow))
+**Scene** - a component that serves as the root element for game (and non-game) scenes. Thing-Engine supports the presence of multiple scenes in the game and transitions between them, with automatic dynamic loading and unloading of resources. At any given time, one of the scenes is on the screen, which is the current one. (For more details, see [Scene and Modal Object Management.](Development-Basics#flow))
 
-Свойство *name* у сцены заблокировано для изменения, и всегда совпадает с именем под которым эта сцена сохранена в библиотеке, для избежания путаницы. К тому же name сцены используется во внутренних механизмах Thing-Engine для управления временем жизни сцен.
+The _name_ property of the scene is locked for changes and always matches the name under which this scene is saved in the library to avoid confusion. Moreover, the scene name is used in the internal mechanisms of Thing-Engine for managing the lifecycle of scenes.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### isStatic
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Поле управляющее временем жизни сцены. Thing-Engine осуществляет переход между сценами через стек сцен (подробнее см. [Управление сценами и модальными объектами.](Development-Basics#flow)). При переходе в некоторую сцену B, текущая сцена A помещается в стек сцен, и когда сцена B закрывается, то сцена A, верхняя на стеке возвращается на экран. Это позволяет организовать дерево навигации по сценам, c углублением в дерево сцен и возвратом обратно к стартовому экрану или игровому меню. Обычно при закрытии сцены она уничтожается и все присутствующие на ней объекты высвобождаются. Однако, некоторые сцены, могут потребовать сохранения их состояния при возврате в них. Для таких сцен достаточно установить isStatic флаг в редакторе свойств. Статические сцены при закрытии не уничтожаются, а хранятся в памяти. При последующем входе в такую сцену ее существующий экземпляр будет выведен на экран в том виде, каком она была при выходе. Примером такого случая может быть игровой магазин апгрейдов, войти в который можно из множества мест, и при каждом входе нужно помнить какой именно товар игрок выбрал, или в каком разделе магазина находился.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+A field that controls the lifecycle of the scene. Thing-Engine transitions between scenes through a scene stack (for more details, see [Scene and Modal Object Management.](Development-Basics#flow)). When transitioning to a certain scene B, the current scene A is placed in the scene stack, and when scene B is closed, scene A, which is at the top of the stack, returns to the screen. This allows for organizing a navigation tree through scenes, with deep diving into the scene tree and returning back to the start screen or game menu. Usually, when a scene is closed, it is destroyed, and all objects present in it are released. However, some scenes may require saving their state when returning to them. For such scenes, it is enough to set the isStatic flag in the property editor. Static scenes are not destroyed upon closing but are stored in memory. Upon subsequent entry into such a scene, its existing instance will be displayed on the screen as it was upon exit. An example of such a case could be a game upgrade shop, which can be entered from many places, and each time you enter, you need to remember which item the player chose or which section of the shop they were in.
+
+---
 
 #### isNoStackable
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Поле управляющее временем жизни сцены. Thing-Engine осуществляет переход между сценами через стек сцен (подробнее см. [Управление сценами и модальными объектами.](Development-Basics#flow)). NoStackable сцены не помещаются в стек сцен, и уничтожаются сразу при закрытии текущей NoStackable сцены, либо при открытии новой сцены поверх текущей NoStackable сцены. Это бывает полезно для CutScenes (вводных, сюжетных сцен), которые появляются перед стартом уровня, когда при закрытии уровня необходимо вернуться в игровое меню, а не в CutScene.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+A field that controls the lifecycle of the scene. Thing-Engine transitions between scenes through a scene stack (for more details, see [Scene and Modal Object Management.](Development-Basics#flow)). NoStackable scenes are not placed in the scene stack and are destroyed immediately upon closing the current NoStackable scene or when opening a new scene over the current NoStackable scene. This is useful for CutScenes (introductory, plot scenes) that appear before the start of a level, when upon closing the level, you need to return to the game menu, not to the CutScene.
+
+---
 
 #### backgroundColor
-Тип: 'color'(Fields-Overview#color)
 
-Цвет фона для сцены. Значение данного свойства является числовым, однако в редакторе свойств оно отображается в виде ColorPick кнопки.
-_____________________________________________
+Type: 'color'(Fields-Overview#color)
+
+The background color for the scene. The value of this property is numeric, but in the property editor, it is displayed as a ColorPick button.
+
+---
 
 #### faderType
-Тип: [String](Fields-Overview#String)
 
-Задает эффект перехода между сценами. Как только Thing-Engine получает команду на переход в новую сцену, или закрытие текущей сцены, первым делом на экране появляется специальный анимационный клип MovieClip фейдер, который плавно затеняет экран. В затененном состоянии вызывает смену сцены, и затем плавно открывает новую сцену игроку. Поле *faderType* представляет из себя выпадающий список, со всеми имеющимися в проекте фейдерами. Для javascript кода это поле хранит строку с именем фейдера. [Подробнее про создание фейдеров.](Development-Basics#fader-flow)
+Type: [String](Fields-Overview#String)
 
-_____________________________________________
+Sets the transition effect between scenes. As soon as Thing-Engine receives a command to transition to a new scene or close the current scene, a special animation clip MovieClip fader first appears on the screen, which smoothly shades the screen. In the shaded state, it triggers the scene change and then smoothly opens the new scene to the player. The _faderType_ field is a dropdown list with all the faders available in the project. For JavaScript code, this field stores a string with the fader's name. [More about creating faders.](Development-Basics#fader-flow)
+
+---
 
 #### all
-Тип: [Object]
 
-Не отображается в редакторе свойств сцены, и предназначен для обращения к нему из javascript кода.
+Type: [Object]
 
-Это свойство хранит ссылки на все объекты сцены, имеющие имена. Оно позволяет обратиться к любому объекту на сцене без необходимости искать его в иерархии сцены. Это поле не поддерживается в актуальном состоянии во время жизни сцены, а только перед вызовом и после вызова метода *init*. Если вым в какой-то момент необходимо обновить ссылки на все объекты сцены, вызовите метод сцены _refreshAllObjectRefs(). Который хоть и не документирован отдельно, но является официально поддерживаемым для использования разработчиком.
+Not displayed in the scene property editor and is intended for access from JavaScript code.
 
-В режиме разработки, объект *all* имеет механизм валидации, который выбрасывает ошибку при попытке обратиться к объекту, которого нет на сцене. Либо к объекту, имя которого встречается на сцене более чем один раз. Либо к объекту который присутствовал на сцене при инициализации сцены, но был удаляет во время жизни сцены. Эти проверки добавлены для того, чтобы выявлять ошибки разработки в момент их появления. В финальном билде игры данные проверки отсутствуют. Чтобы проверить наличие в *all* ссылки с заданным именем, используйте `all.hasOwnProperty('object-name')` конструкцию.
-_____________________________________________
-> Дополнительно, компонент *Scene* имеет несколько методов, доступных для переопределения в *javascript*. Эти методы описаны в разделе [Разработка Custom сцен](Custom-Components#custom-scenes-methods).
+This property stores references to all named objects in the scene. It allows you to access any object in the scene without needing to search for it in the scene hierarchy. This field is not maintained in an up-to-date state during the scene's lifecycle, only before and after the _init_ method call. If you need to update references to all objects in the scene at some point, call the scene method \_refreshAllObjectRefs(). Although not documented separately, it is officially supported for developer use.
 
-[<- Предыдущая страница](components.FlyText)
-[Следующая страница ->](components.MobileJoystick)
+In development mode, the _all_ object has a validation mechanism that throws an error when trying to access an object that is not in the scene, or an object whose name appears more than once in the scene, or an object that was present in the scene during initialization but was removed during the scene's lifecycle. These checks are added to identify development errors at the moment they occur. In the final game build, these checks are absent. To check the presence of a reference with a given name in _all_, use the `all.hasOwnProperty('object-name')` construct.
 
-Связанные темы:
-----------------------------
-[Окно Scenes](editor.Scenes)
+---
 
-[Управление сценами и модальными объектами.](Development-Basics#flow)
+> Additionally, the _Scene_ component has several methods available for overriding in _JavaScript_. These methods are described in the section [Developing Custom Scenes](Custom-Components#custom-scenes-methods).
 
-[Свойства, унаследованные от Container](components.Container#name)
+[<- Previous page](components.FlyText.md)
+[Next page ->](components.MobileJoystick.md)
 
-[Разработка своих (Custom) сцен](Custom-Components)
+## Related topics:
 
-[Редактируемые поля](Fields-Overview)
+[Scenes Window](editor.Scenes)
 
+[Scene and Modal Object Management.](Development-Basics#flow)
+
+[Properties inherited from Container](components.Container#name)
+
+[Developing Custom Scenes](Custom-Components)
+
+[Editable Fields](Fields-Overview)
+
+```
+
+```

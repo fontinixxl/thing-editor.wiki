@@ -1,92 +1,105 @@
-Дополнительные функции
-======================
+# Additional Functions
 
 #### assert(condition : Boolean, message : String)
 
-Данная функция расположена в глобальной области видимости, поэтому не требует импорта перед вызовом. Она предназначена для проверки истинности некоторого условия, и выброса сообщения об ошибке, если условие ложно. В релизной сборке игры, все вызовы данной функции вырезаются при помощи простого webpack плагина расположенного в файле *thing-engine/scripts/assert-strip-loader.js*. Вызов функции *assert* должен располагаться в одну строку, иначе при сборке релизного билда assert-strip-loader не сможет правильно удалить вызов.
+This function is located in the global scope, so it does not require an import before calling. It is intended to check the truth of a certain condition and throw an error message if the condition is false. In the game's release build, all calls to this function are stripped out using a simple webpack plugin located in the file _thing-engine/scripts/assert-strip-loader.js_. The call to the _assert_ function should be on one line; otherwise, during the release build, assert-strip-loader will not be able to correctly remove the call.
 
-В Thing-Editor, функция *assert* очень широко используется для проверки правильности типов передаваемых параметров, правильности использования методов, валидации состояния сцены после выполнения сложных операций редактора. Каждый ассерт имеет свой код ошибки и описание в данной документации. [Полный список сообщений об ошибках редактора.](Error-Messages) Техника ассертов является очень эффективным инструментом тестирования и поддержки больших проектов, старайтесь использовать ассерты при разработке своих игровых компонентов, при этом, желательно, чтобы параметр *message* подробно описывал причину ошибки и способ ее исправления.
-
+In Thing-Editor, the _assert_ function is widely used to check the correctness of the types of passed parameters, the correctness of method usage, and the validation of the scene state after performing complex editor operations. Each assert has its own error code and description in this documentation. [Full list of editor error messages.](Error-Messages) The technique of asserts is a very effective tool for testing and supporting large projects, so try to use asserts when developing your game components. It is advisable that the _message_ parameter describes in detail the cause of the error and how to fix it.
 
 ```javascript
-// пример использования
-let t = this.findChildrenByName('label');
-// проверяем является ли найденный объект Текстовым полем. Если нет, будет выброшена ошибка.
-assert(t instanceof Text, "Объект 'label' должен иметь тип Text.");
+// example usage
+let t = this.findChildrenByName("label");
+// check if the found object is a Text field. If not, an error will be thrown.
+assert(t instanceof Text, "The object 'label' must be of type Text.");
 
-t.text = "Мой текст";
+t.text = "My text";
 ```
 
-_____________________________________________
-#### callByPath(path : String, _this : Object)
+---
 
-Находит javascript функцию по пути, указанному в **path**, и вызывает ее. При этом *path*, кроме пути к функции может содержать строковые и числовые параметры, которые будут переданы в найденную функцию при вызове. Метод *callByPath* используется в Thing-Engine для вызова колбеков, привязанных к событиям компонентов. Подробнее о синтаксисе *path* и привязке методов к событиям: [Callback редактор](editor.Properties#call).
+#### callByPath(path : String, \_this : Object)
 
-Параметр **_this** является объектом, который будет взят в качестве корневого объекта, c которого начнется поиск функции, в случае, если *path* начинается с **'this.'**.
+Finds a JavaScript function by the path specified in **path** and calls it. The _path_, besides the path to the function, can contain string and numeric parameters that will be passed to the found function when called. The _callByPath_ method is used in Thing-Engine to call callbacks attached to component events. More about the syntax of _path_ and binding methods to events: [Callback editor](editor.Properties#call).
+
+The **\_this** parameter is an object that will be taken as the root object from which the function search will begin if the _path_ starts with **'this.'**.
+
 ```javascript
-// пример использования
+// example usage
 import callByPath from "thing-editor/js/engine/utils/call-by-path.js";
 
 callByPath(this.myEditableCallbackPath, this);
 ```
-_____________________________________________
-#### getValueByPath(path : String, _this : Object)
 
-Находит javascript переменную по пути, указанному в **path**, и возвращает ее значение. Если найденное значение является функцией, то эта функция будет вызвана, а результат ее выполнения будет возвращен вместо самой функции. Метод *getValueByPath* используется в Thing-Engine для привязки компонентов к источникам данных. Подробнее о синтаксисе *path* : [Data-Path редактор](editor.Properties#data-path).
+---
 
-Если в цепочке значений встретится пустое или не существующее значение, то первое пустое значение либо undefined будет возвращено в качестве результата.
+#### getValueByPath(path : String, \_this : Object)
 
-Параметр **_this** является объектом, который будет взят в качестве корневого объекта, c которого начнется поиск функции, в случае, если *path* начинается с **'this.'**.
+Finds a JavaScript variable by the path specified in **path** and returns its value. If the found value is a function, then this function will be called, and the result of its execution will be returned instead of the function itself. The _getValueByPath_ method is used in Thing-Engine to bind components to data sources. More about the syntax of _path_: [Data-Path editor](editor.Properties#data-path).
+
+If an empty or non-existent value is encountered in the value chain, the first empty value or undefined will be returned as the result.
+
+The **\_this** parameter is an object that will be taken as the root object from which the function search will begin if the _path_ starts with **'this.'**.
+
 ```javascript
-// пример использования
+// example usage
 import getValueByPath from "thing-editor/js/engine/utils/get-value-by-path.js";
 
 this.text = getValueByPath(this.myEditableDataPath, this);
 ```
-_____________________________________________
-#### setValueByPath(path : String, value: *, _this : Object)
 
-Находит javascript переменную по пути, указанному в **path**, и присваивает ей значение **value**. 
-Параметр **_this** является объектом, который будет взят в качестве корневого объекта, c которого начнется поиск функции, в случае, если *path* начинается с **'this.'**.
+---
 
-Основное назначение данного метода - возможность установить значение переменной из ключевого кадра анимации или [onClick](components.Button#onClick) события кнопки. Подробнее см. [Callback редактор](editor.Properties#call)
+#### setValueByPath(path : String, value: \*, \_this : Object)
+
+Finds a JavaScript variable by the path specified in **path** and assigns it the **value**.
+The **\_this** parameter is an object that will be taken as the root object from which the function search will begin if the _path_ starts with **'this.'**.
+
+The main purpose of this method is the ability to set a variable's value from an animation keyframe or [onClick](components.Button#onClick) button event. See more: [Callback editor](editor.Properties#call)
+
 ```javascript
-// пример использования
+// example usage
 import setValueByPath from "thing-editor/js/engine/utils/get-value-by-path.js";
 
 this.text = setValueByPath(this.myEditableDataPath, this);
 ```
-_____________________________________________
+
+---
+
 #### stepTo(value : Number, targetValue : Number, step : Number)
-**Возвращаемый тип:** Number
 
-Приближает некоторое числовое значение *value* к заданному целевому значению *targetValue* на заданный шаг *step*.
+**Return type:** Number
 
-``` javascript
+Approaches a certain numerical value _value_ to a given target value _targetValue_ by a specified step _step_.
+
+```javascript
 import { stepTo } from "thing-editor/js/engine/utils/utils.js";
-this.xSpeed = stepTo(this.xSpeed, 0, 1.0); // приблизить this.xSpeed к нулю на единицу.
+this.xSpeed = stepTo(this.xSpeed, 0, 1.0); // approach this.xSpeed to zero by one unit.
 ```
-_____________________________________________
+
+---
+
 #### stepToR(angle : Number, targetAngle : Number, step : Number)
-**Возвращаемый тип:** Number
 
-Приближает угол *angle* заданный в радианах, к заданному целевому углу *targetAngle* в радианах, на заданный шаг *step* радиан. Отличие этого метода от [stepTo](#stepTo) в том, что 0 и 2 * PI (полная окружность) считаются одним и тем же углом, и приближение ведется к ближайшему от исходного угла. Метод удобен для поворота игрового объекта в некотором направлении по кратчайшему пути.
+**Return type:** Number
 
-``` javascript
+Approaches an angle _angle_ given in radians to a specified target angle _targetAngle_ in radians by a specified step _step_ in radians. The difference of this method from [stepTo](#stepTo) is that 0 and 2 \* PI (full circle) are considered the same angle, and the approach is made to the nearest from the original angle. The method is convenient for rotating a game object in a certain direction by the shortest path.
+
+```javascript
 import { stepToR } from "thing-editor/js/engine/utils/utils.js";
 this.rotation = stepToR(this.rotation, 0, 1.0);
 ```
 
-_____________________________________________
+---
+
 #### deepClone(val : any)
-**Возвращаемый тип:** any
 
-Создает точную копию объекта. Это метод полезен при сохранении объектов в хранилище игровых настроек [game.settings](Game#settings);
+**Return type:** any
 
+Creates an exact copy of an object. This method is useful for saving objects in the game settings storage [game.settings](Game#settings);
 
-[<- Предыдущая страница](utils.Sound)
-[Следующая страница ->](Error-Messages)
+[<- Previous page](utils.Sound.md)
+[Next page ->](utils/Error-Messages.md)
 
-Связанные темы:
-----------------------------
-[Общая информация для Javascript разработчика](Development-Basics)
+## Related topics:
+
+[General information for JavaScript developers](Development-Basics)

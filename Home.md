@@ -1,33 +1,32 @@
-Welcome to the *Thing-Editor* wiki!
---------------------------------------------------
+## Welcome to the _Thing-Editor_ wiki!
 
 Documentation producing just started, and at very beginning its will be finished in russian only.
 English version will be next.
 
-___
+---
 
-Добро пожаловать в справку по *Thing-Editor*. Визуальному игровому редактору основанному на [pixi.js](https://www.pixijs.com/)
-----------------------------------------
+## Welcome to the _Thing-Editor_ documentation. A visual game editor based on [pixi.js](https://www.pixijs.com/)
 
-**Данная документация полностью интегрирована с Thing-Editor.** В редакторе кликните любой элемент который вы видите и нажмите **F1** для автоматического перехода к соответствующему разделу справки.
+**This documentation is fully integrated with Thing-Editor.** In the editor, click any element you see and press **F1** to automatically navigate to the corresponding section of the documentation.
 
-Список терминов, часто используемых в документации:
----------------------------------------------------
+## List of terms frequently used in the documentation:
 
-**Разработчик** - пользователь Thing-Editor, разрабатывающий в нем игру (приложение). Предполагается, что в этой роли выступает читатель данного руководства.
+**Developer** - a user of Thing-Editor, developing a game (application) in it. It is assumed that the reader of this guide is in this role.
 
-**Игрок** - пользователь игры (конечного продукта) созданной в Thing-Editor.
+**Player** - a user of the game (final product) created in Thing-Editor.
 
+[Next page ->](editor/editor.Overview.md)
 
-[Следующая страница ->](editor.Overview)
+## Related topics:
 
+[Game editor interface](editor.Overview)
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+[General information for Javascript developers](Development-Basics)
 
-[Общая информация для Javascript разработчика](Development-Basics)
-
-[Разработка Custom компонентов (игровых объектов)](Custom-Components)
+[Developing Custom components (game objects)](Custom-Components)
 
 [PIXI.js](https://pixijs.download/dev/docs/)
+
+```
+
+```

@@ -1,28 +1,31 @@
-Окно Уведомлений (Notifications)
-======================
+# Notifications Window
 
-Окно *Уведомлений* открывается автоматически, при появлении новых уведомлений, и имеет вид, представленный на Рис. 1.
+The _Notifications_ window opens automatically when new notifications appear and looks as shown in Fig. 1.
 
-![Уведомления](img/notifications.jpg)
+![Notifications](img/notifications.jpg)
 
-Рис. 1
+Fig. 1
 
-В данном окне отображаются предупреждения редактора.
-При клике по строке предупреждения, будет автоматически выделен объект сцены, и его редактируемое свойство, в котором проблема обнаружена, либо будет произведено автоматическое исправление проблемы, если это возможно.
+This window displays editor warnings.
+Clicking on a warning line will automatically highlight the scene object and its editable property where the issue was found, or the issue will be automatically fixed if possible.
 
-В случае, если объект, в котором проблема обнаружилась, не доступен для выделения в дереве с цены, будет показано соответствующее уведомление.
+If the object with the issue cannot be selected in the scene tree, a corresponding notification will be shown.
 
-Каждая строка в списке уведомлений имеет кнопку открытия справки **"?"**, с горячей клавишей F1. Нажатие этой кнопки откроет новое окно с подробным описанием проблемы и рекомендациями по ее устранению.
+Each line in the notification list has a help button **"?"**, with the F1 hotkey. Pressing this button will open a new window with a detailed description of the issue and recommendations for resolving it.
 
-После устранения проблемы, отдельное предупреждение можно скрыть - нажатием кнопки закрытия **"×"**, расположенной справа от каждого уведомления.
+After resolving the issue, an individual warning can be hidden by pressing the close button **"×"**, located to the right of each notification.
 
-Уведомления объединены в две группы: **Errors** (Ошибки), и **Warnings** (Предупреждения). Только уведомления группы *Errors*, являются критическими для правильной работы игры, однако, рекомендуется устранять причины для любых предупреждений, сразу при их возникновении.
+Notifications are grouped into two categories: **Errors**, and **Warnings**. Only notifications in the _Errors_ group are critical for the correct operation of the game; however, it is recommended to address the causes of any warnings as soon as they arise.
 
-[<- Предыдущая страница](editor.TileEditor)
-[Следующая страница ->](Components-Overview)
+[<- Previous page](editor.TileEditor.md)
+[Next page ->](editor/Components-Overview.md)
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+## Related topics:
 
-[Сообщения об ошибках](Error-Messages)
+[Game Editor Interface](editor.Overview)
+
+[Error Messages](Error-Messages)
+
+```
+
+```

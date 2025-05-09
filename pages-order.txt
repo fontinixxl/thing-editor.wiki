@@ -1,82 +1,76 @@
 
 Home.md
 
+editor/editor.Overview.md
+editor/editor.MainMenu.md
+
+editor/editor.Viewport.md
+editor/editor.SceneTree.md
+editor/editor.Properties.md
+
+editor/editor.Classes.md
+editor/editor.Prefabs.md
+
+editor/editor.Timeline.md
 
 
+editor/editor.Scenes.md
+editor/editor.Sounds.md
 
-
-editor\editor.Overview.md
-editor\editor.MainMenu.md
-
-editor\editor.Viewport.md
-editor\editor.SceneTree.md
-editor\editor.Properties.md
-
-editor\editor.Classes.md
-editor\editor.Prefabs.md
-
-editor\editor.Timeline.md
-
-
-editor\editor.Scenes.md
-editor\editor.Sounds.md
-
-editor\editor.Text.md
-editor\editor.Textures.md
-editor\editor.TileEditor.md
-editor\editor.Notifications.md
-
-
+editor/editor.Text.md
+editor/editor.Textures.md
+editor/editor.TileEditor.md
+editor/editor.Notifications.md
 
 Components-Overview.md
 
-components\components.Container.md
-components\components.Sprite.md
-components\components.DSprite.md
-components\components.MovieClip.md
-components\components.Text.md
-components\components.MultilineText.md
-components\components.Button.md
-components\components.Label.md
-components\components.Shape.md
-components\components.Fill.md
-components\components.Spawner.md
-components\components.SpawnerRing.md
-components\components.BGMusic.md
-components\components.NineSlicePlane.md
-components\components.SelectionHighlighter.md
-components\components.ScrollLayer.md
-components\components.ClickOutsideTrigger.md
-components\components.PrefabReference.md
-components\components.Trigger.md
-components\components.StaticTrigger.md
-components\components.Scissors.md
-components\components.Mask.md
-components\components.TextInput.md
-components\components.OrientationTrigger.md
-components\components.Resizer.md
-components\components.NumberInput.md
-components\components.ProgressBar.md
-components\components.Tilemap.md
-components\components.FlyText.md
-components\components.Scene.md
-components\components.MobileJoystick.md
-components\components.HTMLOverlay.md
-components\components.Spine.md
-components\components.SceneLinkedRequest.md
-components\components.SceneLinkedPromise.md
-components\components.Delay.md
-components\components.BitmapText.md
-components\components.ParticleContainer.md
+components/components.Container.md
+components/components.Sprite.md
+components/components.DSprite.md
+components/components.MovieClip.md
+components/components.Text.md
+components/components.MultilineText.md
+components/components.Button.md
+components/components.Label.md
+components/components.Shape.md
+components/components.Fill.md
+components/components.Spawner.md
+components/components.SpawnerRing.md
+components/components.BGMusic.md
+components/components.NineSlicePlane.md
+components/components.SelectionHighlighter.md
+components/components.ScrollLayer.md
+components/components.ClickOutsideTrigger.md
+components/components.PrefabReference.md
+components/components.Trigger.md
+components/components.StaticTrigger.md
+components/components.Scissors.md
+components/components.Mask.md
+components/components.TextInput.md
+components/components.OrientationTrigger.md
+components/components.Resizer.md
+components/components.NumberInput.md
+components/components.ProgressBar.md
+components/components.Tilemap.md
+components/components.FlyText.md
+components/components.Scene.md
+components/components.MobileJoystick.md
+components/components.HTMLOverlay.md
+components/components.Spine.md
+components/components.SceneLinkedRequest.md
+components/components.SceneLinkedPromise.md
+components/components.Delay.md
+components/components.BitmapText.md
+components/components.ParticleContainer.md
 
 
 ProjectSettings.md
 
-development\Development-Basics.md
-development\Custom-Components.md
-development\Fields-Overview.md
-development\VSCode.settings.md
-development\tileMapProcessor.md
+development/Development-Basics.md
+development/Custom-Components.md
+development/Fields-Overview.md
+development/VSCode.settings.md
+development/tileMapProcessor.md
 
 
 
@@ -85,8 +79,8 @@ development\tileMapProcessor.md
 Game.md
 Lib.md
 
-utils\utils.L.md
-utils\utils.Sound.md
-utils\utils.md
+utils/utils.L.md
+utils/utils.Sound.md
+utils/utils.md
 
 Error-Messages.md

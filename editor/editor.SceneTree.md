@@ -1,102 +1,119 @@
-Окно дерева сцены (Scene Tree)
-======================
+# Scene Tree Window
 
-По умолчанию, окно Дерева Сцены расположено в левом верхнем углу окна редактора, и имеет вид, представленный на Рис. 1.
+By default, the Scene Tree window is located in the upper left corner of the editor window and appears as shown in Figure 1.
 
-![Окно дерева сцены](img/scene-tree.jpg)
+![Scene Tree Window](img/scene-tree.jpg)
 
-Рис. 1
+Figure 1
 
-Работа с узлами дерева сцены
-----------------------------------------
-Основное пространство Дерева сцены занимают вложенные в друг друга узлы сцены (экранные объекты). Это напоминает дерево файлов и папок вашего компьютера, только вместо каждой паки - один экранный объект, находящийся на данной сцене. У каждой сцены имеется один корневой объект - сама сцена, и вложенные в нее дочерние экранные объекты. Любой из экранных объектов может иметь свои дочерние объекты.
-Если узел сцены имеет дочерние узлы, в правой его части появляется символ каретки **▸**, в виде треугольника, клик по которой раскрывает, либо сворачивает список дочерних узлов. Клик по каретке с зажатой клавишей *Alt* раскрывает все вложенные дочерние объекты рекурсивно.
+## Working with Scene Tree Nodes
 
-При клике по узлу сцены он выделяется на игровом экране и подсвечивается мерцающим желтым контуром. При этом в [окне редактируемых свойств](editor.Properties) отображаются свойства выделенного объекта.
+The main space of the Scene Tree is occupied by scene nodes (screen objects) nested within each other. This resembles the file and folder tree on your computer, except that each folder is a screen object located on the scene. Each scene has one root object - the scene itself, and child screen objects nested within it. Any of the screen objects can have its own child objects. If a scene node has child nodes, a caret symbol **▸** appears on its right side, in the form of a triangle, clicking on which expands or collapses the list of child nodes. Clicking on the caret while holding the _Alt_ key expands all nested child objects recursively.
 
-Дерево сцены поддерживает групповое выделение. Клик по узлу с зажатой клавишей Ctrl добавляет, либо удаляет отдельный объект в выделенную группу, а клик с зажатой клавишей Shift, выделяет все объекты, находящиеся в дереве между кликнутым объектом, и объектом кликнутым до него. Ctrl + Shift, зажатые одновременно, выделяют при клике группу объектов, не снимая выделения с уже выделенных объектов.
+When you click on a scene node, it is highlighted on the game screen and outlined with a flashing yellow border. At the same time, the properties of the selected object are displayed in the [editable properties window](editor.Properties).
 
-Двойной клик по узлу сцены, открывает для редактирования *javascript* код, в котором описана логика данного объекта. *javascript* файл открывается в текстовом редакторе, привязанном в вашей системе по умолчанию для *.js* файлов.
+The Scene Tree supports group selection. Clicking on a node while holding the Ctrl key adds or removes a single object to/from the selected group, and clicking while holding the Shift key selects all objects located in the tree between the clicked object and the object clicked before it. Ctrl + Shift, held simultaneously, selects a group of objects when clicked without deselecting already selected objects.
 
+Double-clicking on a scene node opens the _javascript_ code for editing, in which the logic of this object is described. The _javascript_ file opens in the text editor associated by default in your system for _.js_ files.
 
-Кнопки редактирования дерева сцены
-----------------------------------------
-Кнопки, с помощью которых производятся копирование, вставка, удаление и другие манипуляции с выделенными объектами сцены расположены в левой части *Окна Дерева Сцены* (Рис. 1). Каждая кнопка имеет подсказку, отображаемую при наведении на нее курсора мыши. Все кнопки описаны  в порядке их расположения, сверху вниз:
+## Scene Tree Editing Buttons
+
+The buttons used for copying, pasting, deleting, and other manipulations with selected scene objects are located on the left side of the _Scene Tree Window_ (Figure 1). Each button has a tooltip displayed when you hover over it with the mouse cursor. All buttons are described in order from top to bottom:
 
 ##### ![Bring selected up](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/bring-up.png) - Bring selected up
 
-Перемещает выделенный объект на самый верх контейнера. При этом на игровом экране объект уходит на задний план, среди объектов, соседствующих с ним в контейнере.
-_____________________________________________
+Moves the selected object to the top of the container. On the game screen, the object moves to the background among the objects adjacent to it in the container.
+
+---
+
 ##### ![Move selected up](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/move-up.png) - Move selected up
 
-Перемещает выделенный объект внутри контейнера на один шаг (слой) выше.
-_____________________________________________
+Moves the selected object one step (layer) higher within the container.
+
+---
+
 ##### ![Move selected down](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/move-down.png) - Move selected down
 
-Перемещает выделенный объект внутри контейнера на один шаг (слой) ниже.
-_____________________________________________
+Moves the selected object one step (layer) lower within the container.
+
+---
+
 ##### ![Bring selected down](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/bring-down.png) - Bring selected down
 
-Перемещает выделенный объект в самый низ контейнера. При этом на игровом экране объект уходит на передний план, среди объектов, соседствующих с ним в контейнере.
-_____________________________________________
+Moves the selected object to the bottom of the container. On the game screen, the object moves to the foreground among the objects adjacent to it in the container.
+
+---
+
 ##### ![Copy selected in to clipboard](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/copy.png) - Copy selected in to clipboard (Ctrl + C)
 
-Копирует выделенные объекты в буфер обмена.
-Данное копирование не затрагивает содержимое системного буфера обмена, и доступно только в Thing-Editor.
-_____________________________________________
+Copies the selected objects to the clipboard. This copying does not affect the contents of the system clipboard and is only available in Thing-Editor.
+
+---
+
 ##### ![Cut selected](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/cut.png) - Cut selected (Ctrl + X)
 
-Вырезает выделенные объекты в буфер обмена.
-Данная операция не затрагивает содержимое системного буфера обмена.
-_____________________________________________
+Cuts the selected objects to the clipboard. This operation does not affect the contents of the system clipboard.
+
+---
+
 ##### ![Paste](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/paste.png) - Paste (Ctrl + V)
 
-Вставляет объекты, содержащиеся в буфере обмена в текущий выделенный контейнер, либо в корень сцены, если ни одного объекта не выделено.
-_____________________________________________
+Pastes the objects contained in the clipboard into the currently selected container, or into the root of the scene if no objects are selected.
+
+---
+
 ##### ![Paste wrap](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/paste-wrap.png) - Paste wrap
 
-Оборачивает выделенные объекты, контейнером из буфера обмена.
-В буфере обмена, при этом, должен находиться только один объект (дочерние объекты в нем допустимы), а выделенные оборачиваемые объекты должны иметь общий родительский контейнер.
-_____________________________________________
+Wraps the selected objects with a container from the clipboard. The clipboard should contain only one object (child objects within it are allowed), and the selected objects to be wrapped must have a common parent container.
+
+---
 
 ##### ![Remove selected](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/paste-wrap.png) - Remove selected (Del)
 
-Удаляет выделенные объекты со сцены.
-_____________________________________________
+Deletes the selected objects from the scene.
+
+---
+
 ##### ![Clone](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/clone.png) - Clone selected (Ctrl + D)
 
-Создает копию выделенного объекта. При этом копия смещается на 10 пикселей вниз, для того, чтобы исходный объект ее не перекрывал.
-_____________________________________________
+Creates a copy of the selected object. The copy is shifted 10 pixels down so that the original object does not overlap it.
+
+---
 
 ##### ![Unwrap](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/unwrap.png) - Remove selected (Del)
 
-Удаляет выделенный объект, однако при этом, его дочерние объекты остаются на сцене на месте удаленного объекта. Глобальное положение дочерних объектов на игровом экране сохраняется неизменным.
-_____________________________________________
+Deletes the selected object, but its child objects remain on the scene in place of the deleted object. The global position of the child objects on the game screen remains unchanged.
+
+---
 
 ##### ![Export selected](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/export-selected.png) - Export selected
 
-Сохраняет выделенный объект в виде *png* изображения. Изображение имеет х4 размер, для того чтобы скомпенсировать возможные потери качества. Данная опция является экспериментальной.
-_____________________________________________
+Saves the selected object as a _png_ image. The image is x4 in size to compensate for possible quality loss. This option is experimental.
+
+---
 
 ##### ![Isolate selected](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/isolate-selected.png) - Isolate selected (Ctrl + I)
 
-Изолирует выделенный объект для удобного редактирования. Это бывает удобно в сложных сценах, для фокусировки на конкретном объекте. Другие объекты сцены скрываются до тех пор, пока не будет произведен выход из режима изоляции повторным нажатием данной кнопки.
+Isolates the selected object for convenient editing. This is useful in complex scenes to focus on a specific object. Other scene objects are hidden until you exit isolation mode by pressing this button again.
 
 <a id="search-in-tree" class="anchor" href="#search-in-tree" aria-hidden="true"></a>
-Поиск по дереву сцены
-----------------------------------------
-В верхней части дерева сцены расположено текстовое поле ввода "Search". При редактировании текста в данном поле, либо при нажатии клавиши *Enter*, когда фокус ввода находится на данном поле, осуществляется циклический текстовый поиск по дереву сцены.
-Данный поиск проверяет имена и все свойства объектов на совпадение. В том числе производится поиск в [Timeline](editor.Timeline) для всех анимированных объектов [MovieClip](components.MovieClip). Подробнее см. [Редактор анимаций](editor.Timeline).
+Search in Scene Tree
 
-Для поиска объектов по типу, используйте [кнопки поиска по типу](editor.Classes#search) в [Окне Компонентов](editor.Classes).
+---
 
-> Так как все сцены и префабы хранятся в виде *.json* файлов, имеющий текстовый формат, вы можете использовать текстовый редактор для глобального поиска нужного вам текста, по всему проекту. По местоположению найденного текста, можно сделать вывод о имени *сцены* или *префаба*, в которых он находятся, и о местоположении объекта, содержащего найденный текст.
+At the top of the scene tree is the "Search" text input field. When editing text in this field or pressing the _Enter_ key while the input focus is on this field, a cyclic text search is performed through the scene tree. This search checks object names and all properties for matches. It also searches in the [Timeline](editor.Timeline) for all animated [MovieClip](components.MovieClip) objects. For more details, see [Animation Editor](editor.Timeline).
 
+To search for objects by type, use the [type search buttons](editor.Classes#search) in the [Components Window](editor.Classes).
 
+> Since all scenes and prefabs are stored as _.json_ files, which have a text format, you can use a text editor for a global search of the text you need throughout the project. From the location of the found text, you can infer the name of the _scene_ or _prefab_ in which it is located and the location of the object containing the found text.
 
-[<- Предыдущая страница](editor.Viewport)
-[Следующая страница ->](editor.Properties)
+[<- Previous page](editor.Viewport.md)
+[Next page ->](editor.Properties.md)
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+## Related topics:
+
+[Game Editor Interface](editor.Overview)
+
+```
+
+```

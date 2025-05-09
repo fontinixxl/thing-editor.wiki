@@ -1,43 +1,44 @@
-Окно Текстовых ресурсов (Text Editor)
-======================
+# Text Resources Window (Text Editor)
 
-Окно *Текстовых ресурсов* открывается кнопкой  [Open Text Editor](editor.MainMenu#open-text-editor) в [главном меню](editor.MainMenu) ( горячая клавиша Ctrl + E ), и имеет вид, представленный на Рис. 1.
+The _Text Resources_ window opens with the [Open Text Editor](editor.MainMenu#open-text-editor) button in the [main menu](editor.MainMenu) (shortcut Ctrl + E) and appears as shown in Fig. 1.
 
-![Редактор текстовых ресурсов](img/text-editor.jpg)
+![Text Resources Editor](img/text-editor.jpg)
 
-Рис. 1
+Fig. 1
 
-В данном окне отображена таблица текстовых ресурсов, имеющихся в игре.
+This window displays a table of text resources available in the game.
 
-В первом столбце таблицы отображены *ключи перевода*, по которым осуществляется доступ к тексту, через установку поля [translatableText](#translatableText), компонента [Text](components.Text), либо вызовом *javascript* метода локализации [L](utils.L#lkey--string-value1--string-value2--string).
+The first column of the table displays _translation keys_, which are used to access the text by setting the [translatableText](#translatableText) field of the [Text](components.Text) component, or by calling the localization _javascript_ method [L](utils.L#lkey--string-value1--string-value2--string).
 
-Клик по *ключу перевода*, с зажатой клавишей *Ctrl*, копирует ключ в буфер обмена.
-Двойной клик по ключу открывает диалог переименования ключа, а клик правой кнопкой мыши удаляет ключ из таблицы, с предварительным запросом подтверждения на удаление ключа.
+Clicking on a _translation key_ while holding the _Ctrl_ key copies the key to the clipboard. Double-clicking on a key opens a key renaming dialog, and right-clicking deletes the key from the table, with a prior confirmation request for key deletion.
 
-Ключи перевода объединены в группы. Клик по заголовку группы сворачивает, либо разворачивает группу. Ключи группируются путем добавления в название ключа одного или нескольких префиксов, отделенных символом точка **"."**. Например: **settings.group1.text1**
+Translation keys are grouped. Clicking on a group header collapses or expands the group. Keys are grouped by adding one or more prefixes to the key name, separated by a dot **"."**. For example: **settings.group1.text1**
 
-Последующие столбцы таблицы содержат редактируемый текст, соответствующий ключу перевода, для каждого языка, добавленного в игру.
+The subsequent columns of the table contain editable text corresponding to the translation key for each language added to the game.
 
-Добавление ключей перевода
-----------------------------------------
-В верхней части окна *Текстовых ресурсов*, находится зеленая кнопка **"+ Add translatable KEY..."**. При её нажатии открывается диалог ввода имени ключа. При этом по умолчанию, в поле ввода имени будет добавлен префикс, если он указан в настройках проекта [__localesNewKeysPrefix](ProjectSettings#__localesnewkeysprefix--string). Имя ключа должно быть уникальным, и может содержать символ точку, для объединения ключей в группы.
-После подтверждения ввода, новый ключ будет добавлен в таблицу, и фокус ввода переместится на редактирование текста, соответствующего созданному ключу.
+## Adding Translation Keys
 
-Поле добавления ключа перевода в таблицу, он становится доступным для выбора в выпадающем списке поля [translatableText](#translatableText), компонента [Text](components.Text).
+At the top of the _Text Resources_ window, there is a green button **"+ Add translatable KEY..."**. Clicking it opens a dialog for entering the key name. By default, a prefix will be added to the input field if specified in the project settings [\_\_localesNewKeysPrefix](ProjectSettings#__localesnewkeysprefix--string). The key name must be unique and may contain a dot to group keys. After confirming the input, the new key will be added to the table, and the input focus will move to editing the text corresponding to the created key.
 
-Добавление языков
-----------------------------------------
-В верхней части окна *Текстовых ресурсов*, находится кнопка **"+ Add language..."**. При её нажатии открывается диалог ввода двухбуквенного идентификатора языка. Браузер поддерживает автоматическое определение языка игры, в соответствии с предпочитаемыми языками игрока. В случае, если ни один из языков, предпочитаемых игроком не присутствует в игре, будет установлен язык по умолчанию, заданный в настройке проекта [defaultLanguage](ProjectSettings#defaultlanguage--string).
+Once a translation key is added to the table, it becomes available for selection in the dropdown list of the [translatableText](#translatableText) field of the [Text](components.Text) component.
 
-Поле добавления языка в таблицу, он становится доступным в [панели переключения языка](editor.Viewport#language), в [окне игрового экрана](editor.Viewport).
+## Adding Languages
 
-[<- Предыдущая страница](editor.Sounds)
-[Следующая страница ->](editor.Textures)
+At the top of the _Text Resources_ window, there is a button **"+ Add language..."**. Clicking it opens a dialog for entering a two-letter language identifier. The browser supports automatic detection of the game language according to the player's preferred languages. If none of the player's preferred languages are present in the game, the default language set in the project settings [defaultLanguage](ProjectSettings#defaultlanguage--string) will be used.
 
-Связанные темы:
-----------------------------
-[Интерфейс игрового редактора](editor.Overview)
+Once a language is added to the table, it becomes available in the [language switch panel](editor.Viewport#language) in the [game screen window](editor.Viewport).
 
-[Текстовое поле Text](components.Text)
+[<- Previous page](editor.Sounds.md)
+[Next page ->](editor.Textures.md)
 
-[Переключение текущего языка в окне сцены](editor.Viewport#language)
+## Related topics:
+
+[Game Editor Interface](editor.Overview)
+
+[Text Field Text](components.Text)
+
+[Switching the current language in the scene window](editor.Viewport#language)
+
+```
+
+```

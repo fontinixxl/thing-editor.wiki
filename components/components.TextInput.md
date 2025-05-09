@@ -1,78 +1,89 @@
-[компоненты](Components-Overview) : ![Иконка компонента](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/text-input.png) TextInput
-===================================================================
+# [components](Components-Overview) : ![Component Icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/text-input.png) TextInput
 
-Наследуется от [Text](components.Text), и включает в себя все его свойства.
+Inherits from [Text](components.Text), and includes all its properties.
 
-**TextInput** - поле ввода. Компонент для ввода произвольного текста игроком. Пример использования *TextInput* компонента, можно найти в тестовом проекте [thing-project-example](https://github.com/Megabyteceer/thing-project-example), который устанавливается вместе с Thing-Editor в [инструкции по установке](/Megabyteceer/thing-editor#installation). *TextInput* задействован в [префабе](Development-Basics#prefab) 'ui/prompt'
+**TextInput** - input field. A component for entering arbitrary text by the player. An example of using the _TextInput_ component can be found in the test project [thing-project-example](https://github.com/Megabyteceer/thing-project-example), which is installed along with Thing-Editor in the [installation instructions](/Megabyteceer/thing-editor#installation). _TextInput_ is used in the [prefab](Development-Basics#prefab) 'ui/prompt'
 
-Если добавить в *TextInput* дочерний объект с именем *"cursor"*, то это объект будет выравниваться по правому краю текста. Это дает возможность стилизовать курсор и анимировать моргание курсора по усмотрению разработчика. Видимость курсора будет активна только при наличии фокуса ввода на данном поле ввода.
+If you add a child object named _"cursor"_ to _TextInput_, this object will be aligned to the right edge of the text. This allows you to style the cursor and animate the cursor blinking at the developer's discretion. The cursor's visibility will be active only when the input focus is on this input field.
 
-> На мобильных платформах, при активации экранной клавиатуры, игровой экран может быть значительно уменьшен или перекрыт. Это нужно учитывать при использовании *TextInput* компонента.
+> On mobile platforms, when the on-screen keyboard is activated, the game screen may be significantly reduced or covered. This should be taken into account when using the _TextInput_ component.
 
-Редактируемые свойства:
-------------------------
+## Editable properties:
 
 #### maxInputLen
-Тип: [Number](Fields-Overview#Number)
 
-Ограничение длинны вводимого текста. 0 - отключает ограничение.
-_____________________________________________
+Type: [Number](Fields-Overview#Number)
+
+Limits the length of the input text. 0 - disables the limit.
+
+---
+
 #### onChanged
-Тип: [call](Fields-Overview#call)
 
-Поле, позволяющее привязать действие, которое будет вызываться при изменении вводимого игроком текста. Подробнее см. [Callback редактор](editor.Properties#call)
+Type: [call](Fields-Overview#call)
 
-------------------------
+A field that allows you to bind an action that will be called when the text entered by the player changes. For more details, see [Callback editor](editor.Properties#call)
 
-Свойства доступные из Javascript:
-------------------------
+---
+
+## Properties available from Javascript:
 
 #### isFocused
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если фокус ввода находится на данном поле.
-_____________________________________________
+Type: [Boolean](Fields-Overview#Boolean)
+
+Returns _true_ if the input focus is on this field.
+
+---
+
 #### isEmpty
-Тип: [Boolean](Fields-Overview#Boolean)
 
-Возвращает *true*, если поле ввода пустое.
+Type: [Boolean](Fields-Overview#Boolean)
 
+Returns _true_ if the input field is empty.
 
-------------------------
+---
 
-Методы:
-------------------------
+## Methods:
+
 ##### focus ()
 
-Переводит фокус ввода на данное поле. Следует отметить, что клик по самому *TextInput* объекту не активирует фокус ввода. Требуется разместить невидимую кнопку поверх или внутри *TextInput* объекта и привязать [onClick](components.Button#onClick) колбек этой кнопки к методу focus *TextInput* объекта. Такой подход делает управление фокусом более гибким.
-______________________________________________
+Sets the input focus to this field. It should be noted that clicking on the _TextInput_ object itself does not activate the input focus. It is necessary to place an invisible button over or inside the _TextInput_ object and bind the [onClick](components.Button#onClick) callback of this button to the focus method of the _TextInput_ object. This approach makes focus management more flexible.
+
+---
+
 ##### TextInput.prompt (...)
-**параметры:** **title** : String, **message** : String, **defaultValue** = '', **maxLen** = 16, **yesLabel** = null, **onYes** = null, **noLabel** = null, **onNo** = null, **easyClose** = true, **prefab** = 'ui/prompt'
 
-Данный метод вызывает на игровой экран модальный диалог ввода текста. Подробнее: [Модальные объекты](Development-Basics#modals). *TextInput.prompt* метод во многом похож своим действием и параметрами на метод [game.showQuestion](Game#show-question). Однако, вынесен в *TextInput*, так как ввод текста является редким требованием для игр. Так как Thing-Engine не включает исходный код компонентов, не используемых в проекте, в финальный билд игры, код *TextInput.prompt* метода будет вырезан из проекта вместе с неиспользуемым *TextInput*.
+**parameters:** **title** : String, **message** : String, **defaultValue** = '', **maxLen** = 16, **yesLabel** = null, **onYes** = null, **noLabel** = null, **onNo** = null, **easyClose** = true, **prefab** = 'ui/prompt'
 
-**title** - заголовок диалога ввода
-**message** - сообщение диалога ввода
-**defaultValue** - текст по умолчанию, который будет присвоен полю ввода при открытии диалога.
-**maxLen** - максимальная длинна доступная для ввода. Значение будет передано в [maxInputLen](#maxInputLen) поля ввода.
-**yesLabel** - задает текст на кнопке подтверждения ввода. Если параметр пустой, то кнопка будет иметь текст по умолчанию, заданный в [префабе](Development-Basics#prefab) диалога.
-**onYes** - javascript функция - колбек, в которую будет передан введенный пользователем текст.
-**noLabel** - задает текст на кнопке отказа от ввода. Если параметр пустой, то кнопка будет иметь текст по умолчанию, заданный в [префабе](Development-Basics#prefab) диалога.
-**onNo** - javascript функция - колбек, которая будет вызвана при отказе игрока от ввода.
-**easyClose** - включает или выключает возможность быстрого закрытия диалога при клике за пределами диалога.
-**prefab** - имя [префаба](Development-Basics#prefab), который будет использован для диалога ввода. Если поле пустое, то будет использован префаб по умолчанию 'ui/prompt'. Пример реализации данного префаба приведен в тестовом проекте [thing-project-example](https://github.com/Megabyteceer/thing-project-example), который устанавливается вместе с Thing-Editor в [инструкции по установке](/Megabyteceer/thing-editor#installation).
-______________________________________________
+This method calls a modal text input dialog on the game screen. More details: [Modal objects](Development-Basics#modals). The _TextInput.prompt_ method is very similar in action and parameters to the [game.showQuestion](Game#show-question) method. However, it is included in _TextInput_ because text input is a rare requirement for games. Since Thing-Engine does not include the source code of components not used in the project in the final build of the game, the code of the _TextInput.prompt_ method will be removed from the project along with the unused _TextInput_.
 
+**title** - the title of the input dialog
+**message** - the message of the input dialog
+**defaultValue** - the default text that will be assigned to the input field when the dialog is opened.
+**maxLen** - the maximum length available for input. The value will be passed to the [maxInputLen](#maxInputLen) of the input field.
+**yesLabel** - sets the text on the input confirmation button. If the parameter is empty, the button will have the default text set in the dialog [prefab](Development-Basics#prefab).
+**onYes** - javascript function - callback to which the text entered by the user will be passed.
+**noLabel** - sets the text on the input rejection button. If the parameter is empty, the button will have the default text set in the dialog [prefab](Development-Basics#prefab).
+**onNo** - javascript function - callback that will be called when the player refuses to input.
+**easyClose** - enables or disables the ability to quickly close the dialog by clicking outside the dialog.
+**prefab** - the name of the [prefab](Development-Basics#prefab) that will be used for the input dialog. If the field is empty, the default prefab 'ui/prompt' will be used. An example implementation of this prefab is provided in the test project [thing-project-example](https://github.com/Megabyteceer/thing-project-example), which is installed along with Thing-Editor in the [installation instructions](/Megabyteceer/thing-editor#installation).
 
-[<- Предыдущая страница](components.Mask)
-[Следующая страница ->](components.OrientationTrigger)
+---
 
-Связанные темы:
-----------------------------
-[редактор тестовых ресурсов](editor.Text)
+[<- Previous page](components.Mask.md)
+[Next page ->](components.OrientationTrigger.md)
 
-[Свойства, унаследованные от Text](components.Text#text)
+## Related topics:
 
-[Компоненты](Components-Overview)
+[test resources editor](editor.Text)
 
-[Редактируемые поля](Fields-Overview)
+[Properties inherited from Text](components.Text#text)
+
+[Components](Components-Overview)
+
+[Editable fields](Fields-Overview)
+
+```
+
+```
