@@ -66,8 +66,8 @@ Type: [Number](Fields-Overview#Number)
 
 The speed of appearance/disappearance of the HTML block from the screen in seconds.
 
-[<- Previous page](components.MobileJoystick.md)
-[Next page ->](components.Spine.md)
+[<- Previous page](components.MobileJoystick)
+[Next page ->](components.Spine)
 
 ## Related topics:
 

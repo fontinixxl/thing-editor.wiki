@@ -52,8 +52,8 @@ This inherited method can be used for early cancellation of the delay and remova
 
 Immediate execution of the _callback_ handler and removal of the _Delay_ object from the scene.
 
-[<- Previous page](components.SceneLinkedPromise.md)
-[Next page ->](components.BitmapText.md)
+[<- Previous page](components.SceneLinkedPromise)
+[Next page ->](components.BitmapText)
 
 ## Related topics:
 

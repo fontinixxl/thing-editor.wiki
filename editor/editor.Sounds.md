@@ -53,8 +53,8 @@ At the top of the Sound List window, there is a **Profiler** button that opens t
 
 During the game execution, this window displays a table with all the [BGMusic](components.BGMusic) objects created by the game. Each object displays its current state, the name of the sound it is playing, and the current volume as a green bar. Clicking on a row in the table selects the _BGMusic_ object in the scene tree if it is in the active container, or displays information about the container it is in, and selecting it in the scene tree is not possible at the moment.
 
-[<- Previous page](editor.Scenes.md)
-[Next page ->](editor.Text.md)
+[<- Previous page](editor.Scenes)
+[Next page ->](editor.Text)
 
 ## Related Topics:
 

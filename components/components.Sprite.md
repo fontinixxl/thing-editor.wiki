@@ -60,8 +60,8 @@ Type: [String](Fields-Overview#String)
 
 The [pixi.js sprite](https://pixijs.download/dev/docs/PIXI.Sprite.html#blendMode) property responsible for the blending mode for this sprite. In the property editor, this field appears as a dropdown list with multiple modes, however, at the time of writing this documentation, WebGL only supports NORMAL, ADD, MULTIPLY, and SCREEN.
 
-[<- Previous page](components.Container.md)
-[Next page ->](components.DSprite.md)
+[<- Previous page](components.Container)
+[Next page ->](components.DSprite)
 
 ## Related topics:
 

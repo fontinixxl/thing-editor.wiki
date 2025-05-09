@@ -28,8 +28,8 @@ At the top of the _Text Resources_ window, there is a button **"+ Add language..
 
 Once a language is added to the table, it becomes available in the [language switch panel](editor.Viewport#language) in the [game screen window](editor.Viewport).
 
-[<- Previous page](editor.Sounds.md)
-[Next page ->](editor.Textures.md)
+[<- Previous page](editor.Sounds)
+[Next page ->](editor.Textures)
 
 ## Related topics:
 

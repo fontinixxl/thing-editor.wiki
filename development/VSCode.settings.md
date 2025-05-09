@@ -23,8 +23,8 @@ It is assumed that all game projects are located in the _games_ subfolder, where
 
 For highlighting [conditional compilation blocks](Custom-Components#tags), it is recommended to install the [blocks-highlighter](https://marketplace.visualstudio.com/items?itemName=VasiliyKostin.blocks-highlighter) extension, specially developed for working with thing-editor.
 
-[<- Previous page](development/development/Fields-Overview.md)
-[Next page ->](development/development/tileMapProcessor.md)
+[<- Previous page](development/development/Fields-Overview)
+[Next page ->](development/development/tileMapProcessor)
 
 ## Related Topics:
 

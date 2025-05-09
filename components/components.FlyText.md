@@ -41,8 +41,8 @@ Calling this method creates a short flying hint on the screen.
 
 Calling this method for a hint instance created by the [FlyText.flyText](components.FlyText#flytextflytext) method hides the hint before it disappears on its own.
 
-[<- Previous page](components.Tilemap.md)
-[Next page ->](components.Scene.md)
+[<- Previous page](components.Tilemap)
+[Next page ->](components.Scene)
 
 ## Related topics:
 

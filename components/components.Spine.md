@@ -153,8 +153,8 @@ Clears the pool of spine resources. If **spineDataName** is specified, only reso
 
 ---
 
-[<- Previous page](components.HTMLOverlay.md)
-[Next page ->](components.SceneLinkedRequest.md)
+[<- Previous page](components.HTMLOverlay)
+[Next page ->](components.SceneLinkedRequest)
 
 ## Related topics:
 

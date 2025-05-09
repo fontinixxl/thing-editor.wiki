@@ -117,8 +117,8 @@ This method sets _this.isPlaying = false_ for both the _MovieClip_ itself and al
 
 This method allows adding custom icons for keyframes to components inherited from _MovieClip_. The declaration of this method should be wrapped in [conditional compilation tags /// #if EDITOR, /// #endif](Custom-Components#tags)
 
-[<- Previous page](components.DSprite.md)
-[Next page ->](components.Text.md)
+[<- Previous page](components.DSprite)
+[Next page ->](components.Text)
 
 ## Related topics:
 

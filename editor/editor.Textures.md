@@ -50,8 +50,8 @@ Under each texture, its size in pixels is displayed; however, textures with a lo
 
 The "Auto-clean unused textures" button, located at the top of the window, checks for references to the texture in [prefabs](Development-Basics#prefab) or [scenes](Development-Basics#scene). For each texture for which no references are found, a warning [32043](Error-Messages#32043) will be displayed, clicking on which will show the texture image with a suggestion to delete it. Note that a texture may be used in the project from code, such use of the texture cannot be detected automatically.
 
-[<- Previous page](editor.Text.md)
-[Next page ->](editor.TileEditor.md)
+[<- Previous page](editor.Text)
+[Next page ->](editor.TileEditor)
 
 ## Related topics:
 

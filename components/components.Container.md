@@ -252,8 +252,8 @@ A method closely related to the MovieClip component, so its description is in th
 
 > Additionally, the _Container_ component has several methods that do not require a developer's call but are available for overriding in _javascript_. These methods are described in the [Custom Components Development](Custom-Components) section.
 
-[<- Previous page](components/Components-Overview.md)
-[Next page ->](components.Sprite.md)
+[<- Previous page](components/Components-Overview)
+[Next page ->](components.Sprite)
 
 ## Related topics:
 

@@ -21,8 +21,8 @@ Type: [Number](Fields-Overview#Number)
 
 A list of additional containers that are not child containers of the **ClickOutsideTrigger** instance, clicking on which will be considered internal and will not trigger the [onClickOutside](#onClickOutside) event. The values of this field represent one or multiple entries in the [data-path editor](Fields-Overview#data-path) format, separated by commas.
 
-[<- Previous page](components.ScrollLayer.md)
-[Next page ->](components.PrefabReference.md)
+[<- Previous page](components.ScrollLayer)
+[Next page ->](components.PrefabReference)
 
 ## Related topics:
 

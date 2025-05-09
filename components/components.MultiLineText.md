@@ -46,8 +46,8 @@ Type: [Boolean](Fields-Overview#Boolean)
 
 Allows word-breaking.
 
-[<- Previous page](components.Text.md)
-[Next page ->](components.Button.md)
+[<- Previous page](components.Text)
+[Next page ->](components.Button)
 
 ## Related Topics:
 

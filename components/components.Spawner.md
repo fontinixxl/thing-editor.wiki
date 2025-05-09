@@ -107,8 +107,8 @@ Triggers the spawn of a single object according to the spawner settings.
 
 Sets a new value for the [speed](#speed) parameter. This method is intended for controlling particle speed from [MovieClip](components.MovieClip) animations.
 
-[<- Previous page](components.Fill.md)
-[Next page ->](components.SpawnerRing.md)
+[<- Previous page](components.Fill)
+[Next page ->](components.SpawnerRing)
 
 ## Related topics:
 

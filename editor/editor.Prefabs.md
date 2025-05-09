@@ -69,8 +69,8 @@ Input field for searching a prefab by name.
 
 ---
 
-[<- Previous page](editor.Classes.md)
-[Next page ->](editor.Timeline.md)
+[<- Previous page](editor.Classes)
+[Next page ->](editor.Timeline)
 
 ## Related topics:
 

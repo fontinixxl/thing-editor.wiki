@@ -36,8 +36,8 @@ The **owner** parameter can specify the display object to which the created requ
 
 If the _SceneLinkedRequest.fetch_ method is called from the [onShow](Custom-Components#onshow) method of the scene, and the **owner** is specified as the [game.currentFader](Game#currentfader--displayobject) object, the created request will be linked to the fader, and the scene will not start displaying until the request is fully completed. This mechanism is described in more detail in the [SceneLinkedPromise](components.SceneLinkedPromise) section.
 
-[<- Previous page](components.Spine.md)
-[Next page ->](components.SceneLinkedPromise.md)
+[<- Previous page](components.Spine)
+[Next page ->](components.SceneLinkedPromise)
 
 ## Related topics:
 

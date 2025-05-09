@@ -102,8 +102,8 @@ Clears all tiles on the map. Each tile will be assigned an image code of -1;
 
 Returns an array containing information about the type of each tile. The tile type is derived from the image code. The formula for converting the image code to the tile type is set by the developer through the definition of the global object [Tilemap.tileMapProcessor](tileMapProcessor).
 
-[<- Previous page](components.ProgressBar.md)
-[Next page ->](components.FlyText.md)
+[<- Previous page](components.ProgressBar)
+[Next page ->](components.FlyText)
 
 ## Related topics:
 

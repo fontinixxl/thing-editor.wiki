@@ -97,8 +97,8 @@ this.rotation = stepToR(this.rotation, 0, 1.0);
 
 Creates an exact copy of an object. This method is useful for saving objects in the game settings storage [game.settings](Game#settings);
 
-[<- Previous page](utils.Sound.md)
-[Next page ->](utils/Error-Messages.md)
+[<- Previous page](utils.Sound)
+[Next page ->](utils/Error-Messages)
 
 ## Related topics:
 

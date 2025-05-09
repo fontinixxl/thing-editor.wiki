@@ -92,8 +92,8 @@ Updates the counter value from the variable specified in [dataPath](#dataPath) i
 
 ---
 
-[<- Previous page](components.NumberInput.md)
-[Next page ->](components.Tilemap.md)
+[<- Previous page](components.NumberInput)
+[Next page ->](components.Tilemap)
 
 ## Related topics:
 

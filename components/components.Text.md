@@ -184,8 +184,8 @@ Buttons that allow copying the style of the selected text object to an internal 
 
 ---
 
-[<- Previous page](components.MovieClip.md)
-[Next page ->](components.MultilineText.md)
+[<- Previous page](components.MovieClip)
+[Next page ->](components.MultilineText)
 
 ## Related topics:
 

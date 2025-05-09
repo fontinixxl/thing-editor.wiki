@@ -38,8 +38,8 @@ Type: [Number](Fields-Overview#Number)
 
 The value of this property is added to the [rotation](components.Container#rotation) property of the sprite every frame. Thus, if you set the value _rSpeed_ = 0.01 and start the game, the sprite will rotate clockwise at a speed of 0.01 radians per frame (0.6 radians per second). By changing the value of _rSpeed_ we control the speed and direction of the sprite's rotation. 0 will stop the rotation.
 
-[<- Previous page](components.Sprite.md)
-[Next page ->](components.MovieClip.md)
+[<- Previous page](components.Sprite)
+[Next page ->](components.MovieClip)
 
 ## Related topics:
 

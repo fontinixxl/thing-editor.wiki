@@ -179,8 +179,8 @@ Assigning a Type to the Selected Object
 At the very top of the properties editor, the type of the currently selected component is indicated, next to which is the type change button '...'. Pressing this button opens a list of all available types, and scene types will be displayed for the scene.
 When changing the type of an object, the values of fields present in the old type but absent in the newly selected type will be lost, and fields absent in the original type but present in the newly selected type will take default values. The new type will be assigned to all selected objects in the scene. The type change can be undone by pressing (Ctrl + Z), like any operation performed with the scene.
 
-[<- Previous page](editor.SceneTree.md)
-[Next page ->](editor.Classes.md)
+[<- Previous page](editor.SceneTree)
+[Next page ->](editor.Classes)
 
 ## Related topics:
 

@@ -113,8 +113,8 @@ Scrolls the scroll area down with the specified strength. To scroll up, you need
 
 Scrolls the scroll area to the specified **object**, which must be a child object of the scroll area. **callback** - a function that will be called upon completion of the scrolling. The **instantly** parameter indicates whether the scrolling should occur instantly, without animation effect.
 
-[<- Previous page](components.SelectionHighlighter.md)
-[Next page ->](components.ClickOutsideTrigger.md)
+[<- Previous page](components.SelectionHighlighter)
+[Next page ->](components.ClickOutsideTrigger)
 
 ## Related topics:
 

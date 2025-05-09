@@ -80,8 +80,8 @@ Clicking this button will open a new window with documentation most relevant to 
 
 If there are unresolved error notifications on the screen, this button will be unavailable when pressing F1, as each error message has its own help button, which takes higher priority when pressing the F1 hotkey.
 
-[<- Previous page](editor.Overview.md)
-[Next page ->](editor.Viewport.md)
+[<- Previous page](editor.Overview)
+[Next page ->](editor.Viewport)
 
 ## Related topics:
 

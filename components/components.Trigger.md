@@ -152,8 +152,8 @@ In the property editor - this field is a button for quickly centralizing the _Tr
 
 In the property editor - this field is a button that allows you to see how the trigger will look when transitioning to the off state. Pressing the button again or deselecting the trigger returns the trigger to its normal state. In JavaScript, this field is not available.
 
-[<- Previous page](components.PrefabReference.md)
-[Next page ->](components.StaticTrigger.md)
+[<- Previous page](components.PrefabReference)
+[Next page ->](components.StaticTrigger)
 
 ## Related topics:
 

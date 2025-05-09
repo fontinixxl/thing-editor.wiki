@@ -176,8 +176,8 @@ Updates the counter value from the variable specified in [dataPath](#dataPath) i
 
 ---
 
-[<- Previous page](components.Resizer.md)
-[Next page ->](components.ProgressBar.md)
+[<- Previous page](components.Resizer)
+[Next page ->](components.ProgressBar)
 
 ## Related topics:
 

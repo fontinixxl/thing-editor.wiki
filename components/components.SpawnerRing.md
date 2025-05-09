@@ -63,8 +63,8 @@ If the container is not specified, objects will be spawned in the current scene 
 
 Triggers the spawn of a ring of objects.
 
-[<- Previous page](components.Spawner.md)
-[Next page ->](components.BGMusic.md)
+[<- Previous page](components.Spawner)
+[Next page ->](components.BGMusic)
 
 ## Related topics:
 

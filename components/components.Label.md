@@ -95,8 +95,8 @@ return value: String
 
 A static method that formats a number for display in the game. Numbers are grouped in groups of three. This method is used in the label to display numerical values.
 
-[<- Previous page](components.Button.md)
-[Next page ->](components.Shape.md)
+[<- Previous page](components.Button)
+[Next page ->](components.Shape)
 
 ## Related topics:
 

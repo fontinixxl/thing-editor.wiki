@@ -17,8 +17,8 @@ After resolving the issue, an individual warning can be hidden by pressing the c
 
 Notifications are grouped into two categories: **Errors**, and **Warnings**. Only notifications in the _Errors_ group are critical for the correct operation of the game; however, it is recommended to address the causes of any warnings as soon as they arise.
 
-[<- Previous page](editor.TileEditor.md)
-[Next page ->](editor/Components-Overview.md)
+[<- Previous page](editor.TileEditor)
+[Next page ->](editor/Components-Overview)
 
 ## Related topics:
 

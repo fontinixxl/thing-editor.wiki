@@ -62,8 +62,8 @@ The method works similarly to the standard javascript method [Promise.resolve](h
 
 ---
 
-[<- Previous page](components.SceneLinkedRequest.md)
-[Next page ->](components.Delay.md)
+[<- Previous page](components.SceneLinkedRequest)
+[Next page ->](components.Delay)
 
 ## Related topics:
 

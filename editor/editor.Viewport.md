@@ -95,8 +95,8 @@ Switches the game screen to fullscreen mode. To exit fullscreen mode, press the 
 
 > When switching to [prefab editing mode](editor.Prefabs#prefab-edit), the buttons on the left panel of the Game Screen Window are replaced with the prefab editing panel, the buttons of which are described in the section [Prefab Library Window](Development-Basics#prefab).
 
-[<- Previous page](editor.MainMenu.md)
-[Next page ->](editor.SceneTree.md)
+[<- Previous page](editor.MainMenu)
+[Next page ->](editor.SceneTree)
 
 ## Related topics:
 

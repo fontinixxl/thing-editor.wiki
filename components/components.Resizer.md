@@ -54,8 +54,8 @@ Type: [Number](Fields-Overview#Number)
 
 The relative position of the container on the y-axis. The field can take a value from 0 to 1, where 0 is the top edge of the screen, 1 is the bottom edge of the screen, 0.5 is the middle of the screen.
 
-[<- Previous page](components.OrientationTrigger.md)
-[Next page ->](components.NumberInput.md)
+[<- Previous page](components.OrientationTrigger)
+[Next page ->](components.NumberInput)
 
 ## Related topics:
 

@@ -25,8 +25,8 @@ If the method is called with an empty parameter, the selection will be removed, 
 If a string is passed as a parameter, it will be used as a 'data-path' path to the target object.
 When selecting an object for the _SelectionHighlighter_ object, the method [gotoLabelRecursive](components.MovieClip) is called with the label **'select'**.
 
-[<- Previous page](components.NineSlicePlane.md)
-[Next page ->](components.ScrollLayer.md)
+[<- Previous page](components.NineSlicePlane)
+[Next page ->](components.ScrollLayer)
 
 ## Related topics:
 

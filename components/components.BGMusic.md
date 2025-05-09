@@ -111,8 +111,8 @@ Stops playback. Sets [isPlaying](#isPlaying) to _false_;
 
 Resets the current playback position to the very beginning. The [stop](#stop) method only pauses playback without resetting the position.
 
-[<- Previous page](components.SpawnerRing.md)
-[Next page ->](components.NineSlicePlane.md)
+[<- Previous page](components.SpawnerRing)
+[Next page ->](components.NineSlicePlane)
 
 ## Related topics:
 

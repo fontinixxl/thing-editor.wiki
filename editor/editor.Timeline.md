@@ -250,8 +250,8 @@ To create complex animated objects consisting of multiple parts, you need to nes
 You can select multiple [MovieClip](components.MovieClip) objects at once and edit and preview their animations as a group.
 Synchronization of animated objects is achieved by placing labels with the same names in them, allowing all [MovieClip](components.MovieClip) objects with the specified label to start playing the required animation synchronously when the [gotoLabelRecursive](components.MovieClip#gotolabelrecursive-labelname--string) method is called on the root animation object. This approach allows flexibly combining animations by creating specific labels only for part of the nested objects.
 
-[<- Previous page](editor.Prefabs.md)
-[Next page ->](editor.Scenes.md)
+[<- Previous page](editor.Prefabs)
+[Next page ->](editor.Scenes)
 
 ## Related topics:
 

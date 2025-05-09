@@ -100,8 +100,8 @@ Inverts the value of the [soundEnabled](#soundEnabled) field.
 
 Inverts the values of the [soundEnabled](#soundEnabled) and [musicEnabled](#musicEnabled) fields simultaneously.
 
-[<- Previous page](utils.L.md)
-[Next page ->](utils.md)
+[<- Previous page](utils.L)
+[Next page ->](utils)
 
 ## Related Topics:
 

@@ -107,8 +107,8 @@ To search for objects by type, use the [type search buttons](editor.Classes#sear
 
 > Since all scenes and prefabs are stored as _.json_ files, which have a text format, you can use a text editor for a global search of the text you need throughout the project. From the location of the found text, you can infer the name of the _scene_ or _prefab_ in which it is located and the location of the object containing the found text.
 
-[<- Previous page](editor.Viewport.md)
-[Next page ->](editor.Properties.md)
+[<- Previous page](editor.Viewport)
+[Next page ->](editor.Properties)
 
 ## Related topics:
 

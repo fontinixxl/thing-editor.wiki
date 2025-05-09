@@ -99,8 +99,8 @@ Type: [Boolean](Fields-Overview#Boolean)
 
 Setting this field to _true_ turns Shape into a hitArea for its parent object. [More](components.Shape#shape-as-hit-area)
 
-[<- Previous page](components.Label.md)
-[Next page ->](components.Fill.md)
+[<- Previous page](components.Label)
+[Next page ->](components.Fill)
 
 ## Related topics:
 

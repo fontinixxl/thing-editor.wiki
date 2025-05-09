@@ -29,8 +29,8 @@ _tileMapProcessor_ is an object that needs to be assigned to the static variable
 
 > The [Tilemap](components.Tilemap) object does not store information about the type of tiles; the tile type is calculated by its image ID, therefore, the presence of the _imageToType_ method is necessary in Thing-Editor projects using tile maps.
 
-[<- Previous page](development/development/VSCode.settings.md)
-[Next page ->](development/Game.md)
+[<- Previous page](development/development/VSCode.settings)
+[Next page ->](development/Game)
 
 ## Related topics:
 

@@ -38,8 +38,8 @@ The angle in radians in the direction the player has moved this _MobileJoystick_
 
 ---
 
-[<- Previous page](components.Scene.md)
-[Next page ->](components.HTMLOverlay.md)
+[<- Previous page](components.Scene)
+[Next page ->](components.HTMLOverlay)
 
 ## Related topics:
 

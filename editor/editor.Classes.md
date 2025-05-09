@@ -48,8 +48,8 @@ Launches the [new Custom component wizard](Custom-Components#wizard).
 
 ---
 
-[<- Previous page](editor.Properties.md)
-[Next page ->](editor.Prefabs.md)
+[<- Previous page](editor.Properties)
+[Next page ->](editor.Prefabs)
 
 ## Related topics:
 

@@ -3,8 +3,8 @@
 **ParticleContainer** - this component is a complete copy of the regular [container](components.Container), except that [forAllChildren](components.Container#forallchildrencallback--function) and [gotoLabelRecursivecomponents.Container#gotolabelrecursive-labelname--string) of this component are overridden with empty methods for optimization purposes.
 The main purpose of _ParticleContainer_ is the target container for the [Spawner](components.Spawner) component.
 
-[<- Previous page](components.BitmapText.md)
-[Next page ->](components/ProjectSettings.md)
+[<- Previous page](components.BitmapText)
+[Next page ->](components/ProjectSettings)
 
 ## Related topics:
 

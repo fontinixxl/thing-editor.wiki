@@ -38,8 +38,8 @@ A method that sets the [enabled](#enabled) field to _true_ and enables clipping.
 
 A method that sets the [enabled](#enabled) field to _false_ and disables clipping.
 
-[<- Previous page](components.StaticTrigger.md)
-[Next page ->](components.Mask.md)
+[<- Previous page](components.StaticTrigger)
+[Next page ->](components.Mask)
 
 ## Related topics:
 

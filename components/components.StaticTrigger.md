@@ -21,8 +21,8 @@ Type: [Boolean](Fields-Overview#Boolean)
 
 Inverts the value read from [dataPath](#dataPath)
 
-[<- Previous page](components.Trigger.md)
-[Next page ->](components.Scissors.md)
+[<- Previous page](components.Trigger)
+[Next page ->](components.Scissors)
 
 ## Related topics:
 

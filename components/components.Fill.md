@@ -186,8 +186,8 @@ Crops the image on the top and bottom. The sizes of the cropped fields are set i
 
 ---
 
-[<- Previous page](components.Shape.md)
-[Next page ->](components.Spawner.md)
+[<- Previous page](components.Shape)
+[Next page ->](components.Spawner)
 
 ## Related topics:
 

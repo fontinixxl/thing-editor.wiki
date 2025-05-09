@@ -36,8 +36,8 @@ In the properties editor, this field is a button for quickly centralizing the ob
 
 Service fields, available in the properties editor for read-only. They store portrait and landscape values for switchable fields. Access to these fields from javascript is usually not necessary.
 
-[<- Previous page](components.TextInput.md)
-[Next page ->](components.Resizer.md)
+[<- Previous page](components.TextInput)
+[Next page ->](components.Resizer)
 
 ## Related topics:
 

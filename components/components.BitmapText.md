@@ -116,8 +116,8 @@ The width of the text field is limited by setting its _scale.x_ and _scale.y_, m
 
 In the properties editor, this field appears as a button for quick access to the [text resource editor](editor.Text). When clicked, it will transition to editing the text resource linked to this _Text_ object (when the [translatableText](#translatableText) field is set), or it will open a dialog to create a new text resource if the [translatableText](#translatableText) field is not set. This field is not available in JavaScript.
 
-[<- Previous page](components.Delay.md)
-[Next page ->](components.ParticleContainer.md)
+[<- Previous page](components.Delay)
+[Next page ->](components.ParticleContainer)
 
 ## Related topics:
 

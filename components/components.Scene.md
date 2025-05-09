@@ -54,8 +54,8 @@ In development mode, the _all_ object has a validation mechanism that throws an 
 
 > Additionally, the _Scene_ component has several methods available for overriding in _JavaScript_. These methods are described in the section [Developing Custom Scenes](Custom-Components#custom-scenes-methods).
 
-[<- Previous page](components.FlyText.md)
-[Next page ->](components.MobileJoystick.md)
+[<- Previous page](components.FlyText)
+[Next page ->](components.MobileJoystick)
 
 ## Related topics:
 

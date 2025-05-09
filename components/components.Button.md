@@ -166,8 +166,8 @@ Button.globalOnClick = (button, clickSource) => {
 };
 ```
 
-[<- Previous page](components.MultilineText.md)
-[Next page ->](components.Label.md)
+[<- Previous page](components.MultilineText)
+[Next page ->](components.Label)
 
 ## Related topics:
 

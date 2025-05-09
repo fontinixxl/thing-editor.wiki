@@ -54,8 +54,8 @@ Returns the code of the current language.
 
 Returns a list of languages added to the project. More details: [Text Resource Editor](editor.Text)
 
-[<- Previous page](../Lib.md)
-[Next page ->](utils.Sound.md)
+[<- Previous page](../Lib)
+[Next page ->](utils.Sound)
 
 ## Related Topics:
 

@@ -71,8 +71,8 @@ This method calls a modal text input dialog on the game screen. More details: [M
 
 ---
 
-[<- Previous page](components.Mask.md)
-[Next page ->](components.OrientationTrigger.md)
+[<- Previous page](components.Mask)
+[Next page ->](components.OrientationTrigger)
 
 ## Related topics:
 

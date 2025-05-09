@@ -40,8 +40,8 @@ Creates a new scene. When this button is clicked, you are prompted for the name 
 
 ---
 
-[<- Previous page](editor.Timeline.md)
-[Next page ->](editor.Sounds.md)
+[<- Previous page](editor.Timeline)
+[Next page ->](editor.Sounds)
 
 ## Related topics:
 

@@ -52,8 +52,8 @@ Type: [Number](Fields-Overview#Number)
 
 The height of the bottom field in pixels. Sets the height of the image area that will remain unchanged when stretching the image to the desired size.
 
-[<- Previous page](components.BGMusic.md)
-[Next page ->](components.SelectionHighlighter.md)
+[<- Previous page](components.BGMusic)
+[Next page ->](components.SelectionHighlighter)
 
 ## Related topics:
 

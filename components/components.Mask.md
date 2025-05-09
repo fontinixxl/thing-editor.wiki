@@ -8,8 +8,8 @@ The shape of the mask is set by a child object named **'mask'**, which becomes i
 
 > The mask is a performance-heavy component. It is recommended to avoid using masks, especially in objects that appear on the scene in large quantities.
 
-[<- Previous page](components.Scissors.md)
-[Next page ->](components.TextInput.md)
+[<- Previous page](components.Scissors)
+[Next page ->](components.TextInput)
 
 ## Related topics:
 

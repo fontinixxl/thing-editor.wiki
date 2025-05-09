@@ -16,8 +16,8 @@ The **Brush size** parameter sets the brush size in tiles.
 
 The **Clear map** button clears the entire tilemap.
 
-[<- Previous page](editor.Textures.md)
-[Next page ->](editor.Notifications.md)
+[<- Previous page](editor.Textures)
+[Next page ->](editor.Notifications)
 
 ## Related topics:
 
