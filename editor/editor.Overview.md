@@ -50,9 +50,9 @@ Fig. 1
 
 [Notifications Window](editor.Notifications)
 
-[<- Previous page](../Home.md)
+[<- Previous page](Home)
 
-[Next page ->](editor.MainMenu.md)
+[Next page ->](editor.MainMenu)
 
 ## Related Topics:
 

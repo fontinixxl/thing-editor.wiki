@@ -386,8 +386,8 @@ game.__showDebugError("Error message");
 
 > It is preferable to use the global method [assert](utils#assertcondition--boolean-message--string) instead of the _\_\_showDebugError_ method, as the latter is more convenient for debugging in most cases and does not require the use of conditional compilation tags.
 
-[<- Previous page](development/tileMapProcessor.md)
-[Next page ->](Lib.md)
+[<- Previous page](tileMapProcessor)
+[Next page ->](Lib)
 
 ## Related topics:
 

@@ -95,8 +95,8 @@ The difference in using this method to obtain a class instance, compared to call
 
 Creating class instances is rarely necessary in Thing-Engine. It is preferable to use [Lib.loadPrefab](Lib#libloadprefabprefabname--string), as this allows pre-defining the properties and nested hierarchy of the created object in the visual editor.
 
-[<- Previous page](Game.md)
-[Next page ->](utils/utils.L.md)
+[<- Previous page](Game)
+[Next page ->](utils.L)
 
 ## Related Topics:
 

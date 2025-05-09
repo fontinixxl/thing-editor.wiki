@@ -15,7 +15,7 @@ English version will be next.
 
 **Player** - a user of the game (final product) created in Thing-Editor.
 
-[Next page ->](editor/editor.Overview.md)
+[Next page ->](editor.Overview)
 
 ## Related topics:
 

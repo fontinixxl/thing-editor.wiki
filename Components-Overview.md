@@ -58,8 +58,8 @@ List of standard Thing-Editor components:
 - [![Component icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/promise.png) SceneLinkedPromise](components.SceneLinkedPromise)
 - [![Component icon](https://raw.githubusercontent.com/Megabyteceer/thing-editor/master/img/tree/promise.png) SceneLinkedRequest](components.SceneLinkedRequest)
 
-[<- Previous page](editor/editor.Notifications.md)
-[Next page ->](components/components.Container.md)
+[<- Previous page](editor.Notifications)
+[Next page ->](components.Container)
 
 ## Related topics:
 

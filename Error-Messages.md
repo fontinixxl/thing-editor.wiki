@@ -1453,7 +1453,7 @@ Copy the error text and error information from the browser console, including th
 
 This error code is assigned to new errors whose description has not yet been added to this documentation.
 
-[<- Previous page](utils/utils.md)
+[<- Previous page](utils)
 
 ## Related topics:
 
